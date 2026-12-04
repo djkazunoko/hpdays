@@ -152,6 +152,32 @@
     "birthday": "1996-11-18"
   },
   {
+    "id": "nakanishi-kana",
+    "name": "中西香菜",
+    "birthday": "1997-06-04"
+  },
+  {
+    "id": "kosuga-fuyuka",
+    "name": "小数賀芙由香",
+    "birthday": "1997-11-19",
+    "helloProjectEndedAt": "2014-05-04"
+  },
+  {
+    "id": "takeuchi-akari",
+    "name": "竹内朱莉",
+    "birthday": "1997-11-23"
+  },
+  {
+    "id": "katsuta-rina",
+    "name": "勝田里奈",
+    "birthday": "1998-04-06"
+  },
+  {
+    "id": "tamura-meimi",
+    "name": "田村芽実",
+    "birthday": "1998-10-30"
+  },
+  {
     "id": "hashida-honoka",
     "name": "橋田歩果",
     "birthday": "2005-10-17"
