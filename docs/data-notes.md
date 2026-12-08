@@ -240,7 +240,7 @@
 
 - 研修生加入日：2016-07-30
   - ハロプロ研修生北海道としての初お披露目の日。[本人のブログ](https://ameblo.jp/morningmusume15ki/entry-12974260829.html)でこの日を記念日としている
-  - 参考：[「ハロプロ研修生北海道」始動のお知らせ](https://helloproject.com/news/5383/)は2016-07-16
+  - [「ハロプロ研修生北海道」始動のお知らせ](https://helloproject.com/news/5383/)（2016-07-16）に、メンバーの初お披露目は7月30日とある
 - モーニング娘。加入日：2019-06-22
   - [公式プロフィール](https://helloproject.com/morningmusume/mei_yamazaki/)のモーニング娘。加入日
   - 参考：[モーニング娘。15期加入の公式ニュース](https://helloproject.com/news/10573/)
@@ -485,7 +485,7 @@
 
 ### 太田遥香（oota-haruka）
 
-- 研修生加入：2016-07-30（[Wikipedia](https://ja.wikipedia.org/wiki/%E5%A4%AA%E7%94%B0%E9%81%A5%E9%A6%99)）
+- 研修生加入：2016-07-30（[本人のブログ](https://ameblo.jp/angerme-new/entry-12499458821.html)、[公式ニュース](https://helloproject.com/news/5383/)）
 - グループ加入：2018-11-23（[公式ニュース](https://helloproject.com/news/9581/)）
 - グループ卒業：2020-10-13（[公式ニュース](https://helloproject.com/news/12467/)）
 - H!P卒業：2022-03-31（[事務所のお知らせのスナップショット](https://web.archive.org/web/20220406120522/https://www.up-front-promotion.co.jp/information/detail/14333)）
@@ -619,7 +619,7 @@
 
 ### 工藤由愛（kudo-yume）
 
-- 研修生加入：2016-07-30（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- 研修生加入：2016-07-30（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12499525290.html)、[公式ニュース](https://helloproject.com/news/5383/)）
 - グループ加入：2019-06-14（[公式プロフィール](https://helloproject.com/juicejuice/yume_kudou/)）
 
 ### 松永里愛（matsunaga-riai）
