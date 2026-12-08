@@ -546,6 +546,126 @@
 - グループ加入：2026-12-02（[公式プロフィール](https://helloproject.com/angerme/aoi_sakamoto/)）
 - 要確認：研修生加入日は、同期の鈴木もあに合わせて動画で発表された日としたが、公式ニュースは2025-02-06付け
 
+## Juice=Juice
+
+結成メンバーのグループ加入日は、在籍当時の公式プロフィールで「Juice=Juice結成日」とされている2013-02-25とした。
+ただし、新ユニットの結成が発表された2013-02-03を結成日とする扱いもある。
+
+- 2013-02-03：6人による新ユニットの結成が発表された日
+  - [公式ニュース「ハロプロ研修生内、新ユニット結成のお知らせ。」](https://helloproject.com/news/523/)に「ひとまず結成し、適正を再確認し、追加増員、もしくは減員含め、良き時点でユニット名含め、正式メンバーとして発表していきたいと思っています。」とある
+  - [植村あかりのブログ](https://ameblo.jp/juicejuice-official/entry-12787541041.html)（2023-02-03）に「今日で結成10周年」とある。同日に「Juice=Juice FCイベント2023 ～Miracle×Juice×Box×結成Party！～」が開催された
+- 2013-02-25：グループ名「Juice=Juice」が発表された日
+  - [つんく♂のブログ「ハロプロ研修生新ユニットに関して」](https://ameblo.jp/tsunku-blog/entry-11478354838.html)（2013-02-25）
+  - [公式ニュース「ハロプロ研修生内新ユニット、グループ名決定＆初披露！！」](https://helloproject.com/news/492/)（2013-02-26）
+  - [植村あかりの公式プロフィールのスナップショット](https://web.archive.org/web/20240603123505/http://www.helloproject.com/juicejuice/profile/akari_uemura/)に「2013年2月25日 (Juice=Juice結成日)」とある
+  - [植村あかりの卒業公演後のブログ](https://ameblo.jp/juicejuice-official/entry-12857175370.html)に「Juice=Juice在籍期間11年と111日」とある
+
+### 宮崎由加（miyazaki-yuka）
+
+- グループ加入：2013-02-25（[公式プロフィールのスナップショット](https://web.archive.org/web/20190617231503/http://www.helloproject.com/juicejuice/profile/yuka_miyazaki/)）
+- グループ卒業：2019-06-17（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12482672018.html)）
+
+### 金澤朋子（kanazawa-tomoko）
+
+- 研修生加入：2012-11-01（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12707563890.html)）
+- グループ加入：2013-02-25（[公式プロフィールのスナップショット](https://web.archive.org/web/20200514143043/http://www.helloproject.com/juicejuice/profile/tomoko_kanazawa/)）
+- グループ卒業：2021-11-24（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12712110099.html)）
+- 要確認：メンバーIDは公式プロフィールのURL（tomoko_kanazawa）に倣ったが、公式の英字表記は確認できていない
+
+### 高木紗友希（takagi-sayuki）
+
+- 研修生加入：2009-11-23（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- グループ加入：2013-02-25（[公式プロフィールのスナップショット](https://web.archive.org/web/20200514141425/http://www.helloproject.com/juicejuice/profile/sayuki_takagi/)）
+- グループ卒業：2021-02-12（[公式ニュース](https://helloproject.com/news/12828/)）
+- 要確認：メンバーIDは公式プロフィールのURL（sayuki_takagi）に倣ったが、公式の英字表記は確認できていない
+
+### 大塚愛菜（otsuka-aina）
+
+- 研修生加入：2011-07-12（[公式ファンクラブのグッズ情報のスナップショット](https://web.archive.org/web/20111006132407/https://www.up-fc.jp/helloproject/news_Info.php?id=2472)）
+- グループ加入：2013-02-25（[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-11478354838.html)）
+- グループ卒業：2013-07-05（[公式ニュース](https://helloproject.com/news/321/)）
+- 要確認：研修生加入日は、FCイベントで新人3人の生写真の販売が始まった最初の日（大塚の分は2011-07-13から）にそろえたもので、メンバーIDも公式の英字表記を確認できていない
+
+### 宮本佳林（miyamoto-karin）
+
+- 研修生加入：2008-11-24（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- グループ加入：2013-02-25（[公式プロフィールのスナップショット](https://web.archive.org/web/20200513065415/http://www.helloproject.com/juicejuice/profile/karin_miyamoto/)）
+- グループ卒業：2020-12-10（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12643234322.html)）
+- 要確認：研修生加入日は新人公演で加入が発表された日としたが、本人のブログには2008年6月頃からレッスンに参加していたとある
+
+### 植村あかり（uemura-akari）
+
+- 研修生加入：2012-03-31（[公式ニュース](https://helloproject.com/news/998/)）
+- グループ加入：2013-02-25（[公式プロフィールのスナップショット](https://web.archive.org/web/20240603123505/http://www.helloproject.com/juicejuice/profile/akari_uemura/)）
+- グループ卒業：2024-06-14（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12857175370.html)）
+
+### 段原瑠々（dambara-ruru）
+
+- 研修生加入：2013-09-22（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- グループ加入：2017-06-26（[公式プロフィール](https://helloproject.com/juicejuice/ruru_dambara/)）
+
+### 梁川奈々美（yanagawa-nanami）
+
+- 研修生加入：2015-04-01（[公式プロフィールのスナップショット](https://web.archive.org/web/20150706224524/http://helloproject.com/helloprokenshusei/profile/nanami_yanagawa/)）
+- グループ加入：2017-06-26（[公式ニュース](https://helloproject.com/news/7272/)）
+- グループ卒業：2019-03-11（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12446061243.html)）
+- 要確認：メンバーIDは公式プロフィールのURL（nanami_yanagawa）に倣ったが、公式の英字表記は確認できていない
+
+### 稲場愛香（inaba-manaka）
+
+- 研修生加入：2013-05-05（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12741170762.html)）
+- グループ加入：2018-06-13（[公式ニュース](https://helloproject.com/news/8726/)）
+- グループ卒業：2022-05-30（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12745635756.html)）
+
+### 工藤由愛（kudo-yume）
+
+- 研修生加入：2016-07-30（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- グループ加入：2019-06-14（[公式プロフィール](https://helloproject.com/juicejuice/yume_kudou/)）
+
+### 松永里愛（matsunaga-riai）
+
+- 研修生加入：2017-03-06（[公式ニュース](https://helloproject.com/news/6548/)）
+- グループ加入：2019-06-14（[公式プロフィール](https://helloproject.com/juicejuice/riai_matsunaga/)）
+
+### 井上玲音（inoue-rei）
+
+- 研修生加入：2014-11-29（[Wikipedia](https://ja.wikipedia.org/wiki/%E4%BA%95%E4%B8%8A%E7%8E%B2%E9%9F%B3)）
+- グループ加入：2020-04-01（[公式プロフィール](https://helloproject.com/juicejuice/rei_inoue/)）
+- 要確認：研修生加入日は発表会で新メンバーとして紹介された日としたが、一次情報では確認できていない
+
+### 有澤一華（arisawa-ichika）
+
+- 研修生加入：2020-11-04（[公式ニュース](https://helloproject.com/news/12526/)）
+- グループ加入：2021-07-07（[公式プロフィール](https://helloproject.com/juicejuice/ichika_arisawa/)）
+
+### 入江里咲（irie-risa）
+
+- グループ加入：2021-07-07（[公式プロフィール](https://helloproject.com/juicejuice/risa_irie/)）
+
+### 江端妃咲（ebata-kisaki）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-07-07（[公式プロフィール](https://helloproject.com/juicejuice/kisaki_ebata/)）
+
+### 石山咲良（ishiyama-sakura）
+
+- 研修生加入：2020-11-04（[公式ニュース](https://helloproject.com/news/12526/)）
+- グループ加入：2022-06-29（[公式プロフィール](https://helloproject.com/juicejuice/sakura_ishiyama/)）
+
+### 遠藤彩加里（endo-akari）
+
+- グループ加入：2022-06-29（[公式プロフィール](https://helloproject.com/juicejuice/akari_endo/)）
+
+### 川嶋美楓（kawashima-mifu）
+
+- 研修生加入：2021-08-24（[公式ニュース](https://helloproject.com/news/13490/)）
+- グループ加入：2023-05-23（[公式プロフィール](https://helloproject.com/juicejuice/mifu_kawashima/)）
+
+### 林仁愛（hayashi-niina）
+
+- 研修生加入：2023-03-28（[公式ニュース](https://helloproject.com/news/15790/)）
+- グループ加入：2025-06-23（[公式プロフィール](https://helloproject.com/juicejuice/niina_hayashi/)）
+
 ## ロージークロニクル
 
 グループ加入日は全員2024-06-16とした。公式プロフィールでは全員の「ハロー！プロジェクト加入」が「2024年6月16日 (ロージークロニクル結成日)」となっている。

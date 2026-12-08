@@ -274,6 +274,101 @@
     "birthday": "2013-04-07"
   },
   {
+    "id": "miyazaki-yuka",
+    "name": "宮崎由加",
+    "birthday": "1994-04-02"
+  },
+  {
+    "id": "kanazawa-tomoko",
+    "name": "金澤朋子",
+    "birthday": "1995-07-02"
+  },
+  {
+    "id": "takagi-sayuki",
+    "name": "高木紗友希",
+    "birthday": "1997-04-21"
+  },
+  {
+    "id": "otsuka-aina",
+    "name": "大塚愛菜",
+    "birthday": "1998-04-03"
+  },
+  {
+    "id": "miyamoto-karin",
+    "name": "宮本佳林",
+    "birthday": "1998-12-01"
+  },
+  {
+    "id": "uemura-akari",
+    "name": "植村あかり",
+    "birthday": "1998-12-30"
+  },
+  {
+    "id": "dambara-ruru",
+    "name": "段原瑠々",
+    "birthday": "2001-05-07"
+  },
+  {
+    "id": "yanagawa-nanami",
+    "name": "梁川奈々美",
+    "birthday": "2002-01-06"
+  },
+  {
+    "id": "inaba-manaka",
+    "name": "稲場愛香",
+    "birthday": "1997-12-27"
+  },
+  {
+    "id": "kudo-yume",
+    "name": "工藤由愛",
+    "birthday": "2004-09-28"
+  },
+  {
+    "id": "matsunaga-riai",
+    "name": "松永里愛",
+    "birthday": "2005-07-07"
+  },
+  {
+    "id": "inoue-rei",
+    "name": "井上玲音",
+    "birthday": "2001-07-17"
+  },
+  {
+    "id": "arisawa-ichika",
+    "name": "有澤一華",
+    "birthday": "2003-12-23"
+  },
+  {
+    "id": "irie-risa",
+    "name": "入江里咲",
+    "birthday": "2005-10-18"
+  },
+  {
+    "id": "ebata-kisaki",
+    "name": "江端妃咲",
+    "birthday": "2007-01-30"
+  },
+  {
+    "id": "ishiyama-sakura",
+    "name": "石山咲良",
+    "birthday": "2004-02-22"
+  },
+  {
+    "id": "endo-akari",
+    "name": "遠藤彩加里",
+    "birthday": "2008-04-26"
+  },
+  {
+    "id": "kawashima-mifu",
+    "name": "川嶋美楓",
+    "birthday": "2007-12-13"
+  },
+  {
+    "id": "hayashi-niina",
+    "name": "林仁愛",
+    "birthday": "2011-06-10"
+  },
+  {
     "id": "hashida-honoka",
     "name": "橋田歩果",
     "birthday": "2005-10-17"
