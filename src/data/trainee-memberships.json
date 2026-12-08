@@ -156,11 +156,19 @@
     "startedAt": "2015-04-01"
   },
   {
+    "memberId": "yonemura-kirara",
+    "startedAt": "2016-01-15"
+  },
+  {
     "memberId": "kiyono-momohime",
     "startedAt": "2016-01-15"
   },
   {
     "memberId": "oota-haruka",
+    "startedAt": "2016-07-30"
+  },
+  {
+    "memberId": "ishiguri-kanami",
     "startedAt": "2016-07-30"
   },
   {
@@ -208,7 +216,15 @@
     "startedAt": "2017-03-06"
   },
   {
+    "memberId": "nakayama-natsume",
+    "startedAt": "2017-03-06"
+  },
+  {
     "memberId": "tamenaga-shion",
+    "startedAt": "2017-12-10"
+  },
+  {
+    "memberId": "kubota-nanami",
     "startedAt": "2017-12-10"
   },
   {
@@ -216,15 +232,31 @@
     "startedAt": "2017-12-10"
   },
   {
+    "memberId": "saito-madoka",
+    "startedAt": "2018-11-01"
+  },
+  {
     "memberId": "onoda-karin",
     "startedAt": "2018-11-01"
+  },
+  {
+    "memberId": "hiromoto-ruli",
+    "startedAt": "2019-08-02"
   },
   {
     "memberId": "hashida-honoka",
     "startedAt": "2019-08-02"
   },
   {
+    "memberId": "nishizaki-miku",
+    "startedAt": "2019-08-02"
+  },
+  {
     "memberId": "hirayama-yuki",
+    "startedAt": "2019-08-02"
+  },
+  {
+    "memberId": "kitahara-momo",
     "startedAt": "2019-08-02"
   },
   {

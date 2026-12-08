@@ -240,7 +240,7 @@
 
 - 研修生加入日：2016-07-30
   - ハロプロ研修生北海道としての初お披露目の日。[本人のブログ](https://ameblo.jp/morningmusume15ki/entry-12974260829.html)でこの日を記念日としている
-  - 参考：[「ハロプロ研修生北海道」始動のお知らせ](https://helloproject.com/news/5383/)は2016-07-16
+  - [「ハロプロ研修生北海道」始動のお知らせ](https://helloproject.com/news/5383/)（2016-07-16）に、メンバーの初お披露目は7月30日とある
 - モーニング娘。加入日：2019-06-22
   - [公式プロフィール](https://helloproject.com/morningmusume/mei_yamazaki/)のモーニング娘。加入日
   - 参考：[モーニング娘。15期加入の公式ニュース](https://helloproject.com/news/10573/)
@@ -485,7 +485,7 @@
 
 ### 太田遥香（oota-haruka）
 
-- 研修生加入：2016-07-30（[Wikipedia](https://ja.wikipedia.org/wiki/%E5%A4%AA%E7%94%B0%E9%81%A5%E9%A6%99)）
+- 研修生加入：2016-07-30（[本人のブログ](https://ameblo.jp/angerme-new/entry-12499458821.html)、[公式ニュース](https://helloproject.com/news/5383/)）
 - グループ加入：2018-11-23（[公式ニュース](https://helloproject.com/news/9581/)）
 - グループ卒業：2020-10-13（[公式ニュース](https://helloproject.com/news/12467/)）
 - H!P卒業：2022-03-31（[事務所のお知らせのスナップショット](https://web.archive.org/web/20220406120522/https://www.up-front-promotion.co.jp/information/detail/14333)）
@@ -619,7 +619,7 @@
 
 ### 工藤由愛（kudo-yume）
 
-- 研修生加入：2016-07-30（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- 研修生加入：2016-07-30（[本人のブログ](https://ameblo.jp/juicejuice-official/entry-12499525290.html)、[公式ニュース](https://helloproject.com/news/5383/)）
 - グループ加入：2019-06-14（[公式プロフィール](https://helloproject.com/juicejuice/yume_kudou/)）
 
 ### 松永里愛（matsunaga-riai）
@@ -842,6 +842,62 @@
 ### 杉山結菜（sugiyama-yuna）
 
 - グループ加入：2026-06-16（[公式プロフィール](https://helloproject.com/beyooooonds/yuna_sugiyama/)）
+
+## OCHA NORMA
+
+グループ加入日は全員、OCHA NORMAの結成日の2021-12-12とした。
+
+### 斉藤円香（saito-madoka）
+
+- 研修生加入：2018-11-01（[公式ニュース](https://helloproject.com/news/9463/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 広本瑠璃（hiromoto-ruli）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 石栗奏美（ishiguri-kanami）
+
+- 研修生加入：2016-07-30（[本人のブログ](https://ameblo.jp/ocha-norma/entry-12756141129.html)、[公式ニュース](https://helloproject.com/news/5383/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+- グループ卒業：2025-03-21（[公式ニュース](https://helloproject.com/news/18643/)）
+- 要確認：メンバーIDは公式プロフィールのURL（kanami_ishiguri）に倣ったが、公式の英字表記は確認できていない
+
+### 米村姫良々（yonemura-kirara）
+
+- 研修生加入：2016-01-15（[公式ニュース](https://helloproject.com/news/4162/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 窪田七海（kubota-nanami）
+
+- 研修生加入：2017-12-10（[公式ニュース](https://helloproject.com/news/7928/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 田代すみれ（tashiro-sumire）
+
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+- グループ卒業：2025-03-11（[公式ニュース](https://helloproject.com/news/18596/)）
+- 要確認：メンバーIDは公式プロフィールのURL（sumire_tashiro）に倣ったが、公式の英字表記は確認できていない
+
+### 中山夏月姫（nakayama-natsume）
+
+- 研修生加入：2017-03-06（[公式ニュース](https://helloproject.com/news/6548/)）
+- グループ加入：2021-12-12（[本人のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 西﨑美空（nishizaki-miku）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 北原もも（kitahara-momo）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 筒井澪心（tsutsui-roko）
+
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
 
 ## ロージークロニクル
 
