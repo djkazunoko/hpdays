@@ -1,7 +1,31 @@
 [
   {
+    "memberId": "wada-ayaka",
+    "startedAt": "2004-08-10"
+  },
+  {
+    "memberId": "maeda-yuuka",
+    "startedAt": "2004-08-10"
+  },
+  {
+    "memberId": "fukuda-kanon",
+    "startedAt": "2004-08-10"
+  },
+  {
+    "memberId": "ogawa-saki",
+    "startedAt": "2004-08-10"
+  },
+  {
     "memberId": "fukumura-mizuki",
     "startedAt": "2008-06-22"
+  },
+  {
+    "memberId": "takeuchi-akari",
+    "startedAt": "2008-06-22"
+  },
+  {
+    "memberId": "katsuta-rina",
+    "startedAt": "2009-06-07"
   },
   {
     "memberId": "kudo-haruka",
@@ -10,6 +34,10 @@
   {
     "memberId": "oda-sakura",
     "startedAt": "2011-10-01"
+  },
+  {
+    "memberId": "kosuga-fuyuka",
+    "startedAt": "2012-03-31"
   },
   {
     "memberId": "kaga-kaede",
