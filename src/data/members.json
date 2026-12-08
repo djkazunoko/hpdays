@@ -178,6 +178,102 @@
     "birthday": "1998-10-30"
   },
   {
+    "id": "murota-mizuki",
+    "name": "室田瑞希",
+    "birthday": "1998-06-12"
+  },
+  {
+    "id": "aikawa-maho",
+    "name": "相川茉穂",
+    "birthday": "1999-03-26"
+  },
+  {
+    "id": "sasaki-rikako",
+    "name": "佐々木莉佳子",
+    "birthday": "2001-05-28"
+  },
+  {
+    "id": "kamikokuryo-moe",
+    "name": "上國料萌衣",
+    "birthday": "1999-10-24"
+  },
+  {
+    "id": "kasahara-momona",
+    "name": "笠原桃奈",
+    "birthday": "2003-10-22"
+  },
+  {
+    "id": "kawamura-ayano",
+    "name": "川村文乃",
+    "birthday": "1999-07-07"
+  },
+  {
+    "id": "funaki-musubu",
+    "name": "船木結",
+    "birthday": "2002-05-10"
+  },
+  {
+    "id": "oota-haruka",
+    "name": "太田遥香",
+    "birthday": "2003-10-21",
+    "helloProjectEndedAt": "2022-03-31"
+  },
+  {
+    "id": "ise-layla",
+    "name": "伊勢鈴蘭",
+    "birthday": "2004-01-19"
+  },
+  {
+    "id": "hashisako-rin",
+    "name": "橋迫鈴",
+    "birthday": "2005-10-06"
+  },
+  {
+    "id": "kawana-rin",
+    "name": "川名凜",
+    "birthday": "2003-12-06"
+  },
+  {
+    "id": "tamenaga-shion",
+    "name": "為永幸音",
+    "birthday": "2004-02-09"
+  },
+  {
+    "id": "matsumoto-wakana",
+    "name": "松本わかな",
+    "birthday": "2007-09-01"
+  },
+  {
+    "id": "hirayama-yuki",
+    "name": "平山遊季",
+    "birthday": "2006-07-25"
+  },
+  {
+    "id": "shimoitani-yukiho",
+    "name": "下井谷幸穂",
+    "birthday": "2006-08-04"
+  },
+  {
+    "id": "goto-hana",
+    "name": "後藤花",
+    "birthday": "2008-06-05"
+  },
+  {
+    "id": "nagano-momoha",
+    "name": "長野桃羽",
+    "birthday": "2010-05-13"
+  },
+  {
+    "id": "yoshida-hikari",
+    "name": "吉田光里",
+    "birthday": "2011-10-01"
+  },
+  {
+    "id": "sakamoto-aoi",
+    "name": "坂本葵花",
+    "birthday": "2013-04-07"
+  },
+  {
     "id": "hashida-honoka",
     "name": "橋田歩果",
     "birthday": "2005-10-17"

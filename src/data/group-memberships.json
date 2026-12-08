@@ -210,6 +210,120 @@
     "endedAt": "2016-05-30"
   },
   {
+    "memberId": "murota-mizuki",
+    "groupId": "angerme",
+    "startedAt": "2014-10-04",
+    "endedAt": "2020-03-22"
+  },
+  {
+    "memberId": "aikawa-maho",
+    "groupId": "angerme",
+    "startedAt": "2014-10-04",
+    "endedAt": "2017-12-31"
+  },
+  {
+    "memberId": "sasaki-rikako",
+    "groupId": "angerme",
+    "startedAt": "2014-10-04",
+    "endedAt": "2024-06-19"
+  },
+  {
+    "memberId": "kamikokuryo-moe",
+    "groupId": "angerme",
+    "startedAt": "2015-11-11",
+    "endedAt": "2025-06-18"
+  },
+  {
+    "memberId": "kasahara-momona",
+    "groupId": "angerme",
+    "startedAt": "2016-07-16",
+    "endedAt": "2021-11-15"
+  },
+  {
+    "memberId": "kawamura-ayano",
+    "groupId": "angerme",
+    "startedAt": "2017-06-26",
+    "endedAt": "2024-11-28"
+  },
+  {
+    "memberId": "funaki-musubu",
+    "groupId": "angerme",
+    "startedAt": "2017-06-26",
+    "endedAt": "2020-12-09"
+  },
+  {
+    "memberId": "oota-haruka",
+    "groupId": "angerme",
+    "startedAt": "2018-11-23",
+    "endedAt": "2020-10-13"
+  },
+  {
+    "memberId": "ise-layla",
+    "groupId": "angerme",
+    "startedAt": "2018-11-23",
+    "endedAt": null
+  },
+  {
+    "memberId": "hashisako-rin",
+    "groupId": "angerme",
+    "startedAt": "2019-07-03",
+    "endedAt": null
+  },
+  {
+    "memberId": "kawana-rin",
+    "groupId": "angerme",
+    "startedAt": "2020-11-02",
+    "endedAt": null
+  },
+  {
+    "memberId": "tamenaga-shion",
+    "groupId": "angerme",
+    "startedAt": "2020-11-02",
+    "endedAt": null
+  },
+  {
+    "memberId": "matsumoto-wakana",
+    "groupId": "angerme",
+    "startedAt": "2020-11-02",
+    "endedAt": null
+  },
+  {
+    "memberId": "hirayama-yuki",
+    "groupId": "angerme",
+    "startedAt": "2021-12-30",
+    "endedAt": null
+  },
+  {
+    "memberId": "shimoitani-yukiho",
+    "groupId": "angerme",
+    "startedAt": "2023-05-23",
+    "endedAt": null
+  },
+  {
+    "memberId": "goto-hana",
+    "groupId": "angerme",
+    "startedAt": "2023-05-23",
+    "endedAt": null
+  },
+  {
+    "memberId": "nagano-momoha",
+    "groupId": "angerme",
+    "startedAt": "2025-08-16",
+    "endedAt": null
+  },
+  {
+    "memberId": "yoshida-hikari",
+    "groupId": "angerme",
+    "startedAt": "2026-12-02",
+    "endedAt": null
+  },
+  {
+    "memberId": "sakamoto-aoi",
+    "groupId": "angerme",
+    "startedAt": "2026-12-02",
+    "endedAt": null
+  },
+  {
     "memberId": "hashida-honoka",
     "groupId": "rosychronicle",
     "startedAt": "2024-06-16",
