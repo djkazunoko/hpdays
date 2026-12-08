@@ -666,6 +666,97 @@
 - 研修生加入：2023-03-28（[公式ニュース](https://helloproject.com/news/15790/)）
 - グループ加入：2025-06-23（[公式プロフィール](https://helloproject.com/juicejuice/niina_hayashi/)）
 
+## つばきファクトリー
+
+### 小片リサ（ogata-risa）
+
+- 研修生加入：2014-11-29（[Wikipedia](https://ja.wikipedia.org/wiki/%E5%B0%8F%E7%89%87%E3%83%AA%E3%82%B5)）
+- グループ加入：2015-04-29（[谷本安美のブログ](https://ameblo.jp/tsubaki-factory/entry-12898549216.html)）
+- グループ卒業：2020-12-28（[公式ニュース](https://helloproject.com/news/12711/)）
+- 要確認：研修生加入日は発表会で新メンバーとして紹介された日としたが、公式プロフィールのスナップショットには2014年11月とだけある
+
+### 山岸理子（yamagishi-riko）
+
+- 研修生加入：2012-06-17（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12748799827.html)）
+- グループ加入：2015-04-29（[谷本安美のブログ](https://ameblo.jp/tsubaki-factory/entry-12898549216.html)）
+- グループ卒業：2023-11-06（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12827728588.html)）
+
+### 新沼希空（niinuma-kisora）
+
+- 研修生加入：2013-09-22（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12528591550.html)）
+- グループ加入：2015-04-29（[谷本安美のブログ](https://ameblo.jp/tsubaki-factory/entry-12898549216.html)）
+- グループ卒業：2024-06-10（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12855654276.html)）
+
+### 谷本安美（tanimoto-ami）
+
+- 研修生加入：2014-11-29（[Wikipedia](https://ja.wikipedia.org/wiki/%E8%B0%B7%E6%9C%AC%E5%AE%89%E7%BE%8E)）
+- グループ加入：2015-04-29（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12898549216.html)）
+- 要確認：研修生加入日は発表会で新メンバーとして紹介された日としたが、公式プロフィールのスナップショットには2014年11月とだけある
+
+### 岸本ゆめの（kishimoto-yumeno）
+
+- 研修生加入：2012-11-01（[金澤朋子のブログ](https://ameblo.jp/juicejuice-official/entry-12707563890.html)）
+- グループ加入：2015-04-29（[谷本安美のブログ](https://ameblo.jp/tsubaki-factory/entry-12898549216.html)）
+- グループ卒業：2023-11-06（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12827643827.html)）
+- 要確認：研修生加入日は、同期の金澤朋子のブログに合わせた
+
+### 浅倉樹々（asakura-kiki）
+
+- 研修生加入：2014-10-25（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12706067483.html)）
+- グループ加入：2015-04-29（[谷本安美のブログ](https://ameblo.jp/tsubaki-factory/entry-12898549216.html)）
+- グループ卒業：2023-04-02（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12796698618.html)）
+
+### 小野瑞歩（ono-mizuho）
+
+- 研修生加入：2015-04-01（[公式プロフィールのスナップショット](https://web.archive.org/web/20150707005739/http://helloproject.com/helloprokenshusei/profile/mizuho_ono/)）
+- グループ加入：2016-08-13（[公式プロフィール](https://helloproject.com/tsubakifactory/mizuho_ono/)）
+
+### 小野田紗栞（onoda-saori）
+
+- 研修生加入：2014-10-25（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12706077943.html)）
+- グループ加入：2016-08-13（[公式プロフィール](https://helloproject.com/tsubakifactory/saori_onoda/)）
+
+### 秋山眞緒（akiyama-mao）
+
+- 研修生加入：2015-04-01（[公式プロフィールのスナップショット](https://web.archive.org/web/20150707002529/http://helloproject.com/helloprokenshusei/profile/mao_akiyama/)）
+- グループ加入：2016-08-13（[公式プロフィールのスナップショット](https://web.archive.org/web/20240609222313/http://www.helloproject.com/tsubakifactory/profile/mao_akiyama/)）
+- グループ卒業：2026-10-26（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12982725566.html)）
+
+### 河西結心（kasai-yuumi）
+
+- グループ加入：2021-07-07（[公式プロフィール](https://helloproject.com/tsubakifactory/yuumi_kasai/)）
+
+### 八木栞（yagi-shiori）
+
+- グループ加入：2021-07-07（[公式プロフィールのスナップショット](https://web.archive.org/web/20240302175900/http://www.helloproject.com/tsubakifactory/profile/shiori_yagi/)）
+- グループ卒業：2025-04-30（[本人のブログ](https://ameblo.jp/tsubaki-factory/entry-12899119350.html)）
+
+### 福田真琳（fukuda-marine）
+
+- グループ加入：2021-07-07（[公式プロフィール](https://helloproject.com/tsubakifactory/marine_fukuda/)）
+
+### 豫風瑠乃（yofu-runo）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-07-07（[公式プロフィール](https://helloproject.com/tsubakifactory/runo_yofu/)）
+
+### 石井泉羽（ishii-mihane）
+
+- グループ加入：2024-02-07（[公式プロフィール](https://helloproject.com/tsubakifactory/mihane_ishii/)）
+
+### 村田結生（murata-yuu）
+
+- グループ加入：2024-02-07（[公式プロフィール](https://helloproject.com/tsubakifactory/yuu_murata/)）
+
+### 土居楓奏（doi-fuka）
+
+- グループ加入：2024-02-07（[公式プロフィール](https://helloproject.com/tsubakifactory/fuka_doi/)）
+
+### 西村乙輝（nishimura-itsuki）
+
+- 研修生加入：2024-02-07（[公式ニュース](https://helloproject.com/news/16974/)）
+- グループ加入：2025-08-16（[公式プロフィール](https://helloproject.com/tsubakifactory/itsuki_nishimura/)）
+
 ## ロージークロニクル
 
 グループ加入日は全員2024-06-16とした。公式プロフィールでは全員の「ハロー！プロジェクト加入」が「2024年6月16日 (ロージークロニクル結成日)」となっている。
