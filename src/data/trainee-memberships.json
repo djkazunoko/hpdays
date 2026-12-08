@@ -36,6 +36,10 @@
     "startedAt": "2011-10-01"
   },
   {
+    "memberId": "murota-mizuki",
+    "startedAt": "2012-03-01"
+  },
+  {
     "memberId": "kosuga-fuyuka",
     "startedAt": "2012-03-31"
   },
@@ -48,16 +52,48 @@
     "startedAt": "2012-11-01"
   },
   {
+    "memberId": "sasaki-rikako",
+    "startedAt": "2013-03-01"
+  },
+  {
     "memberId": "haga-akane",
     "startedAt": "2013-09-22"
+  },
+  {
+    "memberId": "funaki-musubu",
+    "startedAt": "2013-09-22"
+  },
+  {
+    "memberId": "aikawa-maho",
+    "startedAt": "2014-04-01"
+  },
+  {
+    "memberId": "kasahara-momona",
+    "startedAt": "2015-04-01"
+  },
+  {
+    "memberId": "oota-haruka",
+    "startedAt": "2016-07-30"
   },
   {
     "memberId": "yamazaki-mei",
     "startedAt": "2016-07-30"
   },
   {
+    "memberId": "kawamura-ayano",
+    "startedAt": "2016-08-17"
+  },
+  {
     "memberId": "yokoyama-reina",
     "startedAt": "2016-08-17"
+  },
+  {
+    "memberId": "hashisako-rin",
+    "startedAt": "2016-08-17"
+  },
+  {
+    "memberId": "tamenaga-shion",
+    "startedAt": "2017-12-10"
   },
   {
     "memberId": "matsubara-yulia",
@@ -69,6 +105,10 @@
   },
   {
     "memberId": "hashida-honoka",
+    "startedAt": "2019-08-02"
+  },
+  {
+    "memberId": "hirayama-yuki",
     "startedAt": "2019-08-02"
   },
   {
@@ -84,6 +124,14 @@
     "startedAt": "2021-08-24"
   },
   {
+    "memberId": "goto-hana",
+    "startedAt": "2022-02-15"
+  },
+  {
+    "memberId": "shimoitani-yukiho",
+    "startedAt": "2022-08-09"
+  },
+  {
     "memberId": "kamimura-rena",
     "startedAt": "2022-08-09"
   },
@@ -96,8 +144,20 @@
     "startedAt": "2024-02-07"
   },
   {
+    "memberId": "yoshida-hikari",
+    "startedAt": "2024-02-07"
+  },
+  {
     "memberId": "sugihara-meisa",
     "startedAt": "2024-02-07"
+  },
+  {
+    "memberId": "nagano-momoha",
+    "startedAt": "2025-02-05"
+  },
+  {
+    "memberId": "sakamoto-aoi",
+    "startedAt": "2025-02-05"
   },
   {
     "memberId": "suzuki-moa",

@@ -442,6 +442,110 @@
     - [卒業公演後の本人の最後のブログ「愛をありがとう。田村芽実ですっ。」](https://ameblo.jp/angerme-amerika/entry-12165778188.html)（2016-05-31未明）に「今日のステージは、本当に楽しかった。」とある
   - 参考：卒業の発表は[公式ニュース「アンジュルム 田村芽実に関するお知らせ」](https://helloproject.com/news/4010/)（2015-12-20）。この時点では「2016年の春にアンジュルム、およびハロー！プロジェクトを卒業致します。」で、日付は未定だった
 
+### 室田瑞希（murota-mizuki）
+
+- 研修生加入：2012-03-01（[公式ニュースのスナップショット](https://web.archive.org/web/20150429155310/http://www.helloproject.com/news/2076/)）
+- グループ加入：2014-10-04（[公式ニュースのスナップショット](https://web.archive.org/web/20150429155310/http://www.helloproject.com/news/2076/)）
+- グループ卒業：2020-03-22（[本人のブログ](https://ameblo.jp/angerme-ss-shin/entry-12584111667.html)）
+
+### 相川茉穂（aikawa-maho）
+
+- 研修生加入：2014-04-01（[公式ニュースのスナップショット](https://web.archive.org/web/20150429155310/http://www.helloproject.com/news/2076/)）
+- グループ加入：2014-10-04（[公式ニュースのスナップショット](https://web.archive.org/web/20150429155310/http://www.helloproject.com/news/2076/)）
+- グループ卒業：2017-12-31（[公式ニュース](https://helloproject.com/news/7975/)）
+
+### 佐々木莉佳子（sasaki-rikako）
+
+- 研修生加入：2013-03-01（[公式ニュースのスナップショット](https://web.archive.org/web/20150429155310/http://www.helloproject.com/news/2076/)）
+- グループ加入：2014-10-04（[公式ニュースのスナップショット](https://web.archive.org/web/20150429155310/http://www.helloproject.com/news/2076/)）
+- グループ卒業：2024-06-19（[本人のブログ](https://ameblo.jp/angerme-ss-shin/entry-12857038048.html)）
+
+### 上國料萌衣（kamikokuryo-moe）
+
+- グループ加入：2015-11-11（[公式プロフィールのスナップショット](https://web.archive.org/web/20250609164338/https://helloproject.com/angerme/profile/moe_kamikokuryo/)）
+- グループ卒業：2025-06-18（[本人のブログ](https://ameblo.jp/angerme-ss-shin/entry-12911413924.html)）
+
+### 笠原桃奈（kasahara-momona）
+
+- 研修生加入：2015-04-01（[公式プロフィールのスナップショット](https://web.archive.org/web/20160616181747/http://www.helloproject.com/helloprokenshusei/profile/momona_kasahara/)）
+- グループ加入：2016-07-16（[公式ニュース](https://helloproject.com/news/5378/)）
+- グループ卒業：2021-11-15（[本人のブログ](https://ameblo.jp/angerme-ss-shin/entry-12710448729.html)）
+
+### 川村文乃（kawamura-ayano）
+
+- 研修生加入：2016-08-17（[公式ニュース](https://helloproject.com/news/5550/)）
+- グループ加入：2017-06-26（[公式ニュース](https://helloproject.com/news/7272/)）
+- グループ卒業：2024-11-28（[本人のブログ](https://ameblo.jp/angerme-ss-shin/entry-12876682772.html)）
+
+### 船木結（funaki-musubu）
+
+- 研修生加入：2013-09-22（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- グループ加入：2017-06-26（[公式ニュース](https://helloproject.com/news/7272/)）
+- グループ卒業：2020-12-09（[本人のブログ](https://ameblo.jp/angerme-ss-shin/entry-12643091309.html)）
+
+### 太田遥香（oota-haruka）
+
+- 研修生加入：2016-07-30（[Wikipedia](https://ja.wikipedia.org/wiki/%E5%A4%AA%E7%94%B0%E9%81%A5%E9%A6%99)）
+- グループ加入：2018-11-23（[公式ニュース](https://helloproject.com/news/9581/)）
+- グループ卒業：2020-10-13（[公式ニュース](https://helloproject.com/news/12467/)）
+- H!P卒業：2022-03-31（[事務所のお知らせのスナップショット](https://web.archive.org/web/20220406120522/https://www.up-front-promotion.co.jp/information/detail/14333)）
+- 要確認：メンバーIDは公式プロフィールのURL（haruka_oota）に倣ったが、公式の英字表記は確認できていない
+
+### 伊勢鈴蘭（ise-layla）
+
+- グループ加入：2018-11-23（[公式プロフィール](https://helloproject.com/angerme/layla_ise/)）
+
+### 橋迫鈴（hashisako-rin）
+
+- 研修生加入：2016-08-17（[公式ニュース](https://helloproject.com/news/5550/)）
+- グループ加入：2019-07-03（[公式プロフィール](https://helloproject.com/angerme/rin_hashisako/)）
+- 要確認：研修生加入日は新メンバーとして発表された日としたが、アンジュルム加入時の公式ニュースには2016年9月から所属とある
+
+### 川名凜（kawana-rin）
+
+- グループ加入：2020-11-02（[公式プロフィール](https://helloproject.com/angerme/rin_kawana/)）
+
+### 為永幸音（tamenaga-shion）
+
+- 研修生加入：2017-12-10（[公式ニュース](https://helloproject.com/news/7928/)）
+- グループ加入：2020-11-02（[公式プロフィール](https://helloproject.com/angerme/shion_tamenaga/)）
+
+### 松本わかな（matsumoto-wakana）
+
+- グループ加入：2020-11-02（[公式プロフィール](https://helloproject.com/angerme/wakana_matsumoto/)）
+
+### 平山遊季（hirayama-yuki）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-12-30（[公式プロフィール](https://helloproject.com/angerme/yuki_hirayama/)）
+
+### 下井谷幸穂（shimoitani-yukiho）
+
+- 研修生加入：2022-08-09（[公式ニュース](https://helloproject.com/news/14926/)）
+- グループ加入：2023-05-23（[公式プロフィール](https://helloproject.com/angerme/yukiho_shimoitani/)）
+
+### 後藤花（goto-hana）
+
+- 研修生加入：2022-02-15（[公式ニュース](https://helloproject.com/news/14168/)）
+- グループ加入：2023-05-23（[公式プロフィール](https://helloproject.com/angerme/hana_goto/)）
+
+### 長野桃羽（nagano-momoha）
+
+- 研修生加入：2025-02-05（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- グループ加入：2025-08-16（[公式プロフィール](https://helloproject.com/angerme/momoha_nagano/)）
+- 要確認：研修生加入日は、同期の鈴木もあに合わせて動画で発表された日としたが、公式ニュースは2025-02-06付け
+
+### 吉田光里（yoshida-hikari）
+
+- 研修生加入：2024-02-07（[公式ニュース](https://helloproject.com/news/16974/)）
+- グループ加入：2026-12-02（[公式プロフィール](https://helloproject.com/angerme/hikari_yoshida/)）
+
+### 坂本葵花（sakamoto-aoi）
+
+- 研修生加入：2025-02-05（[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%97%E3%83%AD%E7%A0%94%E4%BF%AE%E7%94%9F)）
+- グループ加入：2026-12-02（[公式プロフィール](https://helloproject.com/angerme/aoi_sakamoto/)）
+- 要確認：研修生加入日は、同期の鈴木もあに合わせて動画で発表された日としたが、公式ニュースは2025-02-06付け
+
 ## ロージークロニクル
 
 グループ加入日は全員2024-06-16とした。公式プロフィールでは全員の「ハロー！プロジェクト加入」が「2024年6月16日 (ロージークロニクル結成日)」となっている。
