@@ -324,6 +324,120 @@
     "endedAt": null
   },
   {
+    "memberId": "miyazaki-yuka",
+    "groupId": "juicejuice",
+    "startedAt": "2013-02-25",
+    "endedAt": "2019-06-17"
+  },
+  {
+    "memberId": "kanazawa-tomoko",
+    "groupId": "juicejuice",
+    "startedAt": "2013-02-25",
+    "endedAt": "2021-11-24"
+  },
+  {
+    "memberId": "takagi-sayuki",
+    "groupId": "juicejuice",
+    "startedAt": "2013-02-25",
+    "endedAt": "2021-02-12"
+  },
+  {
+    "memberId": "otsuka-aina",
+    "groupId": "juicejuice",
+    "startedAt": "2013-02-25",
+    "endedAt": "2013-07-05"
+  },
+  {
+    "memberId": "miyamoto-karin",
+    "groupId": "juicejuice",
+    "startedAt": "2013-02-25",
+    "endedAt": "2020-12-10"
+  },
+  {
+    "memberId": "uemura-akari",
+    "groupId": "juicejuice",
+    "startedAt": "2013-02-25",
+    "endedAt": "2024-06-14"
+  },
+  {
+    "memberId": "dambara-ruru",
+    "groupId": "juicejuice",
+    "startedAt": "2017-06-26",
+    "endedAt": null
+  },
+  {
+    "memberId": "yanagawa-nanami",
+    "groupId": "juicejuice",
+    "startedAt": "2017-06-26",
+    "endedAt": "2019-03-11"
+  },
+  {
+    "memberId": "inaba-manaka",
+    "groupId": "juicejuice",
+    "startedAt": "2018-06-13",
+    "endedAt": "2022-05-30"
+  },
+  {
+    "memberId": "kudo-yume",
+    "groupId": "juicejuice",
+    "startedAt": "2019-06-14",
+    "endedAt": null
+  },
+  {
+    "memberId": "matsunaga-riai",
+    "groupId": "juicejuice",
+    "startedAt": "2019-06-14",
+    "endedAt": null
+  },
+  {
+    "memberId": "inoue-rei",
+    "groupId": "juicejuice",
+    "startedAt": "2020-04-01",
+    "endedAt": null
+  },
+  {
+    "memberId": "arisawa-ichika",
+    "groupId": "juicejuice",
+    "startedAt": "2021-07-07",
+    "endedAt": null
+  },
+  {
+    "memberId": "irie-risa",
+    "groupId": "juicejuice",
+    "startedAt": "2021-07-07",
+    "endedAt": null
+  },
+  {
+    "memberId": "ebata-kisaki",
+    "groupId": "juicejuice",
+    "startedAt": "2021-07-07",
+    "endedAt": null
+  },
+  {
+    "memberId": "ishiyama-sakura",
+    "groupId": "juicejuice",
+    "startedAt": "2022-06-29",
+    "endedAt": null
+  },
+  {
+    "memberId": "endo-akari",
+    "groupId": "juicejuice",
+    "startedAt": "2022-06-29",
+    "endedAt": null
+  },
+  {
+    "memberId": "kawashima-mifu",
+    "groupId": "juicejuice",
+    "startedAt": "2023-05-23",
+    "endedAt": null
+  },
+  {
+    "memberId": "hayashi-niina",
+    "groupId": "juicejuice",
+    "startedAt": "2025-06-23",
+    "endedAt": null
+  },
+  {
     "memberId": "hashida-honoka",
     "groupId": "rosychronicle",
     "startedAt": "2024-06-16",
