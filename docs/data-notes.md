@@ -843,6 +843,62 @@
 
 - グループ加入：2026-06-16（[公式プロフィール](https://helloproject.com/beyooooonds/yuna_sugiyama/)）
 
+## OCHA NORMA
+
+グループ加入日は全員、OCHA NORMAの結成日の2021-12-12とした。
+
+### 斉藤円香（saito-madoka）
+
+- 研修生加入：2018-11-01（[公式ニュース](https://helloproject.com/news/9463/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 広本瑠璃（hiromoto-ruli）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 石栗奏美（ishiguri-kanami）
+
+- 研修生加入：2016-07-30（[本人のブログ](https://ameblo.jp/ocha-norma/entry-12756141129.html)、[公式ニュース](https://helloproject.com/news/5383/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+- グループ卒業：2025-03-21（[公式ニュース](https://helloproject.com/news/18643/)）
+- 要確認：メンバーIDは公式プロフィールのURL（kanami_ishiguri）に倣ったが、公式の英字表記は確認できていない
+
+### 米村姫良々（yonemura-kirara）
+
+- 研修生加入：2016-01-15（[公式ニュース](https://helloproject.com/news/4162/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 窪田七海（kubota-nanami）
+
+- 研修生加入：2017-12-10（[公式ニュース](https://helloproject.com/news/7928/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 田代すみれ（tashiro-sumire）
+
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+- グループ卒業：2025-03-11（[公式ニュース](https://helloproject.com/news/18596/)）
+- 要確認：メンバーIDは公式プロフィールのURL（sumire_tashiro）に倣ったが、公式の英字表記は確認できていない
+
+### 中山夏月姫（nakayama-natsume）
+
+- 研修生加入：2017-03-06（[公式ニュース](https://helloproject.com/news/6548/)）
+- グループ加入：2021-12-12（[本人のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 西﨑美空（nishizaki-miku）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 北原もも（kitahara-momo）
+
+- 研修生加入：2019-08-02（[公式ニュース](https://helloproject.com/news/10744/)）
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
+### 筒井澪心（tsutsui-roko）
+
+- グループ加入：2021-12-12（[中山夏月姫のブログ](https://ameblo.jp/ocha-norma/entry-12832312528.html)）
+
 ## ロージークロニクル
 
 グループ加入日は全員2024-06-16とした。公式プロフィールでは全員の「ハロー！プロジェクト加入」が「2024年6月16日 (ロージークロニクル結成日)」となっている。
