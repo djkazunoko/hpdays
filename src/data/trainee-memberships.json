@@ -68,6 +68,10 @@
     "startedAt": "2012-11-01"
   },
   {
+    "memberId": "ichioka-reina",
+    "startedAt": "2012-11-01"
+  },
+  {
     "memberId": "kaga-kaede",
     "startedAt": "2012-11-01"
   },
@@ -128,11 +132,19 @@
     "startedAt": "2014-11-29"
   },
   {
+    "memberId": "takase-kurumi",
+    "startedAt": "2015-03-08"
+  },
+  {
     "memberId": "ono-mizuho",
     "startedAt": "2015-04-01"
   },
   {
     "memberId": "yanagawa-nanami",
+    "startedAt": "2015-04-01"
+  },
+  {
+    "memberId": "maeda-kokoro",
     "startedAt": "2015-04-01"
   },
   {
@@ -142,6 +154,10 @@
   {
     "memberId": "kasahara-momona",
     "startedAt": "2015-04-01"
+  },
+  {
+    "memberId": "kiyono-momohime",
+    "startedAt": "2016-01-15"
   },
   {
     "memberId": "oota-haruka",
@@ -164,8 +180,28 @@
     "startedAt": "2016-08-17"
   },
   {
+    "memberId": "yamazaki-yuhane",
+    "startedAt": "2016-08-17"
+  },
+  {
+    "memberId": "nishida-shiori",
+    "startedAt": "2016-08-17"
+  },
+  {
     "memberId": "hashisako-rin",
     "startedAt": "2016-08-17"
+  },
+  {
+    "memberId": "shimakura-rika",
+    "startedAt": "2017-03-06"
+  },
+  {
+    "memberId": "eguchi-saya",
+    "startedAt": "2017-03-06"
+  },
+  {
+    "memberId": "okamura-minami",
+    "startedAt": "2017-03-06"
   },
   {
     "memberId": "matsunaga-riai",
@@ -249,6 +285,10 @@
   },
   {
     "memberId": "soma-yume",
+    "startedAt": "2024-02-07"
+  },
+  {
+    "memberId": "otsubo-mano",
     "startedAt": "2024-02-07"
   },
   {
