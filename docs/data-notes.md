@@ -757,6 +757,92 @@
 - 研修生加入：2024-02-07（[公式ニュース](https://helloproject.com/news/16974/)）
 - グループ加入：2025-08-16（[公式プロフィール](https://helloproject.com/tsubakifactory/itsuki_nishimura/)）
 
+## BEYOOOOONDS
+
+結成メンバーのグループ加入日は、BEYOOOOONDSの結成が発表され、結成記念日とされている2018-10-19とした。
+公式プロフィールのハロー！プロジェクト加入日は、一岡・高瀬・清野が2017-05-05（デビュー発表日）、ほかの6人が2018-06-09（グループ加入日）で、いずれもBEYOOOOONDSの結成より前の日になっている。
+
+- 2018-10-19：BEYOOOOONDSの結成とグループ名が発表された日
+  - [公式ニュース「新グループ、グループ名決定のお知らせ」](https://helloproject.com/news/9386/)
+  - [前田こころのブログ](https://ameblo.jp/beyooooonds-rfro/entry-12704905138.html)（2021-10-19）に「本日、10月19日で」「結成3周年を迎えました」とある
+
+### 一岡伶奈（ichioka-reina）
+
+- 研修生加入：2012-11-01（[金澤朋子のブログ](https://ameblo.jp/juicejuice-official/entry-12707563890.html)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+- グループ卒業：2024-03-01（[公式ニュース](https://helloproject.com/news/17058/)）
+- 要確認：研修生加入日は同期の金澤朋子のブログに合わせたが、公式プロフィールのスナップショットには2012年12月とあり、メンバーIDも公式の英字表記を確認できていない
+
+### 高瀬くるみ（takase-kurumi）
+
+- 研修生加入：2015-03-08（[本人のツアー日記のスナップショット](https://web.archive.org/web/20150309071806/http://www.up-fc.jp/helloproject/member/egg/blog_tamago/?cat=47&m=20150308)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+- グループ卒業：2026-06-16（[本人のブログ](https://ameblo.jp/beyooooonds-rfro/entry-12969985214.html)）
+
+### 島倉りか（shimakura-rika）
+
+- 研修生加入：2017-03-06（[公式ニュース](https://helloproject.com/news/6548/)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+- グループ卒業：2025-06-09（[本人のブログ](https://ameblo.jp/beyooooonds-chicatetsu/entry-12909683686.html)）
+- 要確認：メンバーIDは公式プロフィールのURL（rika_shimakura）に倣ったが、公式の英字表記は確認できていない
+
+### 前田こころ（maeda-kokoro）
+
+- 研修生加入：2015-04-01（[公式プロフィールのスナップショット](https://web.archive.org/web/20170707175505/http://www.helloproject.com/helloprokenshusei/profile/kokoro_maeda)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+
+### 山﨑夢羽（yamazaki-yuhane）
+
+- 研修生加入：2016-08-17（[公式ニュース](https://helloproject.com/news/5550/)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+- グループ卒業：2024-06-27（[本人のブログ](https://ameblo.jp/beyooooonds-rfro/entry-12857910945.html)）
+- 要確認：メンバーIDは公式プロフィールのURL（yuhane_yamazaki）に倣ったが、公式の英字表記は確認できていない
+
+### 西田汐里（nishida-shiori）
+
+- 研修生加入：2016-08-17（[公式ニュース](https://helloproject.com/news/5550/)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+
+### 江口紗耶（eguchi-saya）
+
+- 研修生加入：2017-03-06（[公式ニュース](https://helloproject.com/news/6548/)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+
+### 岡村美波（okamura-minami）
+
+- 研修生加入：2017-03-06（[公式ニュース](https://helloproject.com/news/6548/)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+
+### 清野桃々姫（kiyono-momohime）
+
+- 研修生加入：2016-01-15（[公式ニュース](https://helloproject.com/news/4162/)）
+- グループ加入：2018-10-19（[公式ニュース](https://helloproject.com/news/9386/)）
+
+### 平井美葉（hirai-miyo）
+
+- グループ加入：2018-12-03（[公式プロフィール](https://helloproject.com/beyooooonds/miyo_hirai/)）
+
+### 小林萌花（kobayashi-honoka）
+
+- グループ加入：2018-12-03（[公式プロフィール](https://helloproject.com/beyooooonds/honoka_kobayashi/)）
+
+### 里吉うたの（satoyoshi-utano）
+
+- グループ加入：2018-12-03（[公式プロフィール](https://helloproject.com/beyooooonds/utano_satoyoshi/)）
+
+### 小島はな（kojima-hana）
+
+- グループ加入：2026-06-16（[公式プロフィール](https://helloproject.com/beyooooonds/hana_kojima/)）
+
+### 大坪茉乃（otsubo-mano）
+
+- 研修生加入：2024-02-07（[公式ニュース](https://helloproject.com/news/16974/)）
+- グループ加入：2026-06-16（[公式プロフィール](https://helloproject.com/beyooooonds/mano_otsubo/)）
+
+### 杉山結菜（sugiyama-yuna）
+
+- グループ加入：2026-06-16（[公式プロフィール](https://helloproject.com/beyooooonds/yuna_sugiyama/)）
+
 ## ロージークロニクル
 
 グループ加入日は全員2024-06-16とした。公式プロフィールでは全員の「ハロー！プロジェクト加入」が「2024年6月16日 (ロージークロニクル結成日)」となっている。
