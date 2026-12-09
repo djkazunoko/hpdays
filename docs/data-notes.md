@@ -31,6 +31,162 @@
 
 ## モーニング娘。
 
+### 中澤裕子（nakazawa-yuko）
+
+- グループ加入：1997-09-14（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2001-04-15（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 石黒彩（ishiguro-aya）
+
+- グループ加入：1997-09-14（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2000-01-07（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 飯田圭織（iida-kaori）
+
+- グループ加入：1997-09-14（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2005-01-30（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 安倍なつみ（abe-natsumi）
+
+- グループ加入：1997-09-14（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2004-01-25（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 福田明日香（fukuda-asuka）
+
+- グループ加入：1997-09-14（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：1999-04-18（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 保田圭（yasuda-kei）
+
+- グループ加入：1998-05-03（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2003-05-05（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 矢口真里（yaguchi-mari）
+
+- グループ加入：1998-05-03（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2005-04-14（[公式ニュースのスナップショット](https://web.archive.org/web/20140309053354/http://www.helloproject.com/news/050414-1.html)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 市井紗耶香（ichii-sayaka）
+
+- グループ加入：1998-05-03（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2000-05-21（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 後藤真希（goto-maki）
+
+- グループ加入：1999-08-22（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2002-09-23（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2007-10-28（[公式ニュースのスナップショット](https://web.archive.org/web/20071030140405/http://www.helloproject.com:80/newslist/goto_0710290900.html)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 石川梨華（ishikawa-rika）
+
+- グループ加入：2000-04-16（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2005-05-07（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 吉澤ひとみ（yoshizawa-hitomi）
+
+- グループ加入：2000-04-16（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2007-05-06（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 辻希美（tsuji-nozomi）
+
+- グループ加入：2000-04-16（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2004-08-01（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 加護亜依（kago-ai）
+
+- グループ加入：2000-04-16（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2004-08-01（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2007-03-26（[所属事務所の発表のスナップショット](https://web.archive.org/web/20070416163818/http://www.up-front-works.jp/schedule.html#070326-1)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 高橋愛（takahashi-ai）
+
+- グループ加入：2001-08-26（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2011-09-30（[本人のブログ](https://ameblo.jp/takahashiai-blog/entry-11034563574.html)）
+
+### 紺野あさ美（konno-asami）
+
+- グループ加入：2001-08-26（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2006-07-23（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 小川麻琴（ogawa-makoto）
+
+- グループ加入：2001-08-26（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2006-08-27（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 新垣里沙（niigaki-risa）
+
+- グループ加入：2001-08-26（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2012-05-18（[本人のブログのスナップショット](https://web.archive.org/web/20140725091701/http://ameblo.jp/nigaki-risa/entry-11254337788.html)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 藤本美貴（fujimoto-miki）
+
+- グループ加入：2003-01-06（[公式ニュースのスナップショット](https://web.archive.org/web/20050209090248/http://www.helloproject.com:80/news/miki.html)）
+- グループ卒業：2007-06-01（[公式ニュースのスナップショット](https://web.archive.org/web/20110616040526/http://www.helloproject.com/news/hujimoto_0706011852.html)）
+- H!P加入：2002-01-02（[Wikipedia「藤本美貴」](https://ja.wikipedia.org/wiki/%E8%97%A4%E6%9C%AC%E7%BE%8E%E8%B2%B4)）
+- H!P卒業：2009-03-31（[公式ニュースのスナップショット](https://web.archive.org/web/20090508042542/http://www.helloproject.com:80/news/hello_0810191500.html)、[つんく♂のブログ](https://ameblo.jp/tsunku-blog/entry-10153669268.html)）
+
+### 亀井絵里（kamei-eri）
+
+- グループ加入：2003-01-19（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2010-12-15（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 道重さゆみ（michishige-sayumi）
+
+- グループ加入：2003-01-19（[公式プロフィールのスナップショット](https://web.archive.org/web/20140424052320/http://helloproject.com/morningmusume/profile/sayumi_michishige/)）
+- グループ卒業：2014-11-26（[本人のブログ](https://ameblo.jp/sayumimichishige-blog/entry-11957542334.html)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 田中れいな（tanaka-reina）
+
+- グループ加入：2003-01-19（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2013-05-21（[本人のブログ](https://ameblo.jp/tanakareina-blog/entry-11535217754.html)）
+
+### 久住小春（kusumi-koharu）
+
+- グループ加入：2005-05-01（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2009-12-06（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### 光井愛佳（mitsui-aika）
+
+- グループ加入：2006-12-10（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2012-05-18（[公式ニュースのスナップショット](https://web.archive.org/web/20131230232016/http://www.helloproject.com/news/1205041300_musume.html)）
+- H!P卒業：2018-11-03（[公式ニュース](https://helloproject.com/news/9497/)）
+- 要確認：メンバーIDの公式の英字表記は確認できていない
+
+### ジュンジュン（junjun）
+
+- グループ加入：2007-03-15（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2010-12-15（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- 要確認：生年月日はWikipediaによる実際の誕生日としたが、在籍時の公式プロフィールでは2月11日とされ、メンバーIDの公式の英字表記は確認できていない
+
+### リンリン（rinrin）
+
+- 研修生加入：2007-01-02（[Wikipedia「ハロー!プロジェクトの作品・出演一覧」](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AD%E3%83%BC!%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E4%BD%9C%E5%93%81%E3%83%BB%E5%87%BA%E6%BC%94%E4%B8%80%E8%A6%A7)）
+- グループ加入：2007-03-15（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- グループ卒業：2010-12-15（[Wikipedia「モーニング娘。」](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%A8%98%E3%80%82)）
+- 要確認：研修生加入日は、ファンの間で加入日とされている、エッグ留学生として出演したコンサートの初日としたが、一次情報では確認できておらず、メンバーIDも公式プロフィールのURL（profile_rinrin）に倣ったもの
+
 ### 譜久村聖（fukumura-mizuki）
 
 - 研修生加入日：2008-06-22
@@ -103,7 +259,7 @@
     - [卒業公演後の本人の最後のブログ](https://ameblo.jp/morningmusume-10ki/entry-12877624713.html)（2024-12-07未明）
   - 参考：[卒業に関する公式ニュース](https://helloproject.com/news/17477/)は2024-05-26。秋ツアーをもって卒業すると発表された
 
-### 佐藤優樹（sato-masaki）
+### 佐藤優樹（satou-masaki）
 
 - モーニング娘。加入日：2011-09-29
   - [公式プロフィールのスナップショット（2021-12-13）](https://web.archive.org/web/20211213073004/http://helloproject.com/morningmusume/profile/masaki_satou/)のハロー！プロジェクト加入日（モーニング娘。加入日）
@@ -115,7 +271,7 @@
     - [卒業スペシャルのライブビューイングの公式ニュース](https://helloproject.com/news/13800/)
     - [本人の最後のブログ](https://ameblo.jp/morningmusume-10ki/entry-12715422540.html)（2021-12-13）。卒業公演の当日、公演前に投稿された
 
-### 工藤遥（kudo-haruka）
+### 工藤遥（kudou-haruka）
 
 - 研修生加入日：2010-03-27
   - ハロプロエッグの新メンバーとして初お披露目された「2010 ハロー！プロジェクト新人公演 3月 〜横浜GOLD!〜」の日（横浜BLITZ）
