@@ -82,6 +82,7 @@
 - 現役・卒業済みは、基準日時点で卒業日を迎えたかどうかで判定する。卒業日当日は現役とし、翌日から卒業済みとする。Hello! Project全体のランキングではHello! Project在籍期間、グループ別のランキングではグループ在籍1件ごとに判定する。グループを卒業してHello! Projectに残っている人は、そのグループのランキングでは卒業済みとなる。
 - ランキングを現役・卒業済みで絞り込む場合は、絞り込んだ対象の中で順位を付け直す。
 - ランキングの対象は、基準日時点で在籍日数が1日以上の人とする。基準日より後に加入した人と、加入日が月までしか分からず基準日がその月末より前の人は含めない。
+- 在籍期間の重なりは、在籍日数と同じく加入日と終了日の両方を含めて判定する。あるメンバーの卒業日に別のメンバーが加入した場合も、在籍期間が重なるとみなす。
 
 参照：[Issue #4の数え方](https://github.com/djkazunoko/hpdays/issues/4#issuecomment-5596338412)、
 [Issue #15](https://github.com/djkazunoko/hpdays/issues/15)、
@@ -90,7 +91,8 @@
 [Issue #21の決定事項](https://github.com/djkazunoko/hpdays/issues/21#issuecomment-6595817335)、
 [Hello! Project在籍の定義](https://github.com/djkazunoko/hpdays/issues/25#issuecomment-6768120557)、
 [PR #38](https://github.com/djkazunoko/hpdays/pull/38)、
-[PR #42](https://github.com/djkazunoko/hpdays/pull/42)
+[PR #42](https://github.com/djkazunoko/hpdays/pull/42)、
+[Issue #43の設計](https://github.com/djkazunoko/hpdays/issues/43#issuecomment-7552836519)
 
 ## URL設計
 
@@ -118,6 +120,12 @@
   - 存在しない日付・形式が違う値・未来の日付：今日時点を表示し、`date` をなくす
   - 対象の最も古い加入日より前の日付：最も古い加入日時点を表示し、`date` をその日にする
 - URLを書き換える場合も、`utm_source` などランキングの条件ではないパラメータは、アクセス解析で使われるため残す。
+- タイムラインの選択中のメンバーは `member`、指定日は `date` クエリパラメータで表す（`?member=yamazaki-mei`、`?date=2010-01-01`）。メンバーの選択と指定日はどちらか一方だけとする。
+- タイムラインで `date` がない場合は、日付を指定していない（誰も薄くしない）状態とする。ランキングとは異なり、今日時点を表さない。
+- タイムラインのクエリパラメータが解釈できない値や範囲外の値の場合も、ランキングと同じく表示内容に合わせてURLを書き換え、履歴を置き換える。`utm_source` なども残す。
+  - `date`：ランキングと同じく扱う
+  - 存在しないメンバー、対象のグループに在籍していないメンバー：`member` をなくす
+  - `member` と `date` の両方がある：`member` を残し、`date` をなくす
 - ズーム倍率、スクロール位置、hover状態など、一時的なUI状態までURLに保持する必要はない。
 - メンバー比較など、将来の機能のURLは必要になった時点で決定する。
 - 直接アクセスされたURLは、Cloudflare Workersが `index.html` を返し、React Routerで表示する画面を決める。この動作は `wrangler.jsonc` の `not_found_handling: "single-page-application"` で明示的に設定し、存在しないページもReact Routerで表示する。
@@ -129,7 +137,8 @@
 [PR #38](https://github.com/djkazunoko/hpdays/pull/38)、
 [PR #40](https://github.com/djkazunoko/hpdays/pull/40)、
 [PR #41](https://github.com/djkazunoko/hpdays/pull/41)、
-[PR #42](https://github.com/djkazunoko/hpdays/pull/42)
+[PR #42](https://github.com/djkazunoko/hpdays/pull/42)、
+[Issue #43の設計](https://github.com/djkazunoko/hpdays/issues/43#issuecomment-7552836519)
 
 ## 画面設計
 
@@ -157,8 +166,21 @@
 - ランキングの指定日は年・月・日のプルダウンで選び、選んだ時点でその日付のURLへ移動する。年・月・日とも古い順に並べる。「今日」のリンクで今日時点に戻せるようにする。
 - 選べる日付は、対象（Hello! Project全体・各グループ）の最も古い加入日から今日までとする。月までしか分からない加入日は、在籍日数の計算と同じく月末とする。上限は対象にかかわらず今日とし、活動を終了したグループでも、終了後は全員OGとしてランキングを表示する。
 - ランキングのメンバー名は、メンバー詳細へのリンクにする。
+- タイムラインは、グループ別ではそのグループに在籍した人、Hello! Project全体では在籍した人を、1人1行で表示する。Hello! Project全体ではHello! Project在籍期間を1本のバーにする。
+- Hello! Project全体のバーは、グループに在籍している期間を濃く、それ以外のHello! Project在籍期間（研修生、ソロ、グループ卒業後など）を薄くする。研修生期間そのものは描かない。
+- タイムラインの行は加入日の古い順に並べ、同じ日に加入した人は年上から並べる。
+- タイムラインは横を時間とし、対象の最も古い加入日の年の初めから今日までを表示する。画面の幅に合わせ、1年あたりが最小幅を下回る場合は横にスクロールさせる。目盛りは年単位とし、名前の列は左に固定する。
+- バーには文字を入れず、加入日・卒業日・在籍日数はメンバーを選んだときに表示する。現役とOGが一目で分かる表示にする。
+- 月までしか分からない加入日は、在籍日数の計算と同じく月末の位置から描き、特別な描き方はしない。
+- タイムラインのメンバーは行を押して選び、もう一度押すと選択を解除する。選んだメンバーの在籍期間に帯をかけ、在籍期間が重ならないメンバーを薄くする。
+- タイムラインの指定日は、ランキングと同じ年・月・日のプルダウンで選ぶ。指定日に縦線を引き、その日に在籍していなかったメンバーを薄くする。
+- メンバーの選択と指定日は、どちらか一方だけを使える。メンバーを選ぶと指定日は外れ、日付を指定するとメンバーの選択は外れる。
+- 条件に合わないメンバーは薄くするだけとし、非表示にはしない。
+- タイムラインからメンバー詳細へは、メンバーを選んだときに表示する欄のリンクで移動する。
+- タイムラインの対象はリンクで切り替え、`member` または `date` を引き継ぐ。ランキングとタイムラインの間では、対象と `date` を引き継ぎ、`status` と `member` は引き継がない。
 - メンバー詳細には、メンバー名、Hello! Project在籍期間・在籍日数、研修生加入日（研修生歴がある場合）、グループごとの在籍期間・在籍日数を表示する。グループ在籍は加入日の古い順に並べる。
 - メンバー詳細からランキングへは、Hello! Project全体のランキングへのリンクと、グループ名からそのグループのランキングへのリンクで戻れるようにする。現役・OGの絞り込みは引き継がない。
+- メンバー詳細からは、Hello! Project全体と在籍したグループのタイムラインへ、そのメンバーを選んだ状態で移動できるようにする。
 - 日付は「2008年6月22日」の形式で表示し、月までしか分からない日付は日を補わず「2020年1月」と表示する。現役の在籍期間は終了日の代わりに「現在」と表示する。
 
 参照：[Issue #13の画面設計](https://github.com/djkazunoko/hpdays/issues/13#issuecomment-5676335637)、
@@ -167,7 +189,8 @@
 [PR #38](https://github.com/djkazunoko/hpdays/pull/38)、
 [PR #40](https://github.com/djkazunoko/hpdays/pull/40)、
 [PR #41](https://github.com/djkazunoko/hpdays/pull/41)、
-[PR #42](https://github.com/djkazunoko/hpdays/pull/42)
+[PR #42](https://github.com/djkazunoko/hpdays/pull/42)、
+[Issue #43の設計](https://github.com/djkazunoko/hpdays/issues/43#issuecomment-7552836519)
 
 ## 実装方針
 
@@ -186,20 +209,26 @@
 - ランキングの指定日は、指定がない（今日時点）場合を `null` で表し、固定の日付と区別する。ランキングの計算処理は基準日を引数で受け取る。
 - 月までしか分からない日付を月末とする境界は、在籍日数の計算と選べる最も古い日付の計算で同じ関数（`parseMembershipDate`）を使い、選べる日付のランキングが空にならないようにする。
 - クエリパラメータの解釈と、表示内容に合わせたURLの組み立ては `src/utils` で行い、URLの書き換え（リダイレクト）はルート定義で行う。
+- タイムラインの行の作成と並び順、在籍期間の重なりや指定日の在籍の判定も `src/utils` で行う。日付からバーの位置や幅への変換は表示の処理とする。
+- `normalizeRankingDate`・`updateRankingQueryString` など名前がランキング専用の処理は、タイムラインでも使う時点で名前を変えて共通化する。
 
 参照：[PR #22](https://github.com/djkazunoko/hpdays/pull/22)、
 [PR #30](https://github.com/djkazunoko/hpdays/pull/30)、
 [PR #38](https://github.com/djkazunoko/hpdays/pull/38)、
 [PR #40](https://github.com/djkazunoko/hpdays/pull/40)、
 [PR #41](https://github.com/djkazunoko/hpdays/pull/41)、
-[PR #42](https://github.com/djkazunoko/hpdays/pull/42)
+[PR #42](https://github.com/djkazunoko/hpdays/pull/42)、
+[Issue #43の設計](https://github.com/djkazunoko/hpdays/issues/43#issuecomment-7552836519)
 
 ### ライブラリ
 
 - ルーティングにはReact Routerを使用する。`/rankings/:groupId` などのパスパラメータや存在しないページの扱いが必要になるため、自前でパスを分岐させない。
 - 画面のテストにはTesting Libraryとjsdomを使用し、表示されるテキストや要素の役割で検証する。jsdomは画面のテストファイルだけで指定し、計算処理のテストはNode環境で実行する。
+- タイムラインはHTMLとCSSだけで描き、タイムラインやグラフのライブラリは使わない。行数は数百程度のため、見えている行だけを描く仮想化も行わない。
+- CSSはCSS Modulesで、コンポーネントごとのファイル（例：`TimelinePage.module.css`）に書く。Viteの標準機能でライブラリが不要で、クラス名がぶつからず、TSXに見た目の指定が入らない。
 
-参照：[PR #22](https://github.com/djkazunoko/hpdays/pull/22)
+参照：[PR #22](https://github.com/djkazunoko/hpdays/pull/22)、
+[Issue #43の設計](https://github.com/djkazunoko/hpdays/issues/43#issuecomment-7552836519)
 
 ### CI・開発環境
 
