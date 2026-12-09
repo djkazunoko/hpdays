@@ -103,7 +103,7 @@
     - [卒業公演後の本人の最後のブログ](https://ameblo.jp/morningmusume-10ki/entry-12877624713.html)（2024-12-07未明）
   - 参考：[卒業に関する公式ニュース](https://helloproject.com/news/17477/)は2024-05-26。秋ツアーをもって卒業すると発表された
 
-### 佐藤優樹（sato-masaki）
+### 佐藤優樹（satou-masaki）
 
 - モーニング娘。加入日：2011-09-29
   - [公式プロフィールのスナップショット（2021-12-13）](https://web.archive.org/web/20211213073004/http://helloproject.com/morningmusume/profile/masaki_satou/)のハロー！プロジェクト加入日（モーニング娘。加入日）
@@ -115,7 +115,7 @@
     - [卒業スペシャルのライブビューイングの公式ニュース](https://helloproject.com/news/13800/)
     - [本人の最後のブログ](https://ameblo.jp/morningmusume-10ki/entry-12715422540.html)（2021-12-13）。卒業公演の当日、公演前に投稿された
 
-### 工藤遥（kudo-haruka）
+### 工藤遥（kudou-haruka）
 
 - 研修生加入日：2010-03-27
   - ハロプロエッグの新メンバーとして初お披露目された「2010 ハロー！プロジェクト新人公演 3月 〜横浜GOLD!〜」の日（横浜BLITZ）
