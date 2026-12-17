@@ -102,6 +102,16 @@ describe("TimelinePage", () => {
     expect(left + width).toBeCloseTo(100)
   })
 
+  test("今日より後に卒業する在籍は今日まで描く", () => {
+    renderTimelinePage({
+      rows: [createTimelineRow({ startedAt: "2025-07-02", endedAt: "2026-01-10", isActive: true })],
+      today: new Date(2025, 11, 31),
+    })
+
+    const { left, width } = getBarStyle(getRows()[0])
+    expect(left + width).toBeCloseTo(100)
+  })
+
   test("最も古い加入日の年から今日の年までの目盛りを表示する", () => {
     renderTimelinePage({ minDate: new Date(2023, 5, 1), today: new Date(2025, 11, 31) })
 
