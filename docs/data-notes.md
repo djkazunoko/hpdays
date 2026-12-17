@@ -298,7 +298,10 @@
 - モーニング娘。加入日：2012-09-14
   - [公式プロフィール](https://helloproject.com/morningmusume/sakura_oda/)のモーニング娘。加入日
   - 参考：[モーニング娘。11期加入の公式ニュース](https://helloproject.com/news/732/)
-- 参考：2026-12-11の横浜アリーナ公演で卒業予定
+- グループ卒業日：2026-12-11
+  - 卒業公演「モーニング娘。'26 コンサートツアー秋「超 Heartful 11 コスモス」～小田さくら FINAL～」の日（横浜アリーナ）。モーニング娘。と同時にH!Pも卒業
+    - [卒業公演後の本人の最後のブログ](https://ameblo.jp/morningmusume-10ki/entry-12987223452.html)（2026-12-11）
+    - [卒業を発表した本人のブログ](https://ameblo.jp/morningmusume-10ki/entry-12913963214.html)に「2026年をもってモーニング娘。及びハロー！プロジェクトを卒業する予定」とある
 
 ### 尾形春水（ogata-haruna）
 
