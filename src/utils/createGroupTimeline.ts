@@ -1,0 +1,25 @@
+import type { GroupMembership, Member, TimelineRow } from "../types/data"
+import { matchesMembershipStatusFilter } from "./matchesMembershipStatusFilter"
+
+// グループに在籍した人を1人1行にする。加入日の古い順に並べ、同じ日に加入した人は年上から並べる。
+export function createGroupTimeline(
+  groupId: string,
+  members: Member[],
+  groupMemberships: GroupMembership[],
+  currentDate = new Date(),
+): TimelineRow[] {
+  return groupMemberships
+    .filter((groupMembership) => groupMembership.groupId === groupId)
+    .map((groupMembership) => {
+      const member = members.find((member) => member.id === groupMembership.memberId)
+      if (!member) throw new Error(`Member not found: ${groupMembership.memberId}`)
+
+      return {
+        member,
+        startedAt: groupMembership.startedAt,
+        endedAt: groupMembership.endedAt,
+        isActive: matchesMembershipStatusFilter(groupMembership, "active", currentDate),
+      }
+    })
+    .sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.member.birthday.localeCompare(b.member.birthday))
+}

@@ -282,7 +282,33 @@ describe("App", () => {
     expect(screen.getByRole("heading", { level: 1, name: "ハロプロ在籍日数ランキング" })).toBeDefined()
   })
 
-  test.each(["/rankings/unknown-group", "/members", "/members/unknown-member", "/unknown-page"])(
+  test("/timelines/:groupId でそのグループに在籍した全メンバーのタイムラインを表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole("heading", { name: "モーニング娘。 在籍タイムライン" })).toBeDefined()
+    const rows = within(screen.getByRole("list", { name: "メンバー" })).getAllByRole("listitem")
+    expect(rows.map((row) => row.textContent).sort()).toEqual(getMemberNames(
+      groupMemberships.filter((membership) => membership.groupId === "morningmusume").map((membership) => membership.memberId),
+    ))
+  })
+
+  test("タイムラインのグループのリンクを選ぶと、そのグループのタイムラインを表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "アンジュルム" }))
+
+    expect(screen.getByRole("heading", { name: "アンジュルム 在籍タイムライン" })).toBeDefined()
+  })
+
+  test.each(["/rankings/unknown-group", "/timelines/unknown-group", "/members", "/members/unknown-member", "/unknown-page"])(
     "%sは存在しないページを表示する",
     (path) => {
       render(

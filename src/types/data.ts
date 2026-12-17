@@ -55,3 +55,9 @@ export type MemberDetail = {
 }
 
 export type MembershipStatusFilter = "all" | "active" | "graduated"
+
+// タイムラインの1行。currentDate時点で現役かどうかを含める。
+export type TimelineRow = MembershipPeriod & {
+  member: Member
+  isActive: boolean
+}

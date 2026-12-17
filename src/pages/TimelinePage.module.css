@@ -1,0 +1,123 @@
+.page {
+  text-align: left;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legendSwatch {
+  width: 16px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+.timeline {
+  /* 現在いちばん長い名前（全角6文字）が収まる幅。 */
+  --name-width: 7em;
+  --min-year-width: 48px;
+  min-width: calc(var(--name-width) + var(--year-count) * var(--min-year-width));
+  font-size: 14px;
+}
+
+.axis {
+  display: flex;
+  height: 24px;
+}
+
+/* 横にスクロールしても名前が見えるよう、名前の列を左に固定する。 */
+.nameColumn {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: none;
+  width: var(--name-width);
+  background: var(--bg);
+}
+
+.years {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year {
+  position: absolute;
+  bottom: 0;
+  padding-left: 2px;
+  color: var(--text);
+}
+
+.body {
+  position: relative;
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0 0 0 var(--name-width);
+  pointer-events: none;
+}
+
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--border);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  height: 24px;
+}
+
+.name {
+  padding-right: 4px;
+  box-sizing: border-box;
+  line-height: 24px;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+}
+
+.bar {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  min-width: 2px;
+  border-radius: 2px;
+}
+
+.active {
+  background: var(--accent);
+}
+
+.graduated {
+  background: var(--text);
+  opacity: 0.4;
+}
