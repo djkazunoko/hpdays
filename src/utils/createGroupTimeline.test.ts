@@ -1,0 +1,79 @@
+import { describe, expect, test } from "vitest"
+import type { GroupMembership, Member } from "../types/data"
+import { createGroupTimeline } from "./createGroupTimeline"
+
+describe("createGroupTimeline", () => {
+  test("グループに在籍した人を加入日の古い順に並べ、同じ日に加入した人は年上から並べる", () => {
+    const members: Member[] = [
+      { id: "yamazaki-mei", name: "山﨑愛生", birthday: "2005-06-28" },
+      { id: "ikuta-erina", name: "生田衣梨奈", birthday: "1997-07-07" },
+      { id: "fukumura-mizuki", name: "譜久村聖", birthday: "1996-10-30" },
+      { id: "takahashi-ai", name: "高橋愛", birthday: "1986-09-14" },
+    ]
+
+    const memberships: GroupMembership[] = [
+      { memberId: "yamazaki-mei", groupId: "morningmusume", startedAt: "2019-06-22", endedAt: null },
+      { memberId: "ikuta-erina", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2025-07-08" },
+      { memberId: "fukumura-mizuki", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2023-11-29" },
+      { memberId: "takahashi-ai", groupId: "morningmusume", startedAt: "2001-08-26", endedAt: "2011-09-30" },
+    ]
+
+    const timeline = createGroupTimeline("morningmusume", members, memberships, new Date(2026, 8, 10))
+
+    expect(timeline.map((row) => row.member.id)).toEqual([
+      "takahashi-ai",
+      "fukumura-mizuki",
+      "ikuta-erina",
+      "yamazaki-mei",
+    ])
+  })
+
+  test("ほかのグループの在籍は含めない", () => {
+    const members: Member[] = [
+      { id: "yamazaki-mei", name: "山﨑愛生", birthday: "2005-06-28" },
+      { id: "kawamura-ayano", name: "川村文乃", birthday: "1999-07-07" },
+    ]
+
+    const memberships: GroupMembership[] = [
+      { memberId: "yamazaki-mei", groupId: "morningmusume", startedAt: "2019-06-22", endedAt: null },
+      { memberId: "kawamura-ayano", groupId: "angerme", startedAt: "2017-06-26", endedAt: "2024-11-28" },
+    ]
+
+    const timeline = createGroupTimeline("morningmusume", members, memberships, new Date(2026, 8, 10))
+
+    expect(timeline.map((row) => row.member.id)).toEqual(["yamazaki-mei"])
+  })
+
+  test("在籍期間と、今日時点で現役かどうかを含める。卒業日当日は現役とし、翌日からOGとする", () => {
+    const fukumuraMizuki: Member = { id: "fukumura-mizuki", name: "譜久村聖", birthday: "1996-10-30" }
+    const memberships: GroupMembership[] = [
+      { memberId: "fukumura-mizuki", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2023-11-29" },
+    ]
+
+    expect(createGroupTimeline("morningmusume", [fukumuraMizuki], memberships, new Date(2023, 10, 29))).toEqual([
+      { member: fukumuraMizuki, startedAt: "2011-01-02", endedAt: "2023-11-29", isActive: true },
+    ])
+    expect(createGroupTimeline("morningmusume", [fukumuraMizuki], memberships, new Date(2023, 10, 30))).toEqual([
+      { member: fukumuraMizuki, startedAt: "2011-01-02", endedAt: "2023-11-29", isActive: false },
+    ])
+  })
+
+  test("卒業日のない在籍は現役とする", () => {
+    const yamazakiMei: Member = { id: "yamazaki-mei", name: "山﨑愛生", birthday: "2005-06-28" }
+    const memberships: GroupMembership[] = [
+      { memberId: "yamazaki-mei", groupId: "morningmusume", startedAt: "2019-06-22", endedAt: null },
+    ]
+
+    expect(createGroupTimeline("morningmusume", [yamazakiMei], memberships, new Date(2026, 8, 10))).toEqual([
+      { member: yamazakiMei, startedAt: "2019-06-22", endedAt: null, isActive: true },
+    ])
+  })
+
+  test("グループ在籍データに対応するメンバーが存在しない場合はエラーになる", () => {
+    const memberships: GroupMembership[] = [
+      { memberId: "ikuta-erina", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2025-07-08" },
+    ]
+
+    expect(() => createGroupTimeline("morningmusume", [], memberships)).toThrow("Member not found: ikuta-erina")
+  })
+})

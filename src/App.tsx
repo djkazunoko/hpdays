@@ -6,8 +6,10 @@ import traineeMemberships from './data/trainee-memberships.json'
 import { MemberDetailPage } from './pages/MemberDetailPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RankingPage } from './pages/RankingPage'
+import { TimelinePage } from './pages/TimelinePage'
 import type { Group } from './types/data'
 import { createGroupRanking } from './utils/createGroupRanking'
+import { createGroupTimeline } from './utils/createGroupTimeline'
 import { createHelloProjectRanking } from './utils/createHelloProjectRanking'
 import { createMemberDetail } from './utils/createMemberDetail'
 import { getEarliestMembershipStartDate } from './utils/getEarliestMembershipStartDate'
@@ -59,6 +61,18 @@ function GroupRankingRoute() {
   return <RankingRoute selectedGroup={group} />
 }
 
+function GroupTimelineRoute() {
+  const { groupId } = useParams()
+  const group = groups.find((group) => group.id === groupId)
+  if (!group) return <NotFoundPage />
+
+  const today = new Date()
+  const minDate = getEarliestMembershipStartDate(group.id, members, groupMemberships, traineeMemberships)
+  const rows = createGroupTimeline(group.id, members, groupMemberships, today)
+
+  return <TimelinePage groups={groups} selectedGroup={group} rows={rows} minDate={minDate} today={today} />
+}
+
 function MemberDetailRoute() {
   const { memberId } = useParams()
   // :memberId にマッチしたルートなので、memberIdは必ず存在する。
@@ -75,6 +89,7 @@ function App() {
       <Route path="/" element={<Navigate to="/rankings" replace />} />
       <Route path="/rankings" element={<RankingRoute selectedGroup={null} />} />
       <Route path="/rankings/:groupId" element={<GroupRankingRoute />} />
+      <Route path="/timelines/:groupId" element={<GroupTimelineRoute />} />
       <Route path="/members/:memberId" element={<MemberDetailRoute />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
