@@ -63,13 +63,13 @@ describe("TimelinePage", () => {
   test("グループ名を含む見出しを表示する", () => {
     renderTimelinePage()
 
-    expect(screen.getByRole("heading", { level: 1, name: "モーニング娘。 在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { level: 1, name: "モーニング娘。 在籍年表" })).toBeDefined()
   })
 
   test("Hello! Project全体の場合は、ハロプロ全体と分かる見出しを表示する", () => {
     renderTimelinePage({ selectedGroup: null })
 
-    expect(screen.getByRole("heading", { level: 1, name: "ハロプロ在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { level: 1, name: "ハロプロ在籍年表" })).toBeDefined()
   })
 
   test("受け取った順に1人1行でメンバー名を表示する", () => {
@@ -215,7 +215,7 @@ describe("TimelinePage", () => {
   test("ハロプロ全体、グループの一覧の順に、タイムラインへのリンクを表示し、選択中の対象を示す", () => {
     renderTimelinePage()
 
-    const links = within(screen.getByRole("navigation", { name: "タイムラインの対象" })).getAllByRole("link")
+    const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
     expect(links.map((link) => link.textContent)).toEqual(["ハロプロ全体", "モーニング娘。", "アンジュルム"])
     expect(links.map((link) => link.getAttribute("href"))).toEqual(["/timelines", "/timelines/morningmusume", "/timelines/angerme"])
     expect(links.map((link) => link.getAttribute("aria-current"))).toEqual([null, "page", null])
@@ -224,7 +224,7 @@ describe("TimelinePage", () => {
   test("Hello! Project全体の場合は、ハロプロ全体のリンクを選択中として示す", () => {
     renderTimelinePage({ selectedGroup: null })
 
-    const links = within(screen.getByRole("navigation", { name: "タイムラインの対象" })).getAllByRole("link")
+    const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
     expect(links.map((link) => link.getAttribute("aria-current"))).toEqual(["page", null, null])
   })
 })

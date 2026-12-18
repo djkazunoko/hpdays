@@ -295,7 +295,7 @@ describe("App", () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole("heading", { name: "モーニング娘。 在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { name: "モーニング娘。 在籍年表" })).toBeDefined()
     expect(getTimelineMemberNames()).toEqual(getMemberNames(
       groupMemberships.filter((membership) => membership.groupId === "morningmusume").map((membership) => membership.memberId),
     ))
@@ -308,7 +308,7 @@ describe("App", () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole("heading", { name: "ハロプロ在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { name: "ハロプロ在籍年表" })).toBeDefined()
     expect(getTimelineMemberNames()).toEqual(getMemberNames(
       [...new Set(groupMemberships.map((membership) => membership.memberId))],
     ))
@@ -323,7 +323,7 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
 
-    expect(screen.getByRole("heading", { name: "ハロプロ在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { name: "ハロプロ在籍年表" })).toBeDefined()
   })
 
   test("タイムラインのグループのリンクを選ぶと、そのグループのタイムラインを表示する", () => {
@@ -335,7 +335,7 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "アンジュルム" }))
 
-    expect(screen.getByRole("heading", { name: "アンジュルム 在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { name: "アンジュルム 在籍年表" })).toBeDefined()
   })
 
   test.each(["/rankings/unknown-group", "/timelines/unknown-group", "/members", "/members/unknown-member", "/unknown-page"])(

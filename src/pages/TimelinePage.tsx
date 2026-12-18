@@ -69,8 +69,8 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
 
   return (
     <main className={styles.page}>
-      <h1>{selectedGroup ? `${selectedGroup.name} 在籍タイムライン` : "ハロプロ在籍タイムライン"}</h1>
-      <nav aria-label="タイムラインの対象">
+      <h1>{selectedGroup ? `${selectedGroup.name} 在籍年表` : "ハロプロ在籍年表"}</h1>
+      <nav aria-label="年表の対象">
         <ul>
           {targetOptions.map((targetOption) => (
             <li key={targetOption.pathname}>
