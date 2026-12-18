@@ -206,6 +206,7 @@
 
 - 在籍日数、順位などの計算や判定は `src/utils` のTypeScriptで行い、Reactのコンポーネントは結果を表示する。
 - 表示の切り替えに必要な判定（例：在籍日数が最小在籍日数か）も計算結果に含め、コンポーネントではデータ設計上のルールを判定しない。表示する文言や形式はコンポーネントで決める。
+- 現役かどうかは、ランキングの絞り込みと同じ `matchesMembershipStatusFilter` で基準日時点について判定し、表示に必要な計算結果（`TimelineRow`・`MembershipSummary`）に `isActive` として含める。卒業日の事実を残すため、卒業日を迎える前でも `endedAt` は書き換えない。
 - 表示する文言や形式を決める関数（例：在籍日数に「日以上」を付ける `formatMembershipDays`）は、複数の画面で共用する場合も `src/utils` ではなく `src/pages` に置く。`src/utils` には、データ設計上のルールに基づく計算・判定だけを置く。
 - ランキングの計算結果は、Hello! Project全体・グループ別とも同じ型（`RankingEntry`）とする。グループ在籍は日単位の日付だけを持つが、最小在籍日数かどうかの判定はグループ別でも同じルールで行い、結果に含める。画面で使わない値は結果に含めない。
 - 計算処理はJSONの全データを受け取り、対象グループや現役・卒業済みなどの絞り込みも計算処理の中で行う。ルート定義で絞り込んでから渡さない。
@@ -228,7 +229,8 @@
 [PR #41](https://github.com/djkazunoko/hpdays/pull/41)、
 [PR #42](https://github.com/djkazunoko/hpdays/pull/42)、
 [Issue #43の設計](https://github.com/djkazunoko/hpdays/issues/43#issuecomment-7552836519)、
-[PR #61](https://github.com/djkazunoko/hpdays/pull/61)
+[PR #61](https://github.com/djkazunoko/hpdays/pull/61)、
+[PR #62](https://github.com/djkazunoko/hpdays/pull/62)
 
 ### ライブラリ
 
