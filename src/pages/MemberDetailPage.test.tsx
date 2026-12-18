@@ -13,6 +13,7 @@ function createMemberDetail(memberDetail: Partial<MemberDetail> = {}): MemberDet
       endedAt: "2023-11-29",
       membershipDays: 5639,
       isMinimumMembershipDays: false,
+      isActive: false,
     },
     groupMembershipSummaries: [],
     traineeStartedAt: null,
@@ -63,10 +64,36 @@ describe("MemberDetailPage", () => {
         endedAt: null,
         membershipDays: 5459,
         isMinimumMembershipDays: false,
+        isActive: true,
       },
     }))
 
     expect(getDescription("在籍期間")).toBe("2011年10月1日 〜 現在")
+  })
+
+  test("卒業日を迎える前の現役の在籍期間は、卒業日の代わりに「現在」と表示する", () => {
+    renderMemberDetailPage(createMemberDetail({
+      helloProjectMembershipSummary: {
+        startedAt: "2012-09-14",
+        endedAt: "2026-12-11",
+        membershipDays: 5200,
+        isMinimumMembershipDays: false,
+        isActive: true,
+      },
+      groupMembershipSummaries: [
+        {
+          group: { id: "group-a", name: "グループA" },
+          startedAt: "2012-09-14",
+          endedAt: "2026-12-11",
+          membershipDays: 5200,
+          isMinimumMembershipDays: false,
+          isActive: true,
+        },
+      ],
+    }))
+
+    expect(getDescription("在籍期間")).toBe("2012年9月14日 〜 現在")
+    expect(getRowTexts()).toEqual([["グループA", "2012年9月14日 〜 現在", "5200日"]])
   })
 
   test("月までしか分からない加入日は月まで表示し、最小在籍日数は「日以上」と表示する", () => {
@@ -76,6 +103,7 @@ describe("MemberDetailPage", () => {
         endedAt: "2020-02-09",
         membershipDays: 10,
         isMinimumMembershipDays: true,
+        isActive: false,
       },
       traineeStartedAt: "2020-01",
     }))
@@ -106,6 +134,7 @@ describe("MemberDetailPage", () => {
           endedAt: "2023-11-29",
           membershipDays: 4715,
           isMinimumMembershipDays: false,
+          isActive: false,
         },
         {
           group: { id: "group-b", name: "グループB" },
@@ -113,6 +142,7 @@ describe("MemberDetailPage", () => {
           endedAt: null,
           membershipDays: 100,
           isMinimumMembershipDays: false,
+          isActive: true,
         },
       ],
     }))
@@ -132,6 +162,7 @@ describe("MemberDetailPage", () => {
           endedAt: null,
           membershipDays: 100,
           isMinimumMembershipDays: false,
+          isActive: true,
         },
       ],
     }))

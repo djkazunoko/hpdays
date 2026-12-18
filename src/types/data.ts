@@ -36,10 +36,11 @@ export type MembershipPeriod = {
   endedAt: string | null
 }
 
-// 在籍期間と、その期間から求めた在籍日数。
+// 在籍期間と、その期間から求めた在籍日数。currentDate時点で現役かどうかを含める。
 export type MembershipSummary = MembershipPeriod & {
   membershipDays: number
   isMinimumMembershipDays: boolean
+  isActive: boolean
 }
 
 export type GroupMembershipSummary = MembershipSummary & {

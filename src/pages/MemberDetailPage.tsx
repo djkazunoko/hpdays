@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import type { MemberDetail, MembershipPeriod } from "../types/data"
+import type { MemberDetail, MembershipSummary } from "../types/data"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
 
@@ -7,8 +7,9 @@ type Props = {
   memberDetail: MemberDetail
 }
 
-function formatMembershipPeriod({ startedAt, endedAt }: MembershipPeriod): string {
-  return `${formatDate(startedAt)} 〜 ${endedAt ? formatDate(endedAt) : "現在"}`
+// 卒業日が決まっていても、卒業日を迎えるまでは現役のため「現在」とする。
+function formatMembershipPeriod({ startedAt, endedAt, isActive }: MembershipSummary): string {
+  return `${formatDate(startedAt)} 〜 ${isActive || !endedAt ? "現在" : formatDate(endedAt)}`
 }
 
 export function MemberDetailPage({ memberDetail }: Props) {
