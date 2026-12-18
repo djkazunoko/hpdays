@@ -26,7 +26,7 @@ function toDayNumber(date: Date): number {
 }
 
 export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }: Props) {
-  const { rows, selectedRow } = timeline
+  const { rows, selectedRow, overlappingMemberCount } = timeline
   const selectedMemberId = selectedRow?.member.id ?? null
   const startYear = minDate.getFullYear()
   const endYear = today.getFullYear()
@@ -113,6 +113,12 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
           </li>
         </ul>
       )}
+      {/* 選択中も同じ内容を表示し、メンバーを選んだときに年表の位置がずれないようにする。 */}
+      <div className={styles.summary}>
+        {/* 活動を終了したグループだけに在籍した人は載せていないため、Hello! Project全体では「歴代」としない。 */}
+        <p>{selectedGroup ? "歴代メンバー" : "掲載メンバー"}：{rows.length}人</p>
+        <p>名前やバーを押すと、在籍期間が重なるメンバーが分かります。</p>
+      </div>
       <div className={styles.scroller}>
         {/* 1年あたりの最小幅を確保するため、年数をCSSに渡す。 */}
         <div className={styles.timeline} style={{ "--year-count": years.length } as CSSProperties}>
@@ -194,6 +200,9 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
               </Fragment>
             ))}
           </dl>
+          <p className={styles.overlappingMemberCount}>
+            {selectedGroup?.name ?? "ハロプロ"}の在籍期間が重なるメンバー：{overlappingMemberCount}人
+          </p>
           <div className={styles.selectedMemberLinks}>
             <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
             <Link to={{ search: toTimelineQueryString(null) }} replace>選択を解除</Link>

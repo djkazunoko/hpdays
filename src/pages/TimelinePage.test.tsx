@@ -47,9 +47,10 @@ function renderTimelinePage({
   today?: Date
 } = {}) {
   const selectedRow = rows.find((row) => row.relationToSelectedMember === "self") ?? null
+  const overlappingMemberCount = selectedRow && rows.filter((row) => row.relationToSelectedMember === "overlapping").length
   render(
     <MemoryRouter>
-      <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={{ rows, selectedRow }} minDate={minDate} today={today} />
+      <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={{ rows, selectedRow, overlappingMemberCount }} minDate={minDate} today={today} />
     </MemoryRouter>,
   )
 }
@@ -364,6 +365,31 @@ describe("TimelinePage", () => {
     })
 
     expect(getSelectedMemberMemberships()).toEqual([["モーニング娘。", "2025年1月2日 〜 現在（365日）"]])
+  })
+
+  test.each([
+    { selectedGroup: groups[0], expected: "モーニング娘。の在籍期間が重なるメンバー：1人" },
+    { selectedGroup: null, expected: "ハロプロの在籍期間が重なるメンバー：1人" },
+  ])("選択中のメンバーの欄に「$expected」と表示する", ({ selectedGroup, expected }) => {
+    renderTimelinePage({
+      selectedGroup,
+      rows: [
+        createTimelineRow({ relationToSelectedMember: "self" }),
+        createTimelineRow({ member: memberB, relationToSelectedMember: "overlapping" }),
+      ],
+    })
+
+    expect(within(screen.getByRole("region", { name: "選択中のメンバー" })).getByText(expected)).toBeDefined()
+  })
+
+  test.each([
+    { selectedGroup: groups[0], expected: "歴代メンバー：2人" },
+    { selectedGroup: null, expected: "掲載メンバー：2人" },
+  ])("「$expected」と、メンバーを選ぶ操作の案内を表示する", ({ selectedGroup, expected }) => {
+    renderTimelinePage({ selectedGroup, rows: [createTimelineRow(), createTimelineRow({ member: memberB })] })
+
+    expect(screen.getByText(expected)).toBeDefined()
+    expect(screen.getByText("名前やバーを押すと、在籍期間が重なるメンバーが分かります。")).toBeDefined()
   })
 
   test("選択中のメンバーの欄に、メンバー詳細へのリンクと選択を解除するリンクを表示する", () => {

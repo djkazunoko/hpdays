@@ -97,6 +97,24 @@ describe("selectTimelineMember", () => {
     ])
   })
 
+  test("在籍期間が重なるメンバーの人数を、選んだメンバー本人を除いて数える", () => {
+    const rows = [
+      createRow("before", { startedAt: "2018-01-01", endedAt: "2019-12-31" }),
+      createRow("selected", { startedAt: "2020-01-01", endedAt: "2020-12-31" }),
+      createRow("overlapping-a", { startedAt: "2019-06-01", endedAt: "2020-06-30" }),
+      createRow("overlapping-b", { startedAt: "2020-06-01", endedAt: null }),
+    ]
+
+    expect(selectTimelineMember(rows, "selected").overlappingMemberCount).toBe(2)
+    expect(selectTimelineMember(rows, "before").overlappingMemberCount).toBe(1)
+  })
+
+  test("メンバーを選んでいない場合は、重なるメンバーの人数をnullとする", () => {
+    const rows = [createRow("member-a", { startedAt: "2020-01-01", endedAt: null })]
+
+    expect(selectTimelineMember(rows, null).overlappingMemberCount).toBeNull()
+  })
+
   test("対象の行にいないメンバーは選ばず、各行の関係をnullとする", () => {
     const rows = [createRow("member-a", { startedAt: "2020-01-01", endedAt: "2020-12-31" })]
 

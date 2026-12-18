@@ -73,4 +73,6 @@ export type Timeline = {
   rows: TimelineRow[]
   // メンバーを選んでいない場合はnull。
   selectedRow: TimelineRow | null
+  // 選んだメンバーと在籍期間が重なるメンバーの人数。本人は含めない。メンバーを選んでいない場合はnull。
+  overlappingMemberCount: number | null
 }

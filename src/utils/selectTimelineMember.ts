@@ -28,5 +28,8 @@ export function selectTimelineMember(
   return {
     rows: rowsWithRelation,
     selectedRow: rowsWithRelation.find((row) => row.relationToSelectedMember === "self") ?? null,
+    overlappingMemberCount: selectedRow
+      ? rowsWithRelation.filter((row) => row.relationToSelectedMember === "overlapping").length
+      : null,
   }
 }

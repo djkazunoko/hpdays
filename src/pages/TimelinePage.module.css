@@ -37,6 +37,15 @@
   border-radius: 4px;
 }
 
+.summary {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.summary p {
+  margin: 0;
+}
+
 .scroller {
   overflow-x: auto;
 }
@@ -223,6 +232,10 @@
 .selectedMemberMemberships dd {
   margin: 0;
   color: var(--text-h);
+}
+
+.overlappingMemberCount {
+  margin: 4px 0;
 }
 
 .selectedMemberLinks {
