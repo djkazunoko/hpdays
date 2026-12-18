@@ -10,6 +10,7 @@ import type {
 import { calculateMembershipDays } from "./calculateMembershipDays"
 import { getHelloProjectMembershipPeriod } from "./getHelloProjectMembershipPeriod"
 import { isMinimumMembershipDays } from "./isMinimumMembershipDays"
+import { matchesMembershipStatusFilter } from "./matchesMembershipStatusFilter"
 
 function createMembershipSummary({ startedAt, endedAt }: MembershipPeriod, currentDate: Date): MembershipSummary {
   return {
@@ -17,6 +18,7 @@ function createMembershipSummary({ startedAt, endedAt }: MembershipPeriod, curre
     endedAt,
     membershipDays: calculateMembershipDays({ startedAt, endedAt }, currentDate),
     isMinimumMembershipDays: isMinimumMembershipDays({ startedAt, endedAt }),
+    isActive: matchesMembershipStatusFilter({ startedAt, endedAt }, "active", currentDate),
   }
 }
 

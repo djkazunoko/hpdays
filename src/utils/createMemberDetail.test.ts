@@ -20,6 +20,7 @@ describe("createMemberDetail", () => {
         endedAt: "2023-11-29",
         membershipDays: 5639,
         isMinimumMembershipDays: false,
+        isActive: false,
       },
       groupMembershipSummaries: [
         {
@@ -28,6 +29,7 @@ describe("createMemberDetail", () => {
           endedAt: "2023-11-29",
           membershipDays: 4715,
           isMinimumMembershipDays: false,
+          isActive: false,
         },
       ],
       traineeStartedAt: "2008-06-22",
@@ -55,8 +57,40 @@ describe("createMemberDetail", () => {
       endedAt: null,
       membershipDays: 583,
       isMinimumMembershipDays: false,
+      isActive: true,
     })
     expect(memberDetail?.groupMembershipSummaries.map((groupMembershipSummary) => groupMembershipSummary.membershipDays)).toEqual([79])
+  })
+
+  test("卒業日当日までは現役とし、卒業日の翌日から現役でないとする", () => {
+    const member: Member = { id: "member-a", name: "メンバーA", birthday: "2000-01-01" }
+    const groupMemberships: GroupMembership[] = [
+      { memberId: "member-a", groupId: "morningmusume", startedAt: "2020-01-01", endedAt: "2026-12-11" },
+    ]
+
+    function getIsActive(currentDate: Date) {
+      const memberDetail = createMemberDetail("member-a", [member], groups, groupMemberships, [], currentDate)
+      return [memberDetail?.helloProjectMembershipSummary.isActive, memberDetail?.groupMembershipSummaries[0].isActive]
+    }
+
+    expect(getIsActive(new Date(2026, 11, 10))).toEqual([true, true])
+    expect(getIsActive(new Date(2026, 11, 11))).toEqual([true, true])
+    expect(getIsActive(new Date(2026, 11, 12))).toEqual([false, false])
+  })
+
+  test("現役かどうかは、H!P在籍とグループ在籍のそれぞれの期間で判定する", () => {
+    const groupA: Group = { id: "group-a", name: "グループA" }
+    const groupB: Group = { id: "group-b", name: "グループB" }
+    const member: Member = { id: "member-a", name: "メンバーA", birthday: "2000-01-01" }
+    const groupMemberships: GroupMembership[] = [
+      { memberId: "member-a", groupId: "group-a", startedAt: "2020-01-01", endedAt: "2023-12-31" },
+      { memberId: "member-a", groupId: "group-b", startedAt: "2024-01-01", endedAt: null },
+    ]
+
+    const memberDetail = createMemberDetail("member-a", [member], [groupA, groupB], groupMemberships, [], new Date(2026, 11, 18))
+
+    expect(memberDetail?.helloProjectMembershipSummary.isActive).toBe(true)
+    expect(memberDetail?.groupMembershipSummaries.map((groupMembershipSummary) => groupMembershipSummary.isActive)).toEqual([false, true])
   })
 
   test("研修生歴がない場合は、研修生加入日をnullとする", () => {
@@ -83,12 +117,14 @@ describe("createMemberDetail", () => {
       endedAt: "2018-11-30",
       membershipDays: 2890,
       isMinimumMembershipDays: false,
+      isActive: false,
     })
     expect(createMemberDetail("morito-chisaki", members, groups, groupMemberships, [])?.helloProjectMembershipSummary).toEqual({
       startedAt: "2014-11-05",
       endedAt: "2022-06-20",
       membershipDays: 2785,
       isMinimumMembershipDays: false,
+      isActive: false,
     })
   })
 
@@ -106,6 +142,7 @@ describe("createMemberDetail", () => {
       endedAt: "2020-02-09",
       membershipDays: 10,
       isMinimumMembershipDays: true,
+      isActive: false,
     })
     expect(memberDetail?.groupMembershipSummaries[0].isMinimumMembershipDays).toBe(false)
     expect(memberDetail?.traineeStartedAt).toBe("2020-01")
