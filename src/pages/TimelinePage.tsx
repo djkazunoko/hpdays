@@ -138,9 +138,11 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
                 return (
                   <li key={row.member.id}>
                     {/* 行を押すとそのメンバーを選び、選択中の行をもう一度押すと選択を解除する。
-                        選んだメンバーと在籍期間が重ならないメンバーは、薄く表示する。 */}
+                        選んだメンバーと在籍期間が重ならないメンバーは、薄く表示する。
+                        何人か見比べた後でも「戻る」1回で前の画面に戻れるよう、選択と解除では履歴を置き換える。 */}
                     <Link
                       to={{ search: toTimelineQueryString(isSelected ? null : row.member.id) }}
+                      replace
                       aria-current={isSelected ? "true" : undefined}
                       className={row.relationToSelectedMember === "notOverlapping" ? `${styles.row} ${styles.dimmed}` : styles.row}
                     >
@@ -187,7 +189,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
           </dl>
           <div className={styles.selectedMemberLinks}>
             <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
-            <Link to={{ search: toTimelineQueryString(null) }}>選択を解除</Link>
+            <Link to={{ search: toTimelineQueryString(null) }} replace>選択を解除</Link>
           </div>
         </section>
       )}

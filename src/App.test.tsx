@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
-import { MemoryRouter, useLocation } from "react-router"
+import { MemoryRouter, useLocation, useNavigate } from "react-router"
 import { afterEach, describe, expect, test, vi } from "vitest"
 import App from "./App"
 import groupMemberships from "./data/group-memberships.json"
@@ -25,6 +25,12 @@ function getTimelineMemberNames() {
 function CurrentUrl() {
   const location = useLocation()
   return <output>{location.pathname + location.search}</output>
+}
+
+// ブラウザの「戻る」の代わりに使う。
+function BackButton() {
+  const navigate = useNavigate()
+  return <button type="button" onClick={() => navigate(-1)}>戻る</button>
 }
 
 // 指定日時点のメンバー。卒業日当日はまだ在籍しているため含める。
@@ -396,6 +402,45 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "アンジュルム" }))
     expect(screen.getByRole("status").textContent).toBe("/timelines/angerme")
+  })
+
+  test("タイムラインでメンバーを選び直したり解除したりしても、「戻る」1回で前の画面に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa", "/timelines/morningmusume"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+    const clickRow = (name: RegExp) => {
+      fireEvent.click(within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name }))
+    }
+
+    clickRow(/^鈴木もあ/)
+    clickRow(/^小田さくら/)
+    clickRow(/^小田さくら/)
+    clickRow(/^鈴木もあ/)
+    fireEvent.click(screen.getByRole("link", { name: "選択を解除" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/members/suzuki-moa")
+  })
+
+  test("タイムラインの対象を切り替えた後は、「戻る」で切り替える前の対象に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines?member=suzuki-moa")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
   })
 
   test("メンバー詳細の在籍年表へのリンクを選ぶと、そのメンバーを選んだタイムラインを表示する", () => {
