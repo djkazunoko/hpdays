@@ -11,6 +11,7 @@ import type { Group } from './types/data'
 import { createGroupRanking } from './utils/createGroupRanking'
 import { createGroupTimeline } from './utils/createGroupTimeline'
 import { createHelloProjectRanking } from './utils/createHelloProjectRanking'
+import { createHelloProjectTimeline } from './utils/createHelloProjectTimeline'
 import { createMemberDetail } from './utils/createMemberDetail'
 import { getEarliestMembershipStartDate } from './utils/getEarliestMembershipStartDate'
 import { normalizeRankingDate } from './utils/normalizeRankingDate'
@@ -61,16 +62,23 @@ function GroupRankingRoute() {
   return <RankingRoute selectedGroup={group} />
 }
 
+// Hello! Project全体とグループ別のタイムラインで共通の処理。selectedGroupがnullの場合はHello! Project全体を表す。
+function TimelineRoute({ selectedGroup }: { selectedGroup: Group | null }) {
+  const today = new Date()
+  const minDate = getEarliestMembershipStartDate(selectedGroup?.id ?? null, members, groupMemberships, traineeMemberships)
+  const rows = selectedGroup
+    ? createGroupTimeline(selectedGroup.id, members, groupMemberships, today)
+    : createHelloProjectTimeline(members, groupMemberships, traineeMemberships, today)
+
+  return <TimelinePage groups={groups} selectedGroup={selectedGroup} rows={rows} minDate={minDate} today={today} />
+}
+
 function GroupTimelineRoute() {
   const { groupId } = useParams()
   const group = groups.find((group) => group.id === groupId)
   if (!group) return <NotFoundPage />
 
-  const today = new Date()
-  const minDate = getEarliestMembershipStartDate(group.id, members, groupMemberships, traineeMemberships)
-  const rows = createGroupTimeline(group.id, members, groupMemberships, today)
-
-  return <TimelinePage groups={groups} selectedGroup={group} rows={rows} minDate={minDate} today={today} />
+  return <TimelineRoute selectedGroup={group} />
 }
 
 function MemberDetailRoute() {
@@ -89,6 +97,7 @@ function App() {
       <Route path="/" element={<Navigate to="/rankings" replace />} />
       <Route path="/rankings" element={<RankingRoute selectedGroup={null} />} />
       <Route path="/rankings/:groupId" element={<GroupRankingRoute />} />
+      <Route path="/timelines" element={<TimelineRoute selectedGroup={null} />} />
       <Route path="/timelines/:groupId" element={<GroupTimelineRoute />} />
       <Route path="/members/:memberId" element={<MemberDetailRoute />} />
       <Route path="*" element={<NotFoundPage />} />

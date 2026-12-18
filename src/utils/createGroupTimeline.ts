@@ -14,11 +14,14 @@ export function createGroupTimeline(
       const member = members.find((member) => member.id === groupMembership.memberId)
       if (!member) throw new Error(`Member not found: ${groupMembership.memberId}`)
 
+      const membershipPeriod = { startedAt: groupMembership.startedAt, endedAt: groupMembership.endedAt }
+
       return {
         member,
-        startedAt: groupMembership.startedAt,
-        endedAt: groupMembership.endedAt,
-        isActive: matchesMembershipStatusFilter(groupMembership, "active", currentDate),
+        ...membershipPeriod,
+        isActive: matchesMembershipStatusFilter(membershipPeriod, "active", currentDate),
+        // グループ別では、バー全体がそのグループの在籍期間になる。
+        groupMembershipPeriods: [membershipPeriod],
       }
     })
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.member.birthday.localeCompare(b.member.birthday))

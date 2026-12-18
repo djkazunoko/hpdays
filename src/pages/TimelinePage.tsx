@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react"
 import { Link } from "react-router"
-import type { Group, TimelineRow } from "../types/data"
+import type { Group, MembershipPeriod, TimelineRow } from "../types/data"
 import { parseMembershipDate } from "../utils/parseMembershipDate"
+import { formatDate } from "./formatDate"
 import styles from "./TimelinePage.module.css"
 
 type Props = {
   groups: Group[]
-  selectedGroup: Group
+  // nullの場合はHello! Project全体を表す。
+  selectedGroup: Group | null
   rows: TimelineRow[]
   // 時間軸は、この日の年の初めから描く。
   minDate: Date
@@ -33,35 +35,66 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
     return ((dayNumber - startDayNumber) / (endDayNumber - startDayNumber)) * 100
   }
 
-  function getBarStyle(row: TimelineRow): CSSProperties {
-    const left = toPercent(toDayNumber(parseMembershipDate(row.startedAt)))
-    // 卒業日も在籍に含めるため、卒業日の終わりまで描く。今日より後に卒業する在籍は今日までとする。
-    const right = toPercent(row.endedAt ? Math.min(toDayNumber(parseMembershipDate(row.endedAt)) + 1, endDayNumber) : endDayNumber)
-    return { left: `${left}%`, width: `${right - left}%` }
+  // 在籍期間を描く範囲を、日の番号で表す。
+  // 卒業日も在籍に含めるため、卒業日の終わりまで描く。今日より後に卒業する在籍は今日までとする。
+  function getDayRange(membershipPeriod: MembershipPeriod): { start: number; end: number } {
+    const start = toDayNumber(parseMembershipDate(membershipPeriod.startedAt))
+    const end = membershipPeriod.endedAt
+      ? Math.min(toDayNumber(parseMembershipDate(membershipPeriod.endedAt)) + 1, endDayNumber)
+      : endDayNumber
+    return { start, end }
   }
+
+  function getBarStyle(row: TimelineRow): CSSProperties {
+    const { start, end } = getDayRange(row)
+    const left = toPercent(start)
+    return { left: `${left}%`, width: `${toPercent(end) - left}%` }
+  }
+
+  // グループ在籍期間はバーの中に描くため、バーの幅に対する割合で表す。
+  function getGroupMembershipStyle(row: TimelineRow, groupMembershipPeriod: MembershipPeriod): CSSProperties {
+    const bar = getDayRange(row)
+    const { start, end } = getDayRange(groupMembershipPeriod)
+    const barLength = bar.end - bar.start
+    return {
+      left: `${((start - bar.start) / barLength) * 100}%`,
+      width: `${((end - start) / barLength) * 100}%`,
+    }
+  }
+
+  const targetOptions: { group: Group | null; label: string; pathname: string }[] = [
+    { group: null, label: "ハロプロ全体", pathname: "/timelines" },
+    ...groups.map((group) => ({ group, label: group.name, pathname: `/timelines/${group.id}` })),
+  ]
 
   return (
     <main className={styles.page}>
-      <h1>{`${selectedGroup.name} 在籍タイムライン`}</h1>
+      <h1>{selectedGroup ? `${selectedGroup.name} 在籍タイムライン` : "ハロプロ在籍タイムライン"}</h1>
       <nav aria-label="タイムラインの対象">
         <ul>
-          {groups.map((group) => (
-            <li key={group.id}>
-              <Link to={`/timelines/${group.id}`} aria-current={group.id === selectedGroup.id ? "page" : undefined}>
-                {group.name}
+          {targetOptions.map((targetOption) => (
+            <li key={targetOption.pathname}>
+              <Link
+                to={targetOption.pathname}
+                aria-current={targetOption.group?.id === selectedGroup?.id ? "page" : undefined}
+              >
+                {targetOption.label}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <ul className={styles.legend} aria-label="凡例">
-        <li className={styles.legendItem}>
-          <span className={`${styles.legendSwatch} ${styles.active}`} />現役
-        </li>
-        <li className={styles.legendItem}>
-          <span className={`${styles.legendSwatch} ${styles.graduated}`} />OG
-        </li>
-      </ul>
+      {/* グループ別ではバー全体がグループ在籍期間のため、薄い部分がなく凡例を表示しない。 */}
+      {!selectedGroup && (
+        <ul className={styles.legend} aria-label="凡例">
+          <li className={styles.legendItem}>
+            <span className={`${styles.legendSwatch} ${styles.groupMembershipSwatch}`} />グループ在籍
+          </li>
+          <li className={styles.legendItem}>
+            <span className={styles.legendSwatch} />グループ外のハロプロ在籍（研修生・グループ卒業後など）
+          </li>
+        </ul>
+      )}
       <div className={styles.scroller}>
         {/* 1年あたりの最小幅を確保するため、年数をCSSに渡す。 */}
         <div className={styles.timeline} style={{ "--year-count": years.length } as CSSProperties}>
@@ -85,14 +118,26 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
             <ol className={styles.rows} aria-label="メンバー">
               {rows.map((row) => (
                 <li key={row.member.id} className={styles.row}>
-                  <span className={`${styles.nameColumn} ${styles.name}`}>{row.member.name}</span>
+                  <span className={`${styles.nameColumn} ${styles.name}`}>
+                    {row.member.name}
+                    {/* 歴代メンバーの多いグループでは現役が少なく、注目されるため、OGではなく現役に印を付ける。 */}
+                    {row.isActive && <span className={styles.activeLabel}>現役</span>}
+                  </span>
                   <span className={styles.track}>
                     <span
                       role="img"
-                      aria-label={row.isActive ? "現役" : "OG"}
-                      className={`${styles.bar} ${row.isActive ? styles.active : styles.graduated}`}
+                      aria-label={`${formatDate(row.startedAt)}〜${row.endedAt ? formatDate(row.endedAt) : "現在"}`}
+                      className={styles.bar}
                       style={getBarStyle(row)}
-                    />
+                    >
+                      {row.groupMembershipPeriods.map((groupMembershipPeriod, index) => (
+                        <span
+                          key={index}
+                          className={styles.groupMembership}
+                          style={getGroupMembershipStyle(row, groupMembershipPeriod)}
+                        />
+                      ))}
+                    </span>
                   </span>
                 </li>
               ))}

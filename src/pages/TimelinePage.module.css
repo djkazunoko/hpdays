@@ -1,4 +1,7 @@
 .page {
+  /* バーは1色にし、グループ在籍期間を濃く、それ以外のH!P在籍期間を薄く描く。 */
+  --bar-color: var(--text);
+  --bar-light-color: color-mix(in srgb, var(--bar-color) 30%, transparent);
   text-align: left;
 }
 
@@ -20,6 +23,11 @@
   width: 16px;
   height: 8px;
   border-radius: 2px;
+  background: var(--bar-light-color);
+}
+
+.groupMembershipSwatch {
+  background: var(--bar-color);
 }
 
 .scroller {
@@ -27,8 +35,8 @@
 }
 
 .timeline {
-  /* 現在いちばん長い名前（全角6文字）が収まる幅。 */
-  --name-width: 7em;
+  /* 現在いちばん長い名前（全角6文字）と、現役の表示が収まる幅。 */
+  --name-width: 8.5em;
   --min-year-width: 48px;
   min-width: calc(var(--name-width) + var(--year-count) * var(--min-year-width));
   font-size: 14px;
@@ -100,24 +108,32 @@
   white-space: nowrap;
 }
 
+.activeLabel {
+  margin-left: 4px;
+  font-size: 11px;
+  color: var(--text);
+}
+
 .track {
   position: relative;
   flex: 1;
 }
 
+/* バー全体を薄く描き、グループ在籍期間を濃く重ねる。 */
 .bar {
   position: absolute;
   top: 6px;
   bottom: 6px;
   min-width: 2px;
   border-radius: 2px;
+  background: var(--bar-light-color);
 }
 
-.active {
-  background: var(--accent);
+.groupMembership {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--bar-color);
 }
 
-.graduated {
-  background: var(--text);
-  opacity: 0.4;
-}
