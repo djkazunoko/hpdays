@@ -44,18 +44,34 @@ describe("createGroupTimeline", () => {
     expect(timeline.map((row) => row.member.id)).toEqual(["yamazaki-mei"])
   })
 
-  test("在籍期間と、今日時点で現役かどうかを含める。卒業日当日は現役とし、翌日からOGとする", () => {
+  test("在籍期間を行の期間とし、グループ在籍期間として同じ期間を含める", () => {
     const fukumuraMizuki: Member = { id: "fukumura-mizuki", name: "譜久村聖", birthday: "1996-10-30" }
     const memberships: GroupMembership[] = [
       { memberId: "fukumura-mizuki", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2023-11-29" },
     ]
 
-    expect(createGroupTimeline("morningmusume", [fukumuraMizuki], memberships, new Date(2023, 10, 29))).toEqual([
-      { member: fukumuraMizuki, startedAt: "2011-01-02", endedAt: "2023-11-29", isActive: true },
+    expect(createGroupTimeline("morningmusume", [fukumuraMizuki], memberships, new Date(2026, 8, 10))).toEqual([
+      {
+        member: fukumuraMizuki,
+        startedAt: "2011-01-02",
+        endedAt: "2023-11-29",
+        isActive: false,
+        groupMembershipPeriods: [{ startedAt: "2011-01-02", endedAt: "2023-11-29" }],
+      },
     ])
-    expect(createGroupTimeline("morningmusume", [fukumuraMizuki], memberships, new Date(2023, 10, 30))).toEqual([
-      { member: fukumuraMizuki, startedAt: "2011-01-02", endedAt: "2023-11-29", isActive: false },
-    ])
+  })
+
+  test("今日時点で現役かどうかを含める。卒業日当日は現役とし、翌日からOGとする", () => {
+    const fukumuraMizuki: Member = { id: "fukumura-mizuki", name: "譜久村聖", birthday: "1996-10-30" }
+    const memberships: GroupMembership[] = [
+      { memberId: "fukumura-mizuki", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2023-11-29" },
+    ]
+
+    const [rowOnEndDate] = createGroupTimeline("morningmusume", [fukumuraMizuki], memberships, new Date(2023, 10, 29))
+    const [rowAfterEndDate] = createGroupTimeline("morningmusume", [fukumuraMizuki], memberships, new Date(2023, 10, 30))
+
+    expect(rowOnEndDate.isActive).toBe(true)
+    expect(rowAfterEndDate.isActive).toBe(false)
   })
 
   test("卒業日のない在籍は現役とする", () => {
@@ -64,9 +80,9 @@ describe("createGroupTimeline", () => {
       { memberId: "yamazaki-mei", groupId: "morningmusume", startedAt: "2019-06-22", endedAt: null },
     ]
 
-    expect(createGroupTimeline("morningmusume", [yamazakiMei], memberships, new Date(2026, 8, 10))).toEqual([
-      { member: yamazakiMei, startedAt: "2019-06-22", endedAt: null, isActive: true },
-    ])
+    const [row] = createGroupTimeline("morningmusume", [yamazakiMei], memberships, new Date(2026, 8, 10))
+
+    expect(row.isActive).toBe(true)
   })
 
   test("グループ在籍データに対応するメンバーが存在しない場合はエラーになる", () => {

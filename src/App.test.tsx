@@ -15,6 +15,12 @@ function getMemberNames(memberIds: string[]) {
   return memberIds.map((memberId) => members.find((member) => member.id === memberId)?.name).sort()
 }
 
+// 現役の表示を除いた、タイムラインの行のメンバー名を並べ替えて返す。
+function getTimelineMemberNames() {
+  const rows = within(screen.getByRole("list", { name: "メンバー" })).getAllByRole("listitem")
+  return rows.map((row) => (within(row).queryByText("現役") ? row.textContent!.replace(/現役$/, "") : row.textContent)).sort()
+}
+
 // リダイレクト後のURLを確認するため、現在のURLを表示する。
 function CurrentUrl() {
   const location = useLocation()
@@ -289,11 +295,35 @@ describe("App", () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole("heading", { name: "モーニング娘。 在籍タイムライン" })).toBeDefined()
-    const rows = within(screen.getByRole("list", { name: "メンバー" })).getAllByRole("listitem")
-    expect(rows.map((row) => row.textContent).sort()).toEqual(getMemberNames(
+    expect(screen.getByRole("heading", { name: "モーニング娘。 在籍年表" })).toBeDefined()
+    expect(getTimelineMemberNames()).toEqual(getMemberNames(
       groupMemberships.filter((membership) => membership.groupId === "morningmusume").map((membership) => membership.memberId),
     ))
+  })
+
+  test("/timelines でHello! Projectに在籍した全メンバーのタイムラインを表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole("heading", { name: "ハロプロ在籍年表" })).toBeDefined()
+    expect(getTimelineMemberNames()).toEqual(getMemberNames(
+      [...new Set(groupMemberships.map((membership) => membership.memberId))],
+    ))
+  })
+
+  test("タイムラインのハロプロ全体のリンクを選ぶと、Hello! Project全体のタイムラインを表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+
+    expect(screen.getByRole("heading", { name: "ハロプロ在籍年表" })).toBeDefined()
   })
 
   test("タイムラインのグループのリンクを選ぶと、そのグループのタイムラインを表示する", () => {
@@ -305,7 +335,7 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "アンジュルム" }))
 
-    expect(screen.getByRole("heading", { name: "アンジュルム 在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { name: "アンジュルム 在籍年表" })).toBeDefined()
   })
 
   test.each(["/rankings/unknown-group", "/timelines/unknown-group", "/members", "/members/unknown-member", "/unknown-page"])(

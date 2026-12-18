@@ -10,25 +10,32 @@ const groups: Group[] = [
   { id: "angerme", name: "アンジュルム" },
 ]
 
+// グループ在籍期間を指定しない場合は、グループ別と同じく在籍期間の全体とする。
 function createTimelineRow(timelineRow: Partial<TimelineRow> = {}): TimelineRow {
+  const membershipPeriod = { startedAt: "2025-01-01", endedAt: null, ...timelineRow }
   return {
     member: { id: "member-a", name: "メンバーA", birthday: "2000-01-01" },
-    startedAt: "2025-01-01",
-    endedAt: null,
     isActive: true,
-    ...timelineRow,
+    groupMembershipPeriods: [{ startedAt: membershipPeriod.startedAt, endedAt: membershipPeriod.endedAt }],
+    ...membershipPeriod,
   }
 }
 
 // グループのリンクがルーターを必要とするため、MemoryRouterの中で表示する。
-function renderTimelinePage({ rows = [createTimelineRow()], minDate = new Date(2025, 0, 1), today = new Date(2025, 11, 31) }: {
+function renderTimelinePage({
+  selectedGroup = groups[0],
+  rows = [createTimelineRow()],
+  minDate = new Date(2025, 0, 1),
+  today = new Date(2025, 11, 31),
+}: {
+  selectedGroup?: Group | null
   rows?: TimelineRow[]
   minDate?: Date
   today?: Date
 } = {}) {
   render(
     <MemoryRouter>
-      <TimelinePage groups={groups} selectedGroup={groups[0]} rows={rows} minDate={minDate} today={today} />
+      <TimelinePage groups={groups} selectedGroup={selectedGroup} rows={rows} minDate={minDate} today={today} />
     </MemoryRouter>,
   )
 }
@@ -37,9 +44,17 @@ function getRows() {
   return within(screen.getByRole("list", { name: "メンバー" })).getAllByRole("listitem")
 }
 
+function getStyle(element: HTMLElement) {
+  return { left: parseFloat(element.style.left), width: parseFloat(element.style.width) }
+}
+
 function getBarStyle(row: HTMLElement) {
-  const bar = within(row).getByRole("img")
-  return { left: parseFloat(bar.style.left), width: parseFloat(bar.style.width) }
+  return getStyle(within(row).getByRole("img"))
+}
+
+// グループ在籍期間は、バーの中にバーの幅に対する割合で描く。
+function getGroupMembershipStyles(row: HTMLElement) {
+  return [...within(row).getByRole("img").children].map((element) => getStyle(element as HTMLElement))
 }
 
 afterEach(cleanup)
@@ -48,21 +63,28 @@ describe("TimelinePage", () => {
   test("グループ名を含む見出しを表示する", () => {
     renderTimelinePage()
 
-    expect(screen.getByRole("heading", { level: 1, name: "モーニング娘。 在籍タイムライン" })).toBeDefined()
+    expect(screen.getByRole("heading", { level: 1, name: "モーニング娘。 在籍年表" })).toBeDefined()
+  })
+
+  test("Hello! Project全体の場合は、ハロプロ全体と分かる見出しを表示する", () => {
+    renderTimelinePage({ selectedGroup: null })
+
+    expect(screen.getByRole("heading", { level: 1, name: "ハロプロ在籍年表" })).toBeDefined()
   })
 
   test("受け取った順に1人1行でメンバー名を表示する", () => {
     renderTimelinePage({
       rows: [
-        createTimelineRow({ member: { id: "member-b", name: "メンバーB", birthday: "1990-01-01" } }),
-        createTimelineRow({ member: { id: "member-a", name: "メンバーA", birthday: "2000-01-01" } }),
+        // 名前だけを比べるため、現役の表示がないOGにする。
+        createTimelineRow({ member: { id: "member-b", name: "メンバーB", birthday: "1990-01-01" }, endedAt: "2025-06-30", isActive: false }),
+        createTimelineRow({ member: { id: "member-a", name: "メンバーA", birthday: "2000-01-01" }, endedAt: "2025-06-30", isActive: false }),
       ],
     })
 
     expect(getRows().map((row) => row.textContent)).toEqual(["メンバーB", "メンバーA"])
   })
 
-  test("現役とOGを区別してバーを表示する", () => {
+  test("現役のメンバーは、名前の後に現役と表示する", () => {
     renderTimelinePage({
       rows: [
         createTimelineRow({ member: { id: "member-a", name: "メンバーA", birthday: "2000-01-01" }, isActive: true }),
@@ -74,9 +96,34 @@ describe("TimelinePage", () => {
       ],
     })
 
+    expect(getRows().map((row) => row.textContent)).toEqual(["メンバーA現役", "メンバーB"])
+  })
+
+  test("バーには在籍期間を表す名前を付け、現役の在籍は終了日の代わりに「現在」とする", () => {
+    renderTimelinePage({
+      rows: [
+        createTimelineRow({ startedAt: "2025-01-02", endedAt: null, isActive: true }),
+        createTimelineRow({
+          member: { id: "member-b", name: "メンバーB", birthday: "2000-01-01" },
+          startedAt: "2020-01",
+          endedAt: "2025-06-30",
+          isActive: false,
+        }),
+      ],
+    })
+
     const [rowA, rowB] = getRows()
-    expect(within(rowA).getByRole("img", { name: "現役" })).toBeDefined()
-    expect(within(rowB).getByRole("img", { name: "OG" })).toBeDefined()
+    expect(within(rowA).getByRole("img", { name: "2025年1月2日〜現在" })).toBeDefined()
+    expect(within(rowB).getByRole("img", { name: "2020年1月〜2025年6月30日" })).toBeDefined()
+  })
+
+  test("卒業日を迎える前の現役の在籍は、卒業日の代わりに「現在」とする", () => {
+    renderTimelinePage({
+      rows: [createTimelineRow({ startedAt: "2025-01-02", endedAt: "2026-01-10", isActive: true })],
+      today: new Date(2025, 11, 31),
+    })
+
+    expect(within(getRows()[0]).getByRole("img", { name: "2025年1月2日〜現在" })).toBeDefined()
   })
 
   test("最も古い加入日の年の初めから今日までを横幅として、在籍期間の位置にバーを表示する", () => {
@@ -112,6 +159,61 @@ describe("TimelinePage", () => {
     expect(left + width).toBeCloseTo(100)
   })
 
+  test("グループ在籍期間を、バーの中の在籍期間の位置に描く", () => {
+    // バーは2025年1月1日から12月31日までの365日。卒業日の後のH!P在籍は、グループ在籍期間に含めない。
+    renderTimelinePage({
+      rows: [createTimelineRow({
+        startedAt: "2025-01-01",
+        endedAt: "2025-12-31",
+        isActive: true,
+        groupMembershipPeriods: [
+          { startedAt: "2025-01-02", endedAt: "2025-01-03" },
+          { startedAt: "2025-07-02", endedAt: "2025-09-30" },
+        ],
+      })],
+      today: new Date(2025, 11, 31),
+    })
+
+    const [first, second] = getGroupMembershipStyles(getRows()[0])
+    expect(first.left).toBeCloseTo((1 / 365) * 100)
+    expect(first.width).toBeCloseTo((2 / 365) * 100)
+    expect(second.left).toBeCloseTo((182 / 365) * 100)
+    expect(second.width).toBeCloseTo((91 / 365) * 100)
+  })
+
+  test("卒業日のないグループ在籍と、今日より後に卒業するグループ在籍は今日まで描く", () => {
+    renderTimelinePage({
+      rows: [
+        createTimelineRow({ startedAt: "2025-07-02", endedAt: null }),
+        createTimelineRow({
+          member: { id: "member-b", name: "メンバーB", birthday: "2000-01-01" },
+          startedAt: "2025-07-02",
+          endedAt: "2026-01-10",
+        }),
+      ],
+      today: new Date(2025, 11, 31),
+    })
+
+    for (const row of getRows()) {
+      const [groupMembership] = getGroupMembershipStyles(row)
+      expect(groupMembership.left).toBeCloseTo(0)
+      expect(groupMembership.width).toBeCloseTo(100)
+    }
+  })
+
+  test("Hello! Project全体の場合は、バーの濃い部分と薄い部分の凡例を表示する", () => {
+    renderTimelinePage({ selectedGroup: null })
+
+    expect(within(screen.getByRole("list", { name: "凡例" })).getAllByRole("listitem").map((item) => item.textContent))
+      .toEqual(["グループ在籍", "グループ外のハロプロ在籍（研修生・グループ卒業後など）"])
+  })
+
+  test("グループ別の場合は、バー全体がグループ在籍のため凡例を表示しない", () => {
+    renderTimelinePage()
+
+    expect(screen.queryByRole("list", { name: "凡例" })).toBeNull()
+  })
+
   test("最も古い加入日の年から今日の年までの目盛りを表示する", () => {
     renderTimelinePage({ minDate: new Date(2023, 5, 1), today: new Date(2025, 11, 31) })
 
@@ -119,12 +221,19 @@ describe("TimelinePage", () => {
     expect(yearLabels.map((yearLabel) => yearLabel.textContent)).toEqual(["2023", "2024", "2025"])
   })
 
-  test("グループのタイムラインへのリンクをグループの一覧の順に表示し、選択中のグループを示す", () => {
+  test("ハロプロ全体、グループの一覧の順に、タイムラインへのリンクを表示し、選択中の対象を示す", () => {
     renderTimelinePage()
 
-    const links = within(screen.getByRole("navigation", { name: "タイムラインの対象" })).getAllByRole("link")
-    expect(links.map((link) => link.textContent)).toEqual(["モーニング娘。", "アンジュルム"])
-    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/timelines/morningmusume", "/timelines/angerme"])
-    expect(links.map((link) => link.getAttribute("aria-current"))).toEqual(["page", null])
+    const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
+    expect(links.map((link) => link.textContent)).toEqual(["ハロプロ全体", "モーニング娘。", "アンジュルム"])
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/timelines", "/timelines/morningmusume", "/timelines/angerme"])
+    expect(links.map((link) => link.getAttribute("aria-current"))).toEqual([null, "page", null])
+  })
+
+  test("Hello! Project全体の場合は、ハロプロ全体のリンクを選択中として示す", () => {
+    renderTimelinePage({ selectedGroup: null })
+
+    const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
+    expect(links.map((link) => link.getAttribute("aria-current"))).toEqual(["page", null, null])
   })
 })
