@@ -1,5 +1,6 @@
 import { Link } from "react-router"
 import type { MemberDetail } from "../types/data"
+import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
 import { formatMembershipPeriod } from "./formatMembershipPeriod"
@@ -29,6 +30,8 @@ export function MemberDetailPage({ memberDetail }: Props) {
           )}
         </dl>
         <Link to="/rankings">ハロプロ在籍日数ランキング</Link>
+        {/* タイムラインでは、このメンバーを選んだ状態で表示する。 */}
+        <Link to={{ pathname: "/timelines", search: toTimelineQueryString(member.id) }}>ハロプロ在籍年表</Link>
       </section>
       <section>
         <h2>グループ在籍</h2>
@@ -38,6 +41,7 @@ export function MemberDetailPage({ memberDetail }: Props) {
               <th>グループ</th>
               <th>在籍期間</th>
               <th>在籍日数</th>
+              <th>在籍年表</th>
             </tr>
           </thead>
           <tbody>
@@ -49,6 +53,15 @@ export function MemberDetailPage({ memberDetail }: Props) {
                 </td>
                 <td>{formatMembershipPeriod(groupMembershipSummary)}</td>
                 <td>{formatMembershipDays(groupMembershipSummary)}</td>
+                <td>
+                  {/* 行ごとに同じ文字のリンクが並ぶため、どのグループの年表か分かる名前を付ける。 */}
+                  <Link
+                    to={{ pathname: `/timelines/${groupMembershipSummary.group.id}`, search: toTimelineQueryString(member.id) }}
+                    aria-label={`${groupMembershipSummary.group.name} 在籍年表`}
+                  >
+                    在籍年表
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>

@@ -398,6 +398,20 @@ describe("App", () => {
     expect(screen.getByRole("status").textContent).toBe("/timelines/angerme")
   })
 
+  test("メンバー詳細の在籍年表へのリンクを選ぶと、そのメンバーを選んだタイムラインを表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍年表" }))
+
+    expect(screen.getByRole("heading", { level: 1, name: "モーニング娘。 在籍年表" })).toBeDefined()
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
+  })
+
   test.each(["/rankings/unknown-group", "/timelines/unknown-group", "/members", "/members/unknown-member", "/unknown-page"])(
     "%sは存在しないページを表示する",
     (path) => {
