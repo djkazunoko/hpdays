@@ -1,7 +1,8 @@
 .page {
-  /* バーは1色にし、グループ在籍期間を濃く、それ以外のH!P在籍期間を薄く描く。 */
-  --bar-color: var(--text);
-  --bar-light-color: color-mix(in srgb, var(--bar-color) 30%, transparent);
+  /* バーは1色にし、グループ在籍期間を濃く、それ以外のH!P在籍期間を薄く描く。
+     選択中のメンバーにアクセント色を使うため、バーは文字色と区別できる落ち着いた色にする。 */
+  --bar-color: #8b7fa8;
+  --bar-light-color: color-mix(in srgb, var(--bar-color) 28%, transparent);
   text-align: left;
 }
 
@@ -28,6 +29,39 @@
 
 .groupMembershipSwatch {
   background: var(--bar-color);
+}
+
+/* 長い年表をスクロールしても見えるよう、選択中のメンバーの欄を上に固定する。 */
+.selectedMember {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.selectedMemberName {
+  margin: 0;
+  font-size: 18px;
+}
+
+.selectedMemberDetails {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  margin: 4px 0;
+}
+
+.selectedMemberDetails dd {
+  margin: 0;
+}
+
+.selectedMemberLinks {
+  display: flex;
+  gap: 12px;
 }
 
 .scroller {
@@ -76,7 +110,7 @@
   position: relative;
 }
 
-.gridLines {
+.overlay {
   position: absolute;
   inset: 0 0 0 var(--name-width);
   pointer-events: none;
@@ -89,6 +123,13 @@
   border-left: 1px solid var(--border);
 }
 
+.selectionBand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--accent-bg);
+}
+
 .rows {
   margin: 0;
   padding: 0;
@@ -98,6 +139,34 @@
 .row {
   display: flex;
   height: 24px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.row:hover .name,
+.row[aria-current] .name {
+  color: var(--accent);
+}
+
+/* 選択中のメンバーのグループ在籍期間をアクセント色にし、帯の基準になっている人を分かるようにする。 */
+.row[aria-current] .groupMembership {
+  background: var(--accent);
+}
+
+/* 条件に合わないメンバーは、行の位置関係が分かるよう非表示にせず薄くする。
+   行全体を半透明にすると、固定した名前の列の背景も透けるため、文字色とバーを別々に薄くする。 */
+.dimmed .name {
+  color: color-mix(in srgb, var(--text-h) 20%, transparent);
+}
+
+.dimmed .activeLabel {
+  color: color-mix(in srgb, var(--text) 20%, transparent);
+}
+
+.dimmed .track {
+  opacity: 0.2;
 }
 
 .name {

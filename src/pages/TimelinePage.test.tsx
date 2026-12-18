@@ -15,13 +15,17 @@ function createTimelineRow(timelineRow: Partial<TimelineRow> = {}): TimelineRow 
   const membershipPeriod = { startedAt: "2025-01-01", endedAt: null, ...timelineRow }
   return {
     member: { id: "member-a", name: "メンバーA", birthday: "2000-01-01" },
+    membershipDays: 365,
+    isMinimumMembershipDays: false,
     isActive: true,
     groupMembershipPeriods: [{ startedAt: membershipPeriod.startedAt, endedAt: membershipPeriod.endedAt }],
+    relationToSelectedMember: null,
     ...membershipPeriod,
   }
 }
 
 // グループのリンクがルーターを必要とするため、MemoryRouterの中で表示する。
+// 計算結果と同じく、選んだメンバー本人の行を選択中の行とする。
 function renderTimelinePage({
   selectedGroup = groups[0],
   rows = [createTimelineRow()],
@@ -33,9 +37,10 @@ function renderTimelinePage({
   minDate?: Date
   today?: Date
 } = {}) {
+  const selectedRow = rows.find((row) => row.relationToSelectedMember === "self") ?? null
   render(
     <MemoryRouter>
-      <TimelinePage groups={groups} selectedGroup={selectedGroup} rows={rows} minDate={minDate} today={today} />
+      <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={{ rows, selectedRow }} minDate={minDate} today={today} />
     </MemoryRouter>,
   )
 }
@@ -56,6 +61,14 @@ function getBarStyle(row: HTMLElement) {
 function getGroupMembershipStyles(row: HTMLElement) {
   return [...within(row).getByRole("img").children].map((element) => getStyle(element as HTMLElement))
 }
+
+// 選択中のメンバーの欄の項目名に対応する値を取得する。
+function getSelectedMemberDescription(term: string) {
+  const selectedMember = screen.getByRole("region", { name: "選択中のメンバー" })
+  return within(selectedMember).getByText(term, { selector: "dt" }).nextElementSibling?.textContent
+}
+
+const memberB = { id: "member-b", name: "メンバーB", birthday: "2000-01-01" }
 
 afterEach(cleanup)
 
@@ -235,5 +248,98 @@ describe("TimelinePage", () => {
 
     const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
     expect(links.map((link) => link.getAttribute("aria-current"))).toEqual(["page", null, null])
+  })
+
+  test("行は、そのメンバーを選ぶリンクにする", () => {
+    renderTimelinePage({ rows: [createTimelineRow(), createTimelineRow({ member: memberB })] })
+
+    const links = getRows().map((row) => within(row).getByRole("link"))
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/?member=member-a", "/?member=member-b"])
+    expect(links.map((link) => link.getAttribute("aria-current"))).toEqual([null, null])
+  })
+
+  test("選択中のメンバーの行は選択中として示し、もう一度押すと選択を解除するリンクにする", () => {
+    renderTimelinePage({
+      rows: [
+        createTimelineRow({ relationToSelectedMember: "self" }),
+        createTimelineRow({ member: memberB, relationToSelectedMember: "overlapping" }),
+      ],
+    })
+
+    const links = getRows().map((row) => within(row).getByRole("link"))
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/", "/?member=member-b"])
+    expect(links.map((link) => link.getAttribute("aria-current"))).toEqual(["true", null])
+  })
+
+  test("選んだメンバーと在籍期間が重ならないメンバーの行だけを薄くする", () => {
+    const memberC = { id: "member-c", name: "メンバーC", birthday: "2000-01-01" }
+    renderTimelinePage({
+      rows: [
+        createTimelineRow({ relationToSelectedMember: "self" }),
+        createTimelineRow({ member: memberB, relationToSelectedMember: "overlapping" }),
+        createTimelineRow({ member: memberC, relationToSelectedMember: "notOverlapping" }),
+      ],
+    })
+
+    const links = getRows().map((row) => within(row).getByRole("link"))
+    expect(links.map((link) => /dimmed/.test(link.className))).toEqual([false, false, true])
+  })
+
+  test("メンバーを選んでいない場合は、どの行も薄くしない", () => {
+    renderTimelinePage({ rows: [createTimelineRow(), createTimelineRow({ member: memberB })] })
+
+    const links = getRows().map((row) => within(row).getByRole("link"))
+    expect(links.map((link) => /dimmed/.test(link.className))).toEqual([false, false])
+  })
+
+  test("選択中のメンバーの名前・在籍期間・在籍日数を表示する", () => {
+    renderTimelinePage({
+      rows: [createTimelineRow({
+        startedAt: "2020-01",
+        endedAt: "2025-06-30",
+        isActive: false,
+        membershipDays: 1978,
+        isMinimumMembershipDays: true,
+        relationToSelectedMember: "self",
+      })],
+    })
+
+    const selectedMember = screen.getByRole("region", { name: "選択中のメンバー" })
+    expect(within(selectedMember).getByRole("heading", { name: "メンバーA" })).toBeDefined()
+    expect(getSelectedMemberDescription("在籍期間")).toBe("2020年1月 〜 2025年6月30日")
+    expect(getSelectedMemberDescription("在籍日数")).toBe("1978日以上")
+  })
+
+  test("卒業日を迎える前の選択中のメンバーは、卒業日の代わりに「現在」と表示する", () => {
+    renderTimelinePage({
+      rows: [createTimelineRow({ startedAt: "2025-01-02", endedAt: "2026-01-10", isActive: true, relationToSelectedMember: "self" })],
+    })
+
+    expect(getSelectedMemberDescription("在籍期間")).toBe("2025年1月2日 〜 現在")
+  })
+
+  test("選択中のメンバーの欄に、メンバー詳細へのリンクと選択を解除するリンクを表示する", () => {
+    renderTimelinePage({ rows: [createTimelineRow({ relationToSelectedMember: "self" })] })
+
+    const selectedMember = screen.getByRole("region", { name: "選択中のメンバー" })
+    expect(within(selectedMember).getByRole("link", { name: "メンバー詳細" }).getAttribute("href")).toBe("/members/member-a")
+    expect(within(selectedMember).getByRole("link", { name: "選択を解除" }).getAttribute("href")).toBe("/")
+  })
+
+  test("メンバーを選んでいない場合は、選択中のメンバーの欄を表示しない", () => {
+    renderTimelinePage()
+
+    expect(screen.queryByRole("region", { name: "選択中のメンバー" })).toBeNull()
+  })
+
+  test("対象を切り替えるリンクは、選択中のメンバーを引き継ぐ", () => {
+    renderTimelinePage({ rows: [createTimelineRow({ relationToSelectedMember: "self" })] })
+
+    const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/timelines?member=member-a",
+      "/timelines/morningmusume?member=member-a",
+      "/timelines/angerme?member=member-a",
+    ])
   })
 })

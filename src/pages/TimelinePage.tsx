@@ -1,15 +1,18 @@
 import type { CSSProperties } from "react"
 import { Link } from "react-router"
-import type { Group, MembershipPeriod, TimelineRow } from "../types/data"
+import type { Group, MembershipPeriod, Timeline, TimelineRow } from "../types/data"
 import { parseMembershipDate } from "../utils/parseMembershipDate"
+import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { formatDate } from "./formatDate"
+import { formatMembershipDays } from "./formatMembershipDays"
+import { formatMembershipPeriod } from "./formatMembershipPeriod"
 import styles from "./TimelinePage.module.css"
 
 type Props = {
   groups: Group[]
   // nullの場合はHello! Project全体を表す。
   selectedGroup: Group | null
-  rows: TimelineRow[]
+  timeline: Timeline
   // 時間軸は、この日の年の初めから描く。
   minDate: Date
   today: Date
@@ -22,7 +25,9 @@ function toDayNumber(date: Date): number {
   return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MILLISECONDS_PER_DAY
 }
 
-export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Props) {
+export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }: Props) {
+  const { rows, selectedRow } = timeline
+  const selectedMemberId = selectedRow?.member.id ?? null
   const startYear = minDate.getFullYear()
   const endYear = today.getFullYear()
   const years = Array.from({ length: endYear - startYear + 1 }, (_, index) => startYear + index)
@@ -45,8 +50,8 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
     return { start, end }
   }
 
-  function getBarStyle(row: TimelineRow): CSSProperties {
-    const { start, end } = getDayRange(row)
+  function getPeriodStyle(membershipPeriod: MembershipPeriod): CSSProperties {
+    const { start, end } = getDayRange(membershipPeriod)
     const left = toPercent(start)
     return { left: `${left}%`, width: `${toPercent(end) - left}%` }
   }
@@ -74,8 +79,9 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
         <ul>
           {targetOptions.map((targetOption) => (
             <li key={targetOption.pathname}>
+              {/* 対象を切り替えても、選択中のメンバーは引き継ぐ。切り替え先にいない場合は、ルート定義でURLからなくす。 */}
               <Link
-                to={targetOption.pathname}
+                to={{ pathname: targetOption.pathname, search: toTimelineQueryString(selectedMemberId) }}
                 aria-current={targetOption.group?.id === selectedGroup?.id ? "page" : undefined}
               >
                 {targetOption.label}
@@ -95,6 +101,21 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
           </li>
         </ul>
       )}
+      {selectedRow && (
+        <section className={styles.selectedMember} aria-label="選択中のメンバー">
+          <h2 className={styles.selectedMemberName}>{selectedRow.member.name}</h2>
+          <dl className={styles.selectedMemberDetails}>
+            <dt>在籍期間</dt>
+            <dd>{formatMembershipPeriod(selectedRow)}</dd>
+            <dt>在籍日数</dt>
+            <dd>{formatMembershipDays(selectedRow)}</dd>
+          </dl>
+          <div className={styles.selectedMemberLinks}>
+            <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
+            <Link to={{ search: toTimelineQueryString(null) }}>選択を解除</Link>
+          </div>
+        </section>
+      )}
       <div className={styles.scroller}>
         {/* 1年あたりの最小幅を確保するため、年数をCSSに渡す。 */}
         <div className={styles.timeline} style={{ "--year-count": years.length } as CSSProperties}>
@@ -109,39 +130,51 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
             </ol>
           </div>
           <div className={styles.body}>
-            {/* 補助線は行ごとに作らず、全行に重ねて1組だけ描く。 */}
-            <div className={styles.gridLines} aria-hidden="true">
+            {/* 補助線と選んだメンバーの帯は行ごとに作らず、全行に重ねて1組だけ描く。 */}
+            <div className={styles.overlay} aria-hidden="true">
               {years.map((year) => (
                 <span key={year} className={styles.gridLine} style={{ left: `${toPercent(toDayNumber(new Date(year, 0, 1)))}%` }} />
               ))}
+              {selectedRow && <span className={styles.selectionBand} style={getPeriodStyle(selectedRow)} />}
             </div>
             <ol className={styles.rows} aria-label="メンバー">
-              {rows.map((row) => (
-                <li key={row.member.id} className={styles.row}>
-                  <span className={`${styles.nameColumn} ${styles.name}`}>
-                    {row.member.name}
-                    {/* 歴代メンバーの多いグループでは現役が少なく、注目されるため、OGではなく現役に印を付ける。 */}
-                    {row.isActive && <span className={styles.activeLabel}>現役</span>}
-                  </span>
-                  <span className={styles.track}>
-                    {/* 卒業日が決まっていても、卒業日を迎えるまでは現役のため「現在」とする。 */}
-                    <span
-                      role="img"
-                      aria-label={`${formatDate(row.startedAt)}〜${row.isActive || !row.endedAt ? "現在" : formatDate(row.endedAt)}`}
-                      className={styles.bar}
-                      style={getBarStyle(row)}
+              {rows.map((row) => {
+                const isSelected = row.relationToSelectedMember === "self"
+                return (
+                  <li key={row.member.id}>
+                    {/* 行を押すとそのメンバーを選び、選択中の行をもう一度押すと選択を解除する。
+                        選んだメンバーと在籍期間が重ならないメンバーは、薄く表示する。 */}
+                    <Link
+                      to={{ search: toTimelineQueryString(isSelected ? null : row.member.id) }}
+                      aria-current={isSelected ? "true" : undefined}
+                      className={row.relationToSelectedMember === "notOverlapping" ? `${styles.row} ${styles.dimmed}` : styles.row}
                     >
-                      {row.groupMembershipPeriods.map((groupMembershipPeriod, index) => (
+                      <span className={`${styles.nameColumn} ${styles.name}`}>
+                        {row.member.name}
+                        {/* 歴代メンバーの多いグループでは現役が少なく、注目されるため、OGではなく現役に印を付ける。 */}
+                        {row.isActive && <span className={styles.activeLabel}>現役</span>}
+                      </span>
+                      <span className={styles.track}>
+                        {/* 卒業日が決まっていても、卒業日を迎えるまでは現役のため「現在」とする。 */}
                         <span
-                          key={index}
-                          className={styles.groupMembership}
-                          style={getGroupMembershipStyle(row, groupMembershipPeriod)}
-                        />
-                      ))}
-                    </span>
-                  </span>
-                </li>
-              ))}
+                          role="img"
+                          aria-label={`${formatDate(row.startedAt)}〜${row.isActive || !row.endedAt ? "現在" : formatDate(row.endedAt)}`}
+                          className={styles.bar}
+                          style={getPeriodStyle(row)}
+                        >
+                          {row.groupMembershipPeriods.map((groupMembershipPeriod, index) => (
+                            <span
+                              key={index}
+                              className={styles.groupMembership}
+                              style={getGroupMembershipStyle(row, groupMembershipPeriod)}
+                            />
+                          ))}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
             </ol>
           </div>
         </div>

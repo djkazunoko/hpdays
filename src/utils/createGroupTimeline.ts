@@ -1,14 +1,17 @@
-import type { GroupMembership, Member, TimelineRow } from "../types/data"
-import { matchesMembershipStatusFilter } from "./matchesMembershipStatusFilter"
+import type { GroupMembership, Member, Timeline } from "../types/data"
+import { createMembershipSummary } from "./createMembershipSummary"
+import { selectTimelineMember } from "./selectTimelineMember"
 
 // グループに在籍した人を1人1行にする。加入日の古い順に並べ、同じ日に加入した人は年上から並べる。
+// メンバーを選んだ場合は、各行がその本人か、グループ在籍期間が重なるかを含める。
 export function createGroupTimeline(
   groupId: string,
   members: Member[],
   groupMemberships: GroupMembership[],
+  selectedMemberId: string | null,
   currentDate = new Date(),
-): TimelineRow[] {
-  return groupMemberships
+): Timeline {
+  const rows = groupMemberships
     .filter((groupMembership) => groupMembership.groupId === groupId)
     .map((groupMembership) => {
       const member = members.find((member) => member.id === groupMembership.memberId)
@@ -18,11 +21,12 @@ export function createGroupTimeline(
 
       return {
         member,
-        ...membershipPeriod,
-        isActive: matchesMembershipStatusFilter(membershipPeriod, "active", currentDate),
+        ...createMembershipSummary(membershipPeriod, currentDate),
         // グループ別では、バー全体がそのグループの在籍期間になる。
         groupMembershipPeriods: [membershipPeriod],
       }
     })
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.member.birthday.localeCompare(b.member.birthday))
+
+  return selectTimelineMember(rows, selectedMemberId)
 }

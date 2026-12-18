@@ -19,9 +19,9 @@ describe("createHelloProjectTimeline", () => {
     // 譜久村聖は研修生加入日がH!P加入日になるため、グループ加入日が同じ生田衣梨奈・鈴木香音より前に並ぶ。
     const traineeMemberships: TraineeMembership[] = [{ memberId: "fukumura-mizuki", startedAt: "2008-06-22" }]
 
-    const timeline = createHelloProjectTimeline(members, groupMemberships, traineeMemberships, new Date(2026, 8, 10))
+    const { rows } = createHelloProjectTimeline(members, groupMemberships, traineeMemberships, null, new Date(2026, 8, 10))
 
-    expect(timeline.map((row) => row.member.id)).toEqual([
+    expect(rows.map((row) => row.member.id)).toEqual([
       "fukumura-mizuki",
       "ikuta-erina",
       "suzuki-kanon",
@@ -40,9 +40,9 @@ describe("createHelloProjectTimeline", () => {
     ]
     const traineeMemberships: TraineeMembership[] = [{ memberId: "monthly-trainee-member", startedAt: "2020-01" }]
 
-    const timeline = createHelloProjectTimeline(members, groupMemberships, traineeMemberships, new Date(2026, 8, 10))
+    const { rows } = createHelloProjectTimeline(members, groupMemberships, traineeMemberships, null, new Date(2026, 8, 10))
 
-    expect(timeline.map((row) => row.member.id)).toEqual(["group-member", "monthly-trainee-member"])
+    expect(rows.map((row) => row.member.id)).toEqual(["group-member", "monthly-trainee-member"])
   })
 
   test("グループ在籍のないメンバーは含めない", () => {
@@ -54,9 +54,9 @@ describe("createHelloProjectTimeline", () => {
       { memberId: "yamazaki-mei", groupId: "morningmusume", startedAt: "2019-06-22", endedAt: null },
     ]
 
-    const timeline = createHelloProjectTimeline(members, groupMemberships, [], new Date(2026, 8, 10))
+    const { rows } = createHelloProjectTimeline(members, groupMemberships, [], null, new Date(2026, 8, 10))
 
-    expect(timeline.map((row) => row.member.id)).toEqual(["yamazaki-mei"])
+    expect(rows.map((row) => row.member.id)).toEqual(["yamazaki-mei"])
   })
 
   test("H!P在籍期間を行の期間とし、グループ在籍期間を含める", () => {
@@ -67,13 +67,16 @@ describe("createHelloProjectTimeline", () => {
     const traineeMemberships: TraineeMembership[] = [{ memberId: "fukumura-mizuki", startedAt: "2008-06-22" }]
 
     // 行の期間は研修生加入日から始まり、グループ在籍期間はグループ加入日から始まる。
-    expect(createHelloProjectTimeline([fukumuraMizuki], groupMemberships, traineeMemberships, new Date(2026, 8, 10))).toEqual([
+    expect(createHelloProjectTimeline([fukumuraMizuki], groupMemberships, traineeMemberships, null, new Date(2026, 8, 10)).rows).toEqual([
       {
         member: fukumuraMizuki,
         startedAt: "2008-06-22",
         endedAt: "2023-11-29",
+        membershipDays: 5639,
+        isMinimumMembershipDays: false,
         isActive: false,
         groupMembershipPeriods: [{ startedAt: "2011-01-02", endedAt: "2023-11-29" }],
+        relationToSelectedMember: null,
       },
     ])
   })
@@ -85,7 +88,7 @@ describe("createHelloProjectTimeline", () => {
       { memberId: "multi-group-member", groupId: "morningmusume", startedAt: "2020-01-01", endedAt: "2021-06-30" },
     ]
 
-    const [row] = createHelloProjectTimeline([member], groupMemberships, [], new Date(2026, 8, 10))
+    const [row] = createHelloProjectTimeline([member], groupMemberships, [], null, new Date(2026, 8, 10)).rows
 
     expect(row.groupMembershipPeriods).toEqual([
       { startedAt: "2020-01-01", endedAt: "2021-06-30" },
@@ -104,11 +107,35 @@ describe("createHelloProjectTimeline", () => {
       { memberId: "nakazawa-yuko", groupId: "morningmusume", startedAt: "1997-09-14", endedAt: "2001-04-15" },
     ]
 
-    const [rowOnHelloProjectEndDate] = createHelloProjectTimeline([nakazawaYuko], groupMemberships, [], new Date(2009, 2, 31))
-    const [rowAfterHelloProjectEndDate] = createHelloProjectTimeline([nakazawaYuko], groupMemberships, [], new Date(2009, 3, 1))
+    const [rowOnHelloProjectEndDate] = createHelloProjectTimeline([nakazawaYuko], groupMemberships, [], null, new Date(2009, 2, 31)).rows
+    const [rowAfterHelloProjectEndDate] = createHelloProjectTimeline([nakazawaYuko], groupMemberships, [], null, new Date(2009, 3, 1)).rows
 
     expect(rowOnHelloProjectEndDate).toMatchObject({ startedAt: "1997-09-14", endedAt: "2009-03-31", isActive: true })
     expect(rowAfterHelloProjectEndDate.isActive).toBe(false)
+  })
+
+  test("選んだメンバーとH!P在籍期間が重なるかを含める", () => {
+    const members: Member[] = [
+      { id: "nakazawa-yuko", name: "中澤裕子", birthday: "1973-06-19", helloProjectEndedAt: "2009-03-31" },
+      { id: "fukumura-mizuki", name: "譜久村聖", birthday: "1996-10-30" },
+      { id: "yamazaki-mei", name: "山﨑愛生", birthday: "2005-06-28" },
+    ]
+    const groupMemberships: GroupMembership[] = [
+      { memberId: "nakazawa-yuko", groupId: "morningmusume", startedAt: "1997-09-14", endedAt: "2001-04-15" },
+      { memberId: "fukumura-mizuki", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2023-11-29" },
+      { memberId: "yamazaki-mei", groupId: "morningmusume", startedAt: "2019-06-22", endedAt: null },
+    ]
+    // 中澤裕子のグループ在籍とは重ならないが、H!P在籍期間は譜久村聖の研修生加入日と重なる。
+    const traineeMemberships: TraineeMembership[] = [{ memberId: "fukumura-mizuki", startedAt: "2008-06-22" }]
+
+    const { rows, selectedRow } = createHelloProjectTimeline(members, groupMemberships, traineeMemberships, "nakazawa-yuko", new Date(2026, 8, 10))
+
+    expect(selectedRow?.member.id).toBe("nakazawa-yuko")
+    expect(rows.map((row) => [row.member.id, row.relationToSelectedMember])).toEqual([
+      ["nakazawa-yuko", "self"],
+      ["fukumura-mizuki", "overlapping"],
+      ["yamazaki-mei", "notOverlapping"],
+    ])
   })
 
   test("グループ在籍データに対応するメンバーが存在しない場合はエラーになる", () => {
@@ -116,6 +143,6 @@ describe("createHelloProjectTimeline", () => {
       { memberId: "ikuta-erina", groupId: "morningmusume", startedAt: "2011-01-02", endedAt: "2025-07-08" },
     ]
 
-    expect(() => createHelloProjectTimeline([], groupMemberships, [])).toThrow("Member not found: ikuta-erina")
+    expect(() => createHelloProjectTimeline([], groupMemberships, [], null)).toThrow("Member not found: ikuta-erina")
   })
 })

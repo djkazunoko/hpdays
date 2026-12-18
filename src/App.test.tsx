@@ -338,6 +338,66 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "アンジュルム 在籍年表" })).toBeDefined()
   })
 
+  test("memberを付けたタイムラインのURLでは、そのメンバーを選んだ状態で表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    const selectedMember = screen.getByRole("region", { name: "選択中のメンバー" })
+    expect(within(selectedMember).getByRole("heading", { name: "鈴木もあ" })).toBeDefined()
+  })
+
+  test.each([
+    ["存在しないメンバー", "/timelines/morningmusume?member=unknown-member", "/timelines/morningmusume"],
+    ["対象のグループに在籍していないメンバー", "/timelines/morningmusume?member=sakamoto-aoi", "/timelines/morningmusume"],
+    ["タイムラインの条件ではないパラメータがある場合", "/timelines?utm_source=x&member=unknown-member", "/timelines?utm_source=x"],
+  ])("%sは、memberのクエリパラメータをなくす", (_, path, expectedUrl) => {
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole("status").textContent).toBe(expectedUrl)
+    expect(screen.queryByRole("region", { name: "選択中のメンバー" })).toBeNull()
+  })
+
+  test("タイムラインの行を押すとそのメンバーを選び、もう一度押すと選択を解除する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+    const getRowLink = () => within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name: /^鈴木もあ/ })
+
+    fireEvent.click(getRowLink())
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
+    expect(screen.getByRole("region", { name: "選択中のメンバー" })).toBeDefined()
+
+    fireEvent.click(getRowLink())
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume")
+    expect(screen.queryByRole("region", { name: "選択中のメンバー" })).toBeNull()
+  })
+
+  test("タイムラインの対象を切り替えると選択中のメンバーを引き継ぎ、切り替え先にいない場合はなくす", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines?member=suzuki-moa")
+
+    fireEvent.click(screen.getByRole("link", { name: "アンジュルム" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/angerme")
+  })
+
   test.each(["/rankings/unknown-group", "/timelines/unknown-group", "/members", "/members/unknown-member", "/unknown-page"])(
     "%sは存在しないページを表示する",
     (path) => {
