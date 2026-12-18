@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { MemoryRouter, useLocation, useNavigate } from "react-router"
-import { afterEach, describe, expect, test, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 import App from "./App"
 import groupMemberships from "./data/group-memberships.json"
 import members from "./data/members.json"
@@ -46,6 +46,14 @@ function getEarliestGroupStartedAt(groupId: string) {
     .map((membership) => membership.startedAt)
     .sort()[0]
 }
+
+// jsdomにはscrollIntoViewがないため、呼ばれたことを記録する関数で代用する。
+const scrollIntoView = vi.fn()
+
+beforeEach(() => {
+  scrollIntoView.mockClear()
+  Element.prototype.scrollIntoView = scrollIntoView
+})
 
 afterEach(() => {
   cleanup()
@@ -425,6 +433,46 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "戻る" }))
     expect(screen.getByRole("status").textContent).toBe("/members/suzuki-moa")
+  })
+
+  test("タイムラインの行を押したときは、押した行が動かないようスクロールしない", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name: /^鈴木もあ/ }))
+
+    expect(screen.getByRole("region", { name: "選択中のメンバー" })).toBeDefined()
+    expect(scrollIntoView).not.toHaveBeenCalled()
+  })
+
+  test("タイムラインの対象を切り替えたときは、見出しと切り替えのリンクが隠れないようスクロールしない", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa"]}>
+        <App />
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍年表" }))
+    scrollIntoView.mockClear()
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+
+    expect(screen.getByRole("region", { name: "選択中のメンバー" })).toBeDefined()
+    expect(scrollIntoView).not.toHaveBeenCalled()
+  })
+
+  test.each(["ハロプロ在籍年表", "モーニング娘。 在籍年表"])("メンバー詳細の「%s」のリンクを選ぶと、そのメンバーの位置で開く", (name) => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name }))
+
+    expect(scrollIntoView).toHaveBeenCalledOnce()
   })
 
   test("タイムラインの対象を切り替えた後は、「戻る」で切り替える前の対象に戻る", () => {

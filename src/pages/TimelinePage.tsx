@@ -1,5 +1,5 @@
-import { Fragment, type CSSProperties } from "react"
-import { Link } from "react-router"
+import { Fragment, useEffect, useRef, type CSSProperties } from "react"
+import { Link, useLocation } from "react-router"
 import type { Group, MembershipPeriod, MembershipSummary, Timeline, TimelineRow } from "../types/data"
 import { parseMembershipDate } from "../utils/parseMembershipDate"
 import { toTimelineQueryString } from "../utils/toTimelineQueryString"
@@ -7,6 +7,11 @@ import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
 import { formatMembershipPeriod } from "./formatMembershipPeriod"
 import styles from "./TimelinePage.module.css"
+
+// タイムラインへのリンクに付けるstate。選択中のメンバーの行が見える位置で開く場合に指定する。
+export type TimelineLocationState = {
+  opensAtSelectedMember: true
+}
 
 type Props = {
   groups: Group[]
@@ -28,6 +33,16 @@ function toDayNumber(date: Date): number {
 export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }: Props) {
   const { rows, selectedRow, overlappingMemberCount } = timeline
   const selectedMemberId = selectedRow?.member.id ?? null
+  const selectedBarRef = useRef<HTMLSpanElement>(null)
+
+  const locationState = useLocation().state as TimelineLocationState | null
+  const opensAtSelectedMember = locationState?.opensAtSelectedMember === true
+
+  // 行の選択や対象の切り替えではstateが付かないため、押した行や見出しの位置は動かない。
+  useEffect(() => {
+    if (opensAtSelectedMember) selectedBarRef.current?.scrollIntoView({ block: "center", inline: "start" })
+  }, [opensAtSelectedMember])
+
   const startYear = minDate.getFullYear()
   const endYear = today.getFullYear()
   const years = Array.from({ length: endYear - startYear + 1 }, (_, index) => startYear + index)
@@ -167,6 +182,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
                       <span className={styles.track}>
                         {/* 卒業日が決まっていても、卒業日を迎えるまでは現役のため「現在」とする。 */}
                         <span
+                          ref={isSelected ? selectedBarRef : undefined}
                           role="img"
                           aria-label={`${formatDate(row.startedAt)}〜${row.isActive || !row.endedAt ? "現在" : formatDate(row.endedAt)}`}
                           className={styles.bar}

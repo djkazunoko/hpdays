@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react"
 import { MemoryRouter } from "react-router"
-import { afterEach, describe, expect, test } from "vitest"
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 import type { Group, GroupMembershipSummary, TimelineRow } from "../types/data"
-import { TimelinePage } from "./TimelinePage"
+import { TimelinePage, type TimelineLocationState } from "./TimelinePage"
 
 const groups: Group[] = [
   { id: "morningmusume", name: "モーニング娘。" },
@@ -40,16 +40,18 @@ function renderTimelinePage({
   rows = [createTimelineRow()],
   minDate = new Date(2025, 0, 1),
   today = new Date(2025, 11, 31),
+  locationState = null,
 }: {
   selectedGroup?: Group | null
   rows?: TimelineRow[]
   minDate?: Date
   today?: Date
+  locationState?: TimelineLocationState | null
 } = {}) {
   const selectedRow = rows.find((row) => row.relationToSelectedMember === "self") ?? null
   const overlappingMemberCount = selectedRow && rows.filter((row) => row.relationToSelectedMember === "overlapping").length
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[{ pathname: "/", state: locationState }]}>
       <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={{ rows, selectedRow, overlappingMemberCount }} minDate={minDate} today={today} />
     </MemoryRouter>,
   )
@@ -79,6 +81,14 @@ function getSelectedMemberMemberships() {
 }
 
 const memberB = { id: "member-b", name: "メンバーB", birthday: "2000-01-01" }
+
+// jsdomにはscrollIntoViewがないため、どの要素で呼ばれたかを記録する関数で代用する。
+const scrollIntoView = vi.fn<(this: Element) => void>()
+
+beforeEach(() => {
+  scrollIntoView.mockClear()
+  Element.prototype.scrollIntoView = scrollIntoView
+})
 
 afterEach(cleanup)
 
@@ -404,6 +414,24 @@ describe("TimelinePage", () => {
     renderTimelinePage()
 
     expect(screen.queryByRole("region", { name: "選択中のメンバー" })).toBeNull()
+  })
+
+  test("選択中のメンバーの位置で開くよう指定された場合は、そのバーが見える位置で開く", () => {
+    renderTimelinePage({
+      locationState: { opensAtSelectedMember: true },
+      rows: [
+        createTimelineRow({ relationToSelectedMember: "overlapping" }),
+        createTimelineRow({ member: memberB, relationToSelectedMember: "self" }),
+      ],
+    })
+
+    expect(scrollIntoView.mock.contexts).toEqual([within(getRows()[1]).getByRole("img")])
+  })
+
+  test("指定がない場合は、メンバーを選んでいてもページの先頭から表示する", () => {
+    renderTimelinePage({ rows: [createTimelineRow({ relationToSelectedMember: "self" })] })
+
+    expect(scrollIntoView).not.toHaveBeenCalled()
   })
 
   test("対象を切り替えるリンクは、選択中のメンバーを引き継ぐ", () => {

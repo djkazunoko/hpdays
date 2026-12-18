@@ -187,6 +187,8 @@
   top: 6px;
   bottom: 6px;
   min-width: 2px;
+  /* 選択中のメンバーまで横にスクロールしたとき、固定した名前の列に隠れず、少し手前の年も見えるようにする。 */
+  scroll-margin-left: calc(var(--name-width) + var(--min-year-width));
   background: linear-gradient(var(--bar-color), var(--bar-color)) center / 100% 3px no-repeat;
 }
 
