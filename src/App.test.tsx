@@ -267,6 +267,43 @@ describe("App", () => {
     expect(getRowMemberNames()).toEqual(getMemberNames(getGroupMemberIdsOnDate("morningmusume", "2015-01-02")))
   })
 
+  test("ランキングの絞り込みや日付を何度変えても、「戻る」1回で前の画面に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa", "/rankings/morningmusume"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "現役" }))
+    fireEvent.change(screen.getByRole("combobox", { name: "年" }), { target: { value: "2015" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "月" }), { target: { value: "1" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "日" }), { target: { value: "2" } })
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?status=active&date=2015-01-02")
+    fireEvent.click(screen.getByRole("link", { name: "今日" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?status=active")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/members/suzuki-moa")
+  })
+
+  test("ランキングの対象を切り替えた後は、「戻る」で切り替える前の対象に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/rankings/morningmusume?status=active"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings?status=active")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?status=active")
+  })
+
   test("/members/:memberId でそのメンバーの在籍記録を表示する", () => {
     render(
       <MemoryRouter initialEntries={["/members/oda-sakura"]}>

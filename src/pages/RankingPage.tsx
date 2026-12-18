@@ -49,8 +49,12 @@ export function RankingPage({ groups, selectedGroup, ranking, membershipStatusFi
   const rankingTarget = `${formatDate(toIsoDateString(baseDate))}時点の${selectedOption?.target}`
 
   // 選んだ時点で、その日付のURLへ移動する。選択中の日付はURLだけで持ち、画面側では状態を持たない。
+  // 条件を何度変えても「戻る」1回で前の画面に戻れるよう、日付と絞り込みの変更では履歴を置き換える。
   function selectDate(year: number, month: number, day: number) {
-    navigate({ search: toRankingQueryString(membershipStatusFilter, createDateFromSelection(year, month, day, minDate, today)) })
+    navigate(
+      { search: toRankingQueryString(membershipStatusFilter, createDateFromSelection(year, month, day, minDate, today)) },
+      { replace: true },
+    )
   }
 
   const dateSelects = [
@@ -79,7 +83,7 @@ export function RankingPage({ groups, selectedGroup, ranking, membershipStatusFi
             {dateSelect.label}
           </span>
         ))}
-        <Link to={{ search: toRankingQueryString(membershipStatusFilter, null) }}>今日</Link>
+        <Link to={{ search: toRankingQueryString(membershipStatusFilter, null) }} replace>今日</Link>
       </fieldset>
       <nav aria-label="ランキングの対象">
         <ul>
@@ -102,6 +106,7 @@ export function RankingPage({ groups, selectedGroup, ranking, membershipStatusFi
             <li key={option.membershipStatusFilter}>
               <Link
                 to={{ search: toRankingQueryString(option.membershipStatusFilter, selectedDate) }}
+                replace
                 aria-current={option === selectedOption ? "page" : undefined}
               >
                 {option.label}
