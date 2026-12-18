@@ -223,7 +223,19 @@ describe("TimelinePage", () => {
     }
   })
 
-  test("Hello! Project全体の場合は、バーの濃い部分と薄い部分の凡例を表示する", () => {
+  test("現役のメンバーの行だけ、OGと異なる色にする", () => {
+    renderTimelinePage({
+      rows: [
+        createTimelineRow({ isActive: true }),
+        createTimelineRow({ member: memberB, endedAt: "2025-06-30", isActive: false }),
+      ],
+    })
+
+    const links = getRows().map((row) => within(row).getByRole("link"))
+    expect(links.map((link) => /activeRow/.test(link.className))).toEqual([true, false])
+  })
+
+  test("Hello! Project全体の場合は、バーの太さの凡例を表示する", () => {
     renderTimelinePage({ selectedGroup: null })
 
     expect(within(screen.getByRole("list", { name: "凡例" })).getAllByRole("listitem").map((item) => item.textContent))

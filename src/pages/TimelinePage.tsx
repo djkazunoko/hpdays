@@ -100,7 +100,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
           ))}
         </ul>
       </nav>
-      {/* グループ別ではバー全体がグループ在籍期間のため、薄い部分がなく凡例を表示しない。 */}
+      {/* グループ別ではバー全体がグループ在籍期間のため、細い線の部分がなく凡例を表示しない。 */}
       {!selectedGroup && (
         <ul className={styles.legend} aria-label="凡例">
           <li className={styles.legendItem}>
@@ -135,6 +135,11 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
             <ol className={styles.rows} aria-label="メンバー">
               {rows.map((row) => {
                 const isSelected = row.relationToSelectedMember === "self"
+                const rowClassNames = [
+                  styles.row,
+                  row.isActive && styles.activeRow,
+                  row.relationToSelectedMember === "notOverlapping" && styles.dimmed,
+                ].filter(Boolean)
                 return (
                   <li key={row.member.id}>
                     {/* 行を押すとそのメンバーを選び、選択中の行をもう一度押すと選択を解除する。
@@ -144,7 +149,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
                       to={{ search: toTimelineQueryString(isSelected ? null : row.member.id) }}
                       replace
                       aria-current={isSelected ? "true" : undefined}
-                      className={row.relationToSelectedMember === "notOverlapping" ? `${styles.row} ${styles.dimmed}` : styles.row}
+                      className={rowClassNames.join(" ")}
                     >
                       <span className={`${styles.nameColumn} ${styles.name}`}>
                         {row.member.name}

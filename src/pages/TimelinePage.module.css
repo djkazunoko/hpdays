@@ -1,9 +1,15 @@
 .page {
-  /* バーは1色にし、グループ在籍期間を濃く、それ以外のH!P在籍期間を薄く描く。
-     選択中のメンバーにアクセント色を使うため、バーは文字色と区別できる落ち着いた色にする。 */
-  --bar-color: #8b7fa8;
-  --bar-light-color: color-mix(in srgb, var(--bar-color) 28%, transparent);
+  /* バーの色で現役とOGを、太さでグループ在籍とそれ以外のH!P在籍を表す。
+     アクセント色は選択中のメンバーに使うため、どちらもアクセント色と区別できる色にする。 */
+  --active-color: #0b8074;
+  --graduated-color: #8b7fa8;
   text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --active-color: #2dd4bf;
+  }
 }
 
 .legend {
@@ -22,13 +28,13 @@
 
 .legendSwatch {
   width: 16px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--bar-light-color);
+  height: 3px;
+  background: var(--text);
 }
 
 .groupMembershipSwatch {
-  background: var(--bar-color);
+  height: 11px;
+  border-radius: 4px;
 }
 
 .scroller {
@@ -37,7 +43,7 @@
 
 .timeline {
   /* 現在いちばん長い名前（全角6文字）と、現役の表示が収まる幅。 */
-  --name-width: 8.5em;
+  --name-width: 9.25em;
   --min-year-width: 48px;
   min-width: calc(var(--name-width) + var(--year-count) * var(--min-year-width));
   font-size: 14px;
@@ -104,6 +110,7 @@
 }
 
 .row {
+  --bar-color: var(--graduated-color);
   display: flex;
   height: 24px;
   box-sizing: border-box;
@@ -117,9 +124,13 @@
   color: var(--accent);
 }
 
-/* 選択中のメンバーのグループ在籍期間をアクセント色にし、帯の基準になっている人を分かるようにする。 */
-.row[aria-current] .groupMembership {
-  background: var(--accent);
+.activeRow {
+  --bar-color: var(--active-color);
+}
+
+/* 選択中のメンバーのバーをアクセント色にし、帯の基準になっている人を分かるようにする。 */
+.row[aria-current] {
+  --bar-color: var(--accent);
 }
 
 /* 条件に合わないメンバーは、行の位置関係が分かるよう非表示にせず薄くする。
@@ -128,10 +139,7 @@
   color: color-mix(in srgb, var(--text-h) 20%, transparent);
 }
 
-.dimmed .activeLabel {
-  color: color-mix(in srgb, var(--text) 20%, transparent);
-}
-
+.dimmed .activeLabel,
 .dimmed .track {
   opacity: 0.2;
 }
@@ -145,9 +153,14 @@
 }
 
 .activeLabel {
+  display: inline-block;
   margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--active-color);
+  color: var(--bg);
   font-size: 11px;
-  color: var(--text);
+  line-height: 16px;
 }
 
 .track {
@@ -155,21 +168,20 @@
   flex: 1;
 }
 
-/* バー全体を薄く描き、グループ在籍期間を濃く重ねる。 */
+/* H!P在籍期間の全体を細い線で描き、グループ在籍期間を太い帯で重ねる。 */
 .bar {
   position: absolute;
   top: 6px;
   bottom: 6px;
   min-width: 2px;
-  border-radius: 4px;
-  background: var(--bar-light-color);
+  background: linear-gradient(var(--bar-color), var(--bar-color)) center / 100% 3px no-repeat;
 }
 
 .groupMembership {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: inherit;
+  border-radius: 4px;
   background: var(--bar-color);
 }
 
