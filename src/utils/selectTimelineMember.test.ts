@@ -10,7 +10,7 @@ function createRow(id: string, { startedAt, endedAt }: MembershipPeriod) {
     membershipDays: 1,
     isMinimumMembershipDays: false,
     isActive: false,
-    groupMembershipPeriods: [{ startedAt, endedAt }],
+    groupMembershipSummaries: [],
   }
 }
 

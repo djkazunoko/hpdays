@@ -1,4 +1,5 @@
 import type { Group, GroupMembership, Member, MemberDetail, TraineeMembership } from "../types/data"
+import { createGroupMembershipSummary } from "./createGroupMembershipSummary"
 import { createMembershipSummary } from "./createMembershipSummary"
 import { getHelloProjectMembershipPeriod } from "./getHelloProjectMembershipPeriod"
 
@@ -26,12 +27,9 @@ export function createMemberDetail(
   return {
     member,
     helloProjectMembershipSummary: createMembershipSummary(helloProjectMembershipPeriod, currentDate),
-    groupMembershipSummaries: groupMembershipsOfMember.map((groupMembership) => {
-      const group = groups.find((group) => group.id === groupMembership.groupId)
-      if (!group) throw new Error(`Group not found: ${groupMembership.groupId}`)
-
-      return { group, ...createMembershipSummary(groupMembership, currentDate) }
-    }),
+    groupMembershipSummaries: groupMembershipsOfMember.map((groupMembership) => (
+      createGroupMembershipSummary(groupMembership, groups, currentDate)
+    )),
     traineeStartedAt: traineeMembership?.startedAt ?? null,
   }
 }

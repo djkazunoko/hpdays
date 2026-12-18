@@ -2,7 +2,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react"
 import { MemoryRouter } from "react-router"
 import { afterEach, describe, expect, test } from "vitest"
-import type { Group, TimelineRow } from "../types/data"
+import type { Group, GroupMembershipSummary, TimelineRow } from "../types/data"
 import { TimelinePage } from "./TimelinePage"
 
 const groups: Group[] = [
@@ -10,17 +10,26 @@ const groups: Group[] = [
   { id: "angerme", name: "アンジュルム" },
 ]
 
-// グループ在籍期間を指定しない場合は、グループ別と同じく在籍期間の全体とする。
-function createTimelineRow(timelineRow: Partial<TimelineRow> = {}): TimelineRow {
-  const membershipPeriod = { startedAt: "2025-01-01", endedAt: null, ...timelineRow }
+function createGroupMembershipSummary(groupMembershipSummary: Partial<GroupMembershipSummary> = {}): GroupMembershipSummary {
   return {
-    member: { id: "member-a", name: "メンバーA", birthday: "2000-01-01" },
+    group: groups[0],
+    startedAt: "2025-01-01",
+    endedAt: null,
     membershipDays: 365,
     isMinimumMembershipDays: false,
     isActive: true,
-    groupMembershipPeriods: [{ startedAt: membershipPeriod.startedAt, endedAt: membershipPeriod.endedAt }],
-    relationToSelectedMember: null,
-    ...membershipPeriod,
+    ...groupMembershipSummary,
+  }
+}
+
+// グループ在籍を指定しない場合は、グループ別と同じく在籍期間の全体とする。
+function createTimelineRow({ member, relationToSelectedMember, groupMembershipSummaries, ...membership }: Partial<TimelineRow> = {}): TimelineRow {
+  const { group, ...membershipSummary } = createGroupMembershipSummary(membership)
+  return {
+    member: member ?? { id: "member-a", name: "メンバーA", birthday: "2000-01-01" },
+    ...membershipSummary,
+    groupMembershipSummaries: groupMembershipSummaries ?? [{ group, ...membershipSummary }],
+    relationToSelectedMember: relationToSelectedMember ?? null,
   }
 }
 
@@ -62,10 +71,10 @@ function getGroupMembershipStyles(row: HTMLElement) {
   return [...within(row).getByRole("img").children].map((element) => getStyle(element as HTMLElement))
 }
 
-// 選択中のメンバーの欄の項目名に対応する値を取得する。
-function getSelectedMemberDescription(term: string) {
+// 選択中のメンバーの欄に並ぶ在籍を、ラベルと値の組で取得する。
+function getSelectedMemberMemberships() {
   const selectedMember = screen.getByRole("region", { name: "選択中のメンバー" })
-  return within(selectedMember).getByText(term, { selector: "dt" }).nextElementSibling?.textContent
+  return within(selectedMember).getAllByRole("term").map((term) => [term.textContent, term.nextElementSibling?.textContent])
 }
 
 const memberB = { id: "member-b", name: "メンバーB", birthday: "2000-01-01" }
@@ -179,9 +188,9 @@ describe("TimelinePage", () => {
         startedAt: "2025-01-01",
         endedAt: "2025-12-31",
         isActive: true,
-        groupMembershipPeriods: [
-          { startedAt: "2025-01-02", endedAt: "2025-01-03" },
-          { startedAt: "2025-07-02", endedAt: "2025-09-30" },
+        groupMembershipSummaries: [
+          createGroupMembershipSummary({ startedAt: "2025-01-02", endedAt: "2025-01-03" }),
+          createGroupMembershipSummary({ startedAt: "2025-07-02", endedAt: "2025-09-30" }),
         ],
       })],
       today: new Date(2025, 11, 31),
@@ -292,7 +301,7 @@ describe("TimelinePage", () => {
     expect(links.map((link) => /dimmed/.test(link.className))).toEqual([false, false])
   })
 
-  test("選択中のメンバーの名前・在籍期間・在籍日数を表示する", () => {
+  test("グループ別の場合は、選択中のメンバーの名前と、そのグループの在籍期間・在籍日数を表示する", () => {
     renderTimelinePage({
       rows: [createTimelineRow({
         startedAt: "2020-01",
@@ -306,8 +315,28 @@ describe("TimelinePage", () => {
 
     const selectedMember = screen.getByRole("region", { name: "選択中のメンバー" })
     expect(within(selectedMember).getByRole("heading", { name: "メンバーA" })).toBeDefined()
-    expect(getSelectedMemberDescription("在籍期間")).toBe("2020年1月 〜 2025年6月30日")
-    expect(getSelectedMemberDescription("在籍日数")).toBe("1978日以上")
+    expect(getSelectedMemberMemberships()).toEqual([["モーニング娘。", "2020年1月 〜 2025年6月30日（1978日以上）"]])
+  })
+
+  test("Hello! Project全体の場合は、ハロプロの在籍に続けて、グループごとの在籍を表示する", () => {
+    renderTimelinePage({
+      selectedGroup: null,
+      rows: [createTimelineRow({
+        startedAt: "2025-01-01",
+        membershipDays: 365,
+        relationToSelectedMember: "self",
+        groupMembershipSummaries: [
+          createGroupMembershipSummary({ startedAt: "2025-02-01", endedAt: "2025-06-30", membershipDays: 150, isActive: false }),
+          createGroupMembershipSummary({ group: groups[1], startedAt: "2025-07-01", membershipDays: 184 }),
+        ],
+      })],
+    })
+
+    expect(getSelectedMemberMemberships()).toEqual([
+      ["ハロプロ", "2025年1月1日 〜 現在（365日）"],
+      ["モーニング娘。", "2025年2月1日 〜 2025年6月30日（150日）"],
+      ["アンジュルム", "2025年7月1日 〜 現在（184日）"],
+    ])
   })
 
   test("卒業日を迎える前の選択中のメンバーは、卒業日の代わりに「現在」と表示する", () => {
@@ -315,7 +344,7 @@ describe("TimelinePage", () => {
       rows: [createTimelineRow({ startedAt: "2025-01-02", endedAt: "2026-01-10", isActive: true, relationToSelectedMember: "self" })],
     })
 
-    expect(getSelectedMemberDescription("在籍期間")).toBe("2025年1月2日 〜 現在")
+    expect(getSelectedMemberMemberships()).toEqual([["モーニング娘。", "2025年1月2日 〜 現在（365日）"]])
   })
 
   test("選択中のメンバーの欄に、メンバー詳細へのリンクと選択を解除するリンクを表示する", () => {

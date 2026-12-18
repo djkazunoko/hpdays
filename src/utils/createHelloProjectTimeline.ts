@@ -1,4 +1,5 @@
-import type { GroupMembership, Member, Timeline, TraineeMembership } from "../types/data"
+import type { Group, GroupMembership, Member, Timeline, TraineeMembership } from "../types/data"
+import { createGroupMembershipSummary } from "./createGroupMembershipSummary"
 import { createMembershipSummary } from "./createMembershipSummary"
 import { getHelloProjectMembershipPeriod } from "./getHelloProjectMembershipPeriod"
 import { parseMembershipDate } from "./parseMembershipDate"
@@ -9,6 +10,7 @@ import { selectTimelineMember } from "./selectTimelineMember"
 // メンバーを選んだ場合は、各行がその本人か、H!P在籍期間が重なるかを含める。
 export function createHelloProjectTimeline(
   members: Member[],
+  groups: Group[],
   groupMemberships: GroupMembership[],
   traineeMemberships: TraineeMembership[],
   selectedMemberId: string | null,
@@ -23,16 +25,16 @@ export function createHelloProjectTimeline(
 
       // memberIdsはグループ在籍データから取得しているため、在籍期間は必ず存在する。
       const membershipPeriod = getHelloProjectMembershipPeriod(member, groupMemberships, traineeMemberships)!
-      const groupMembershipPeriods = groupMemberships
+      const groupMembershipSummaries = groupMemberships
         .filter((groupMembership) => groupMembership.memberId === memberId)
-        .map(({ startedAt, endedAt }) => ({ startedAt, endedAt }))
         .sort((a, b) => a.startedAt.localeCompare(b.startedAt))
+        .map((groupMembership) => createGroupMembershipSummary(groupMembership, groups, currentDate))
 
       return {
         member,
         // グループ在籍ではなくH!P在籍期間で求めるため、H!P卒業日の明示値も反映される。
         ...createMembershipSummary(membershipPeriod, currentDate),
-        groupMembershipPeriods,
+        groupMembershipSummaries,
       }
     })
     .sort((a, b) => (

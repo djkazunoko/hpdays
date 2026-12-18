@@ -1,4 +1,5 @@
-import type { GroupMembership, Member, Timeline } from "../types/data"
+import type { Group, GroupMembership, Member, Timeline } from "../types/data"
+import { createGroupMembershipSummary } from "./createGroupMembershipSummary"
 import { createMembershipSummary } from "./createMembershipSummary"
 import { selectTimelineMember } from "./selectTimelineMember"
 
@@ -7,6 +8,7 @@ import { selectTimelineMember } from "./selectTimelineMember"
 export function createGroupTimeline(
   groupId: string,
   members: Member[],
+  groups: Group[],
   groupMemberships: GroupMembership[],
   selectedMemberId: string | null,
   currentDate = new Date(),
@@ -17,13 +19,11 @@ export function createGroupTimeline(
       const member = members.find((member) => member.id === groupMembership.memberId)
       if (!member) throw new Error(`Member not found: ${groupMembership.memberId}`)
 
-      const membershipPeriod = { startedAt: groupMembership.startedAt, endedAt: groupMembership.endedAt }
-
       return {
         member,
-        ...createMembershipSummary(membershipPeriod, currentDate),
+        ...createMembershipSummary(groupMembership, currentDate),
         // グループ別では、バー全体がそのグループの在籍期間になる。
-        groupMembershipPeriods: [membershipPeriod],
+        groupMembershipSummaries: [createGroupMembershipSummary(groupMembership, groups, currentDate)],
       }
     })
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.member.birthday.localeCompare(b.member.birthday))

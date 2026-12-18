@@ -1,6 +1,6 @@
-import type { CSSProperties } from "react"
+import { Fragment, type CSSProperties } from "react"
 import { Link } from "react-router"
-import type { Group, MembershipPeriod, Timeline, TimelineRow } from "../types/data"
+import type { Group, MembershipPeriod, MembershipSummary, Timeline, TimelineRow } from "../types/data"
 import { parseMembershipDate } from "../utils/parseMembershipDate"
 import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { formatDate } from "./formatDate"
@@ -67,6 +67,16 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
     }
   }
 
+  // グループ別では行の期間がグループ在籍そのもののため、ハロプロの在籍はHello! Project全体のときだけ加える。
+  const selectedMemberships: { label: string; membershipSummary: MembershipSummary }[] = selectedRow
+    ? [
+        ...(selectedGroup ? [] : [{ label: "ハロプロ", membershipSummary: selectedRow }]),
+        ...selectedRow.groupMembershipSummaries.map((groupMembershipSummary) => (
+          { label: groupMembershipSummary.group.name, membershipSummary: groupMembershipSummary }
+        )),
+      ]
+    : []
+
   const targetOptions: { group: Group | null; label: string; pathname: string }[] = [
     { group: null, label: "ハロプロ全体", pathname: "/timelines" },
     ...groups.map((group) => ({ group, label: group.name, pathname: `/timelines/${group.id}` })),
@@ -100,21 +110,6 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
             <span className={styles.legendSwatch} />グループ外のハロプロ在籍（研修生・グループ卒業後など）
           </li>
         </ul>
-      )}
-      {selectedRow && (
-        <section className={styles.selectedMember} aria-label="選択中のメンバー">
-          <h2 className={styles.selectedMemberName}>{selectedRow.member.name}</h2>
-          <dl className={styles.selectedMemberDetails}>
-            <dt>在籍期間</dt>
-            <dd>{formatMembershipPeriod(selectedRow)}</dd>
-            <dt>在籍日数</dt>
-            <dd>{formatMembershipDays(selectedRow)}</dd>
-          </dl>
-          <div className={styles.selectedMemberLinks}>
-            <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
-            <Link to={{ search: toTimelineQueryString(null) }}>選択を解除</Link>
-          </div>
-        </section>
       )}
       <div className={styles.scroller}>
         {/* 1年あたりの最小幅を確保するため、年数をCSSに渡す。 */}
@@ -162,11 +157,11 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
                           className={styles.bar}
                           style={getPeriodStyle(row)}
                         >
-                          {row.groupMembershipPeriods.map((groupMembershipPeriod, index) => (
+                          {row.groupMembershipSummaries.map((groupMembershipSummary) => (
                             <span
-                              key={index}
+                              key={`${groupMembershipSummary.group.id}-${groupMembershipSummary.startedAt}`}
                               className={styles.groupMembership}
-                              style={getGroupMembershipStyle(row, groupMembershipPeriod)}
+                              style={getGroupMembershipStyle(row, groupMembershipSummary)}
                             />
                           ))}
                         </span>
@@ -179,6 +174,23 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
           </div>
         </div>
       </div>
+      {selectedRow && (
+        <section className={styles.selectedMember} aria-label="選択中のメンバー">
+          <h2 className={styles.selectedMemberName}>{selectedRow.member.name}</h2>
+          <dl className={styles.selectedMemberMemberships}>
+            {selectedMemberships.map(({ label, membershipSummary }) => (
+              <Fragment key={`${label}-${membershipSummary.startedAt}`}>
+                <dt>{label}</dt>
+                <dd>{`${formatMembershipPeriod(membershipSummary)}（${formatMembershipDays(membershipSummary)}）`}</dd>
+              </Fragment>
+            ))}
+          </dl>
+          <div className={styles.selectedMemberLinks}>
+            <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
+            <Link to={{ search: toTimelineQueryString(null) }}>選択を解除</Link>
+          </div>
+        </section>
+      )}
     </main>
   )
 }

@@ -64,7 +64,7 @@ export type RelationToSelectedMember = "self" | "overlapping" | "notOverlapping"
 // currentDate時点の在籍日数と現役かどうかを含める。
 export type TimelineRow = MembershipSummary & {
   member: Member
-  groupMembershipPeriods: MembershipPeriod[]
+  groupMembershipSummaries: GroupMembershipSummary[]
   // メンバーを選んでいない場合はnull。
   relationToSelectedMember: RelationToSelectedMember | null
 }

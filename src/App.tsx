@@ -71,8 +71,8 @@ function TimelineRoute({ selectedGroup }: { selectedGroup: Group | null }) {
   const minDate = getEarliestMembershipStartDate(selectedGroup?.id ?? null, members, groupMemberships, traineeMemberships)
   const requestedMemberId = searchParams.get('member')
   const timeline = selectedGroup
-    ? createGroupTimeline(selectedGroup.id, members, groupMemberships, requestedMemberId, today)
-    : createHelloProjectTimeline(members, groupMemberships, traineeMemberships, requestedMemberId, today)
+    ? createGroupTimeline(selectedGroup.id, members, groups, groupMemberships, requestedMemberId, today)
+    : createHelloProjectTimeline(members, groups, groupMemberships, traineeMemberships, requestedMemberId, today)
 
   // 存在しないメンバーや対象にいないメンバーが指定された場合は、選ばれなかったメンバーをURLからなくす。
   // 「戻る」で書き換え前のURLに戻らないよう、履歴を置き換える。
