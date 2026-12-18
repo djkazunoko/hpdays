@@ -234,6 +234,23 @@
   color: var(--text-h);
 }
 
+.selectedMemberMemberships dd span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 名前と期間を横に並べると期間が収まらない幅では、縦に並べる。 */
+@media (max-width: 480px) {
+  .selectedMemberMemberships {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .selectedMemberMemberships dd {
+    margin-bottom: 4px;
+  }
+}
+
 .overlappingMemberCount {
   margin: 4px 0;
 }

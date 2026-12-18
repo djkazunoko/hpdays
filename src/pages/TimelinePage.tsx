@@ -196,7 +196,11 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
             {selectedMemberships.map(({ label, membershipSummary }) => (
               <Fragment key={`${label}-${membershipSummary.startedAt}`}>
                 <dt>{label}</dt>
-                <dd>{`${formatMembershipPeriod(membershipSummary)}（${formatMembershipDays(membershipSummary)}）`}</dd>
+                <dd>
+                  {/* 幅が足りないときは、日付の途中ではなく在籍日数の前で折り返す。 */}
+                  <span>{formatMembershipPeriod(membershipSummary)}</span>
+                  <span>（{formatMembershipDays(membershipSummary)}）</span>
+                </dd>
               </Fragment>
             ))}
           </dl>
