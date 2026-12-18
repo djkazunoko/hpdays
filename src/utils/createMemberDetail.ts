@@ -1,26 +1,7 @@
-import type {
-  Group,
-  GroupMembership,
-  Member,
-  MemberDetail,
-  MembershipPeriod,
-  MembershipSummary,
-  TraineeMembership,
-} from "../types/data"
-import { calculateMembershipDays } from "./calculateMembershipDays"
+import type { Group, GroupMembership, Member, MemberDetail, TraineeMembership } from "../types/data"
+import { createGroupMembershipSummary } from "./createGroupMembershipSummary"
+import { createMembershipSummary } from "./createMembershipSummary"
 import { getHelloProjectMembershipPeriod } from "./getHelloProjectMembershipPeriod"
-import { isMinimumMembershipDays } from "./isMinimumMembershipDays"
-import { matchesMembershipStatusFilter } from "./matchesMembershipStatusFilter"
-
-function createMembershipSummary({ startedAt, endedAt }: MembershipPeriod, currentDate: Date): MembershipSummary {
-  return {
-    startedAt,
-    endedAt,
-    membershipDays: calculateMembershipDays({ startedAt, endedAt }, currentDate),
-    isMinimumMembershipDays: isMinimumMembershipDays({ startedAt, endedAt }),
-    isActive: matchesMembershipStatusFilter({ startedAt, endedAt }, "active", currentDate),
-  }
-}
 
 // 存在しないメンバーIDの場合はnullを返す。
 export function createMemberDetail(
@@ -46,12 +27,9 @@ export function createMemberDetail(
   return {
     member,
     helloProjectMembershipSummary: createMembershipSummary(helloProjectMembershipPeriod, currentDate),
-    groupMembershipSummaries: groupMembershipsOfMember.map((groupMembership) => {
-      const group = groups.find((group) => group.id === groupMembership.groupId)
-      if (!group) throw new Error(`Group not found: ${groupMembership.groupId}`)
-
-      return { group, ...createMembershipSummary(groupMembership, currentDate) }
-    }),
+    groupMembershipSummaries: groupMembershipsOfMember.map((groupMembership) => (
+      createGroupMembershipSummary(groupMembership, groups, currentDate)
+    )),
     traineeStartedAt: traineeMembership?.startedAt ?? null,
   }
 }

@@ -93,7 +93,7 @@ describe("MemberDetailPage", () => {
     }))
 
     expect(getDescription("在籍期間")).toBe("2012年9月14日 〜 現在")
-    expect(getRowTexts()).toEqual([["グループA", "2012年9月14日 〜 現在", "5200日"]])
+    expect(getRowTexts()).toEqual([["グループA", "2012年9月14日 〜 現在", "5200日", "在籍年表"]])
   })
 
   test("月までしか分からない加入日は月まで表示し、最小在籍日数は「日以上」と表示する", () => {
@@ -148,8 +148,8 @@ describe("MemberDetailPage", () => {
     }))
 
     expect(getRowTexts()).toEqual([
-      ["グループA", "2011年1月2日 〜 2023年11月29日", "4715日"],
-      ["グループB", "2023年11月30日 〜 現在", "100日"],
+      ["グループA", "2011年1月2日 〜 2023年11月29日", "4715日", "在籍年表"],
+      ["グループB", "2023年11月30日 〜 現在", "100日", "在籍年表"],
     ])
   })
 
@@ -169,5 +169,23 @@ describe("MemberDetailPage", () => {
 
     expect(screen.getByRole("link", { name: "ハロプロ在籍日数ランキング" }).getAttribute("href")).toBe("/rankings")
     expect(screen.getByRole("link", { name: "グループA" }).getAttribute("href")).toBe("/rankings/group-a")
+  })
+
+  test("Hello! Project全体と在籍したグループのタイムラインへ、そのメンバーを選んだ状態で移動するリンクを表示する", () => {
+    renderMemberDetailPage(createMemberDetail({
+      groupMembershipSummaries: [
+        {
+          group: { id: "group-a", name: "グループA" },
+          startedAt: "2011-01-02",
+          endedAt: null,
+          membershipDays: 100,
+          isMinimumMembershipDays: false,
+          isActive: true,
+        },
+      ],
+    }))
+
+    expect(screen.getByRole("link", { name: "ハロプロ在籍年表" }).getAttribute("href")).toBe("/timelines?member=member-a")
+    expect(screen.getByRole("link", { name: "グループA 在籍年表" }).getAttribute("href")).toBe("/timelines/group-a?member=member-a")
   })
 })

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
-import { MemoryRouter, useLocation } from "react-router"
-import { afterEach, describe, expect, test, vi } from "vitest"
+import { MemoryRouter, useLocation, useNavigate } from "react-router"
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 import App from "./App"
 import groupMemberships from "./data/group-memberships.json"
 import members from "./data/members.json"
@@ -27,6 +27,12 @@ function CurrentUrl() {
   return <output>{location.pathname + location.search}</output>
 }
 
+// ブラウザの「戻る」の代わりに使う。
+function BackButton() {
+  const navigate = useNavigate()
+  return <button type="button" onClick={() => navigate(-1)}>戻る</button>
+}
+
 // 指定日時点のメンバー。卒業日当日はまだ在籍しているため含める。
 function getGroupMemberIdsOnDate(groupId: string, date: string) {
   return groupMemberships
@@ -40,6 +46,14 @@ function getEarliestGroupStartedAt(groupId: string) {
     .map((membership) => membership.startedAt)
     .sort()[0]
 }
+
+// jsdomにはscrollIntoViewがないため、呼ばれたことを記録する関数で代用する。
+const scrollIntoView = vi.fn()
+
+beforeEach(() => {
+  scrollIntoView.mockClear()
+  Element.prototype.scrollIntoView = scrollIntoView
+})
 
 afterEach(() => {
   cleanup()
@@ -253,6 +267,43 @@ describe("App", () => {
     expect(getRowMemberNames()).toEqual(getMemberNames(getGroupMemberIdsOnDate("morningmusume", "2015-01-02")))
   })
 
+  test("ランキングの絞り込みや日付を何度変えても、「戻る」1回で前の画面に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa", "/rankings/morningmusume"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "現役" }))
+    fireEvent.change(screen.getByRole("combobox", { name: "年" }), { target: { value: "2015" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "月" }), { target: { value: "1" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "日" }), { target: { value: "2" } })
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?status=active&date=2015-01-02")
+    fireEvent.click(screen.getByRole("link", { name: "今日" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?status=active")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/members/suzuki-moa")
+  })
+
+  test("ランキングの対象を切り替えた後は、「戻る」で切り替える前の対象に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/rankings/morningmusume?status=active"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings?status=active")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?status=active")
+  })
+
   test("/members/:memberId でそのメンバーの在籍記録を表示する", () => {
     render(
       <MemoryRouter initialEntries={["/members/oda-sakura"]}>
@@ -336,6 +387,159 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("link", { name: "アンジュルム" }))
 
     expect(screen.getByRole("heading", { name: "アンジュルム 在籍年表" })).toBeDefined()
+  })
+
+  test("memberを付けたタイムラインのURLでは、そのメンバーを選んだ状態で表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    const selectedMember = screen.getByRole("region", { name: "選択中のメンバー" })
+    expect(within(selectedMember).getByRole("heading", { name: "鈴木もあ" })).toBeDefined()
+  })
+
+  test.each([
+    ["存在しないメンバー", "/timelines/morningmusume?member=unknown-member", "/timelines/morningmusume"],
+    ["対象のグループに在籍していないメンバー", "/timelines/morningmusume?member=sakamoto-aoi", "/timelines/morningmusume"],
+    ["タイムラインの条件ではないパラメータがある場合", "/timelines?utm_source=x&member=unknown-member", "/timelines?utm_source=x"],
+  ])("%sは、memberのクエリパラメータをなくす", (_, path, expectedUrl) => {
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole("status").textContent).toBe(expectedUrl)
+    expect(screen.queryByRole("region", { name: "選択中のメンバー" })).toBeNull()
+  })
+
+  test("タイムラインの行を押すとそのメンバーを選び、もう一度押すと選択を解除する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+    const getRowLink = () => within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name: /^鈴木もあ/ })
+
+    fireEvent.click(getRowLink())
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
+    expect(screen.getByRole("region", { name: "選択中のメンバー" })).toBeDefined()
+
+    fireEvent.click(getRowLink())
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume")
+    expect(screen.queryByRole("region", { name: "選択中のメンバー" })).toBeNull()
+  })
+
+  test("タイムラインの対象を切り替えると選択中のメンバーを引き継ぎ、切り替え先にいない場合はなくす", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines?member=suzuki-moa")
+
+    fireEvent.click(screen.getByRole("link", { name: "アンジュルム" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/angerme")
+  })
+
+  test("タイムラインでメンバーを選び直したり解除したりしても、「戻る」1回で前の画面に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa", "/timelines/morningmusume"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+    const clickRow = (name: RegExp) => {
+      fireEvent.click(within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name }))
+    }
+
+    clickRow(/^鈴木もあ/)
+    clickRow(/^小田さくら/)
+    clickRow(/^小田さくら/)
+    clickRow(/^鈴木もあ/)
+    fireEvent.click(screen.getByRole("link", { name: "選択を解除" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/members/suzuki-moa")
+  })
+
+  test("タイムラインの行を押したときは、押した行が動かないようスクロールしない", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name: /^鈴木もあ/ }))
+
+    expect(screen.getByRole("region", { name: "選択中のメンバー" })).toBeDefined()
+    expect(scrollIntoView).not.toHaveBeenCalled()
+  })
+
+  test("タイムラインの対象を切り替えたときは、見出しと切り替えのリンクが隠れないようスクロールしない", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa"]}>
+        <App />
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍年表" }))
+    scrollIntoView.mockClear()
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+
+    expect(screen.getByRole("region", { name: "選択中のメンバー" })).toBeDefined()
+    expect(scrollIntoView).not.toHaveBeenCalled()
+  })
+
+  test.each(["ハロプロ在籍年表", "モーニング娘。 在籍年表"])("メンバー詳細の「%s」のリンクを選ぶと、そのメンバーの位置で開く", (name) => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name }))
+
+    expect(scrollIntoView).toHaveBeenCalledOnce()
+  })
+
+  test("タイムラインの対象を切り替えた後は、「戻る」で切り替える前の対象に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "ハロプロ全体" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines?member=suzuki-moa")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
+  })
+
+  test("メンバー詳細の在籍年表へのリンクを選ぶと、そのメンバーを選んだタイムラインを表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍年表" }))
+
+    expect(screen.getByRole("heading", { level: 1, name: "モーニング娘。 在籍年表" })).toBeDefined()
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
   })
 
   test.each(["/rankings/unknown-group", "/timelines/unknown-group", "/members", "/members/unknown-member", "/unknown-page"])(

@@ -1,8 +1,15 @@
 .page {
-  /* バーは1色にし、グループ在籍期間を濃く、それ以外のH!P在籍期間を薄く描く。 */
-  --bar-color: var(--text);
-  --bar-light-color: color-mix(in srgb, var(--bar-color) 30%, transparent);
+  /* バーの色で現役とOGを、太さでグループ在籍とそれ以外のH!P在籍を表す。
+     アクセント色は選択中のメンバーに使うため、どちらもアクセント色と区別できる色にする。 */
+  --active-color: #0b8074;
+  --graduated-color: #8b7fa8;
   text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --active-color: #2dd4bf;
+  }
 }
 
 .legend {
@@ -21,13 +28,22 @@
 
 .legendSwatch {
   width: 16px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--bar-light-color);
+  height: 3px;
+  background: var(--text);
 }
 
 .groupMembershipSwatch {
-  background: var(--bar-color);
+  height: 11px;
+  border-radius: 4px;
+}
+
+.summary {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.summary p {
+  margin: 0;
 }
 
 .scroller {
@@ -36,9 +52,12 @@
 
 .timeline {
   /* 現在いちばん長い名前（全角6文字）と、現役の表示が収まる幅。 */
-  --name-width: 8.5em;
-  --min-year-width: 48px;
+  --name-width: 9.25em;
+  /* ハロプロ全体の約30年分が、PCの幅で横にスクロールせずに収まる幅。 */
+  --min-year-width: 28px;
   min-width: calc(var(--name-width) + var(--year-count) * var(--min-year-width));
+  /* 年の初めは最後の年の幅が狭いため、年の数字がはみ出さないよう右に余白を空ける。 */
+  padding-right: 30px;
   font-size: 14px;
 }
 
@@ -69,6 +88,7 @@
   position: absolute;
   bottom: 0;
   padding-left: 2px;
+  font-size: 12px;
   color: var(--text);
 }
 
@@ -76,7 +96,7 @@
   position: relative;
 }
 
-.gridLines {
+.overlay {
   position: absolute;
   inset: 0 0 0 var(--name-width);
   pointer-events: none;
@@ -89,6 +109,13 @@
   border-left: 1px solid var(--border);
 }
 
+.selectionBand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--accent-bg);
+}
+
 .rows {
   margin: 0;
   padding: 0;
@@ -96,8 +123,38 @@
 }
 
 .row {
+  --bar-color: var(--graduated-color);
   display: flex;
   height: 24px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.row:hover .name,
+.row[aria-current] .name {
+  color: var(--accent);
+}
+
+.activeRow {
+  --bar-color: var(--active-color);
+}
+
+/* 選択中のメンバーのバーをアクセント色にし、帯の基準になっている人を分かるようにする。 */
+.row[aria-current] {
+  --bar-color: var(--accent);
+}
+
+/* 条件に合わないメンバーは、行の位置関係が分かるよう非表示にせず薄くする。
+   行全体を半透明にすると、固定した名前の列の背景も透けるため、文字色とバーを別々に薄くする。 */
+.dimmed .name {
+  color: color-mix(in srgb, var(--text-h) 20%, transparent);
+}
+
+.dimmed .activeLabel,
+.dimmed .track {
+  opacity: 0.2;
 }
 
 .name {
@@ -109,9 +166,14 @@
 }
 
 .activeLabel {
+  display: inline-block;
   margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--active-color);
+  color: var(--bg);
   font-size: 11px;
-  color: var(--text);
+  line-height: 16px;
 }
 
 .track {
@@ -119,21 +181,83 @@
   flex: 1;
 }
 
-/* バー全体を薄く描き、グループ在籍期間を濃く重ねる。 */
+/* H!P在籍期間の全体を細い線で描き、グループ在籍期間を太い帯で重ねる。 */
 .bar {
   position: absolute;
   top: 6px;
   bottom: 6px;
   min-width: 2px;
-  border-radius: 2px;
-  background: var(--bar-light-color);
+  /* 選択中のメンバーまで横にスクロールしたとき、固定した名前の列に隠れず、少し手前の年も見えるようにする。 */
+  scroll-margin-left: calc(var(--name-width) + var(--min-year-width));
+  background: linear-gradient(var(--bar-color), var(--bar-color)) center / 100% 3px no-repeat;
 }
 
 .groupMembership {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: inherit;
+  border-radius: 4px;
   background: var(--bar-color);
 }
 
+/* 年表をスクロールしても見えるよう、選択中のメンバーの欄を画面の下に浮かせる。
+   年表の後に置き、最後までスクロールしたときは年表の下に収めて、最後の行を隠さないようにする。 */
+.selectedMember {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+  margin: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+
+.selectedMemberName {
+  margin: 0;
+  font-size: 16px;
+}
+
+.selectedMemberMemberships {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 4px 0;
+}
+
+.selectedMemberMemberships dt {
+  white-space: nowrap;
+}
+
+.selectedMemberMemberships dd {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.selectedMemberMemberships dd span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 名前と期間を横に並べると期間が収まらない幅では、縦に並べる。 */
+@media (max-width: 480px) {
+  .selectedMemberMemberships {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .selectedMemberMemberships dd {
+    margin-bottom: 4px;
+  }
+}
+
+.overlappingMemberCount {
+  margin: 4px 0;
+}
+
+.selectedMemberLinks {
+  display: flex;
+  gap: 12px;
+}

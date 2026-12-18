@@ -1,16 +1,17 @@
 import { Link } from "react-router"
-import type { MemberDetail, MembershipSummary } from "../types/data"
+import type { MemberDetail } from "../types/data"
+import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
+import { formatMembershipPeriod } from "./formatMembershipPeriod"
+import type { TimelineLocationState } from "./TimelinePage"
 
 type Props = {
   memberDetail: MemberDetail
 }
 
-// 卒業日が決まっていても、卒業日を迎えるまでは現役のため「現在」とする。
-function formatMembershipPeriod({ startedAt, endedAt, isActive }: MembershipSummary): string {
-  return `${formatDate(startedAt)} 〜 ${isActive || !endedAt ? "現在" : formatDate(endedAt)}`
-}
+// そのメンバーを見るために移動するため、タイムラインはそのメンバーの行が見える位置で開く。
+const timelineLocationState: TimelineLocationState = { opensAtSelectedMember: true }
 
 export function MemberDetailPage({ memberDetail }: Props) {
   const { member, helloProjectMembershipSummary, groupMembershipSummaries, traineeStartedAt } = memberDetail
@@ -33,6 +34,10 @@ export function MemberDetailPage({ memberDetail }: Props) {
           )}
         </dl>
         <Link to="/rankings">ハロプロ在籍日数ランキング</Link>
+        {/* タイムラインでは、このメンバーを選んだ状態で表示する。 */}
+        <Link to={{ pathname: "/timelines", search: toTimelineQueryString(member.id) }} state={timelineLocationState}>
+          ハロプロ在籍年表
+        </Link>
       </section>
       <section>
         <h2>グループ在籍</h2>
@@ -42,6 +47,7 @@ export function MemberDetailPage({ memberDetail }: Props) {
               <th>グループ</th>
               <th>在籍期間</th>
               <th>在籍日数</th>
+              <th>在籍年表</th>
             </tr>
           </thead>
           <tbody>
@@ -53,6 +59,16 @@ export function MemberDetailPage({ memberDetail }: Props) {
                 </td>
                 <td>{formatMembershipPeriod(groupMembershipSummary)}</td>
                 <td>{formatMembershipDays(groupMembershipSummary)}</td>
+                <td>
+                  {/* 行ごとに同じ文字のリンクが並ぶため、どのグループの年表か分かる名前を付ける。 */}
+                  <Link
+                    to={{ pathname: `/timelines/${groupMembershipSummary.group.id}`, search: toTimelineQueryString(member.id) }}
+                    state={timelineLocationState}
+                    aria-label={`${groupMembershipSummary.group.name} 在籍年表`}
+                  >
+                    在籍年表
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>

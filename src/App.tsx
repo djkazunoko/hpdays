@@ -18,6 +18,7 @@ import { normalizeRankingDate } from './utils/normalizeRankingDate'
 import { parseIsoDate } from './utils/parseIsoDate'
 import { parseMembershipStatusFilter } from './utils/parseMembershipStatusFilter'
 import { updateRankingQueryString } from './utils/updateRankingQueryString'
+import { updateTimelineQueryString } from './utils/updateTimelineQueryString'
 
 // Hello! Project全体とグループ別のランキングで共通の処理。selectedGroupがnullの場合はHello! Project全体を表す。
 function RankingRoute({ selectedGroup }: { selectedGroup: Group | null }) {
@@ -64,13 +65,21 @@ function GroupRankingRoute() {
 
 // Hello! Project全体とグループ別のタイムラインで共通の処理。selectedGroupがnullの場合はHello! Project全体を表す。
 function TimelineRoute({ selectedGroup }: { selectedGroup: Group | null }) {
+  const [searchParams] = useSearchParams()
+  const location = useLocation()
   const today = new Date()
   const minDate = getEarliestMembershipStartDate(selectedGroup?.id ?? null, members, groupMemberships, traineeMemberships)
-  const rows = selectedGroup
-    ? createGroupTimeline(selectedGroup.id, members, groupMemberships, today)
-    : createHelloProjectTimeline(members, groupMemberships, traineeMemberships, today)
+  const requestedMemberId = searchParams.get('member')
+  const timeline = selectedGroup
+    ? createGroupTimeline(selectedGroup.id, members, groups, groupMemberships, requestedMemberId, today)
+    : createHelloProjectTimeline(members, groups, groupMemberships, traineeMemberships, requestedMemberId, today)
 
-  return <TimelinePage groups={groups} selectedGroup={selectedGroup} rows={rows} minDate={minDate} today={today} />
+  // 存在しないメンバーや対象にいないメンバーが指定された場合は、選ばれなかったメンバーをURLからなくす。
+  // 「戻る」で書き換え前のURLに戻らないよう、履歴を置き換える。
+  const updatedQueryString = updateTimelineQueryString(location.search, timeline.selectedRow?.member.id ?? null)
+  if (updatedQueryString !== location.search) return <Navigate to={{ search: updatedQueryString }} replace />
+
+  return <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={timeline} minDate={minDate} today={today} />
 }
 
 function GroupTimelineRoute() {

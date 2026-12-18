@@ -57,10 +57,22 @@ export type MemberDetail = {
 
 export type MembershipStatusFilter = "all" | "active" | "graduated"
 
+// タイムラインで選んだメンバーとの関係。本人か、在籍期間が重なるか。
+export type RelationToSelectedMember = "self" | "overlapping" | "notOverlapping"
+
 // タイムラインの1行。行の在籍期間をバーにし、そのうちグループに在籍していた期間を濃く描く。
-// currentDate時点で現役かどうかを含める。
-export type TimelineRow = MembershipPeriod & {
+// currentDate時点の在籍日数と現役かどうかを含める。
+export type TimelineRow = MembershipSummary & {
   member: Member
-  isActive: boolean
-  groupMembershipPeriods: MembershipPeriod[]
+  groupMembershipSummaries: GroupMembershipSummary[]
+  // メンバーを選んでいない場合はnull。
+  relationToSelectedMember: RelationToSelectedMember | null
+}
+
+export type Timeline = {
+  rows: TimelineRow[]
+  // メンバーを選んでいない場合はnull。
+  selectedRow: TimelineRow | null
+  // 選んだメンバーと在籍期間が重なるメンバーの人数。本人は含めない。メンバーを選んでいない場合はnull。
+  overlappingMemberCount: number | null
 }
