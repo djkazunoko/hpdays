@@ -1,6 +1,5 @@
 import type { Group, GroupMembership, Member, Timeline } from "../types/data"
 import { createGroupMembershipSummary } from "./createGroupMembershipSummary"
-import { createMembershipSummary } from "./createMembershipSummary"
 import { selectTimelineMember } from "./selectTimelineMember"
 
 // グループに在籍した人を1人1行にする。加入日の古い順に並べ、同じ日に加入した人は年上から並べる。
@@ -19,11 +18,13 @@ export function createGroupTimeline(
       const member = members.find((member) => member.id === groupMembership.memberId)
       if (!member) throw new Error(`Member not found: ${groupMembership.memberId}`)
 
+      const { group, ...membershipSummary } = createGroupMembershipSummary(groupMembership, groups, currentDate)
+
       return {
         member,
-        ...createMembershipSummary(groupMembership, currentDate),
+        ...membershipSummary,
         // グループ別では、バー全体がそのグループの在籍期間になる。
-        groupMembershipSummaries: [createGroupMembershipSummary(groupMembership, groups, currentDate)],
+        groupMembershipSummaries: [{ group, ...membershipSummary }],
       }
     })
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.member.birthday.localeCompare(b.member.birthday))
