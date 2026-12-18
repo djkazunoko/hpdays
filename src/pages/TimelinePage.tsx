@@ -31,6 +31,8 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
   const startYear = minDate.getFullYear()
   const endYear = today.getFullYear()
   const years = Array.from({ length: endYear - startYear + 1 }, (_, index) => startYear + index)
+  // スマートフォンの幅では、6年分以上を1年ごとに表示すると数字が重なるため、偶数の年だけにする。
+  const labeledYears = years.length >= 6 ? years.filter((year) => year % 2 === 0) : years
   const startDayNumber = toDayNumber(new Date(startYear, 0, 1))
   // 今日を含めて描くため、今日の終わり（翌日の始まり）を右端とする。
   const endDayNumber = toDayNumber(today) + 1
@@ -117,7 +119,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
           <div className={styles.axis}>
             <div className={styles.nameColumn} />
             <ol className={styles.years} aria-label="年">
-              {years.map((year) => (
+              {labeledYears.map((year) => (
                 <li key={year} className={styles.year} style={{ left: `${toPercent(toDayNumber(new Date(year, 0, 1)))}%` }}>
                   {year}
                 </li>

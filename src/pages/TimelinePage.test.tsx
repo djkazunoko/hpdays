@@ -255,6 +255,13 @@ describe("TimelinePage", () => {
     expect(yearLabels.map((yearLabel) => yearLabel.textContent)).toEqual(["2023", "2024", "2025"])
   })
 
+  test("6年分以上ある場合は、年の数字が重ならないよう偶数の年だけを表示する", () => {
+    renderTimelinePage({ minDate: new Date(2020, 5, 1), today: new Date(2025, 11, 31) })
+
+    const yearLabels = within(screen.getByRole("list", { name: "年" })).getAllByRole("listitem")
+    expect(yearLabels.map((yearLabel) => yearLabel.textContent)).toEqual(["2020", "2022", "2024"])
+  })
+
   test("ハロプロ全体、グループの一覧の順に、タイムラインへのリンクを表示し、選択中の対象を示す", () => {
     renderTimelinePage()
 
