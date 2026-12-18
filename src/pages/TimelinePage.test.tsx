@@ -117,6 +117,15 @@ describe("TimelinePage", () => {
     expect(within(rowB).getByRole("img", { name: "2020年1月〜2025年6月30日" })).toBeDefined()
   })
 
+  test("卒業日を迎える前の現役の在籍は、卒業日の代わりに「現在」とする", () => {
+    renderTimelinePage({
+      rows: [createTimelineRow({ startedAt: "2025-01-02", endedAt: "2026-01-10", isActive: true })],
+      today: new Date(2025, 11, 31),
+    })
+
+    expect(within(getRows()[0]).getByRole("img", { name: "2025年1月2日〜現在" })).toBeDefined()
+  })
+
   test("最も古い加入日の年の初めから今日までを横幅として、在籍期間の位置にバーを表示する", () => {
     // 2025年1月1日から12月31日までの365日を横幅とする。加入日と卒業日の両方を含めて描く。
     renderTimelinePage({

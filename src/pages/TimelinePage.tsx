@@ -124,9 +124,10 @@ export function TimelinePage({ groups, selectedGroup, rows, minDate, today }: Pr
                     {row.isActive && <span className={styles.activeLabel}>現役</span>}
                   </span>
                   <span className={styles.track}>
+                    {/* 卒業日が決まっていても、卒業日を迎えるまでは現役のため「現在」とする。 */}
                     <span
                       role="img"
-                      aria-label={`${formatDate(row.startedAt)}〜${row.endedAt ? formatDate(row.endedAt) : "現在"}`}
+                      aria-label={`${formatDate(row.startedAt)}〜${row.isActive || !row.endedAt ? "現在" : formatDate(row.endedAt)}`}
                       className={styles.bar}
                       style={getBarStyle(row)}
                     >
