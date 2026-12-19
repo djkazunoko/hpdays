@@ -286,4 +286,16 @@ describe("RankingPage", () => {
     expect(screen.queryByText("2026年11月18日時点の現役メンバーはいません")).toBeNull()
     expect(screen.getByRole("table")).toBeDefined()
   })
+
+  test.each([
+    { selectedGroup: null, name: "ハロプロ在籍年表", pathname: "/timelines" },
+    { selectedGroup: groupA, name: "グループA 在籍年表", pathname: "/timelines/group-a" },
+  ])("「$name」へのリンクは指定日を引き継ぎ、絞り込みは引き継がない", ({ selectedGroup, name, pathname }) => {
+    renderRankingPage({ selectedGroup, membershipStatusFilter: "active", selectedDate: new Date(2015, 0, 2) })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(`${pathname}?date=2015-01-02`)
+
+    cleanup()
+    renderRankingPage({ selectedGroup, membershipStatusFilter: "active" })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(pathname)
+  })
 })

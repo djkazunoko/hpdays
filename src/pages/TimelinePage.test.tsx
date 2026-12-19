@@ -543,4 +543,16 @@ describe("TimelinePage", () => {
       ])
     })
   })
+
+  test.each([
+    { selectedGroup: null, name: "ハロプロ在籍日数ランキング", pathname: "/rankings" },
+    { selectedGroup: groups[0], name: "モーニング娘。 在籍日数ランキング", pathname: "/rankings/morningmusume" },
+  ])("「$name」へのリンクは指定日を引き継ぎ、選択中のメンバーは引き継がない", ({ selectedGroup, name, pathname }) => {
+    renderTimelinePage({ selectedGroup, selectedDate: new Date(2025, 0, 2) })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(`${pathname}?date=2025-01-02`)
+
+    cleanup()
+    renderTimelinePage({ selectedGroup, rows: [createTimelineRow({ relationToSelectedMember: "self" })] })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(pathname)
+  })
 })

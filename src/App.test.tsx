@@ -567,6 +567,21 @@ describe("App", () => {
     expect(screen.getByRole("status").textContent).toBe("/members/suzuki-moa")
   })
 
+  test("ランキングとタイムラインの間を、対象と日付を引き継いで移動する", () => {
+    render(
+      <MemoryRouter initialEntries={["/rankings/morningmusume?status=active&date=2015-01-02"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍年表" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?date=2015-01-02")
+
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍日数ランキング" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?date=2015-01-02")
+  })
+
   test("タイムラインの対象を切り替えた後は、「戻る」で切り替える前の対象に戻る", () => {
     render(
       <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>

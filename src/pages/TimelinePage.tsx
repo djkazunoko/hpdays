@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, type CSSProperties } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
 import type { Group, MembershipPeriod, MembershipSummary, Timeline, TimelineRow } from "../types/data"
 import { parseMembershipDate } from "../utils/parseMembershipDate"
+import { toRankingQueryString } from "../utils/toRankingQueryString"
 import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { DateFieldset } from "./DateFieldset"
 import { formatDate } from "./formatDate"
@@ -110,6 +111,15 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
   return (
     <main className={styles.page}>
       <h1>{selectedGroup ? `${selectedGroup.name} 在籍年表` : "ハロプロ在籍年表"}</h1>
+      {/* ランキングではメンバーを選べないため、日付だけを引き継ぐ。 */}
+      <Link
+        to={{
+          pathname: selectedGroup ? `/rankings/${selectedGroup.id}` : "/rankings",
+          search: toRankingQueryString("all", selectedDate),
+        }}
+      >
+        {selectedGroup ? `${selectedGroup.name} 在籍日数ランキング` : "ハロプロ在籍日数ランキング"}
+      </Link>
       <DateFieldset date={selectedDate} minDate={minDate} today={today} onSelect={selectDate}>
         {selectedDate && <Link to={{ search: toTimelineQueryString(null, null) }} replace>指定を解除</Link>}
       </DateFieldset>

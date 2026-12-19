@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router"
 import type { Group, MembershipStatusFilter, RankingEntry } from "../types/data"
 import { toIsoDateString } from "../utils/toIsoDateString"
 import { toRankingQueryString } from "../utils/toRankingQueryString"
+import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { DateFieldset } from "./DateFieldset"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
@@ -53,6 +54,15 @@ export function RankingPage({ groups, selectedGroup, ranking, membershipStatusFi
     <main>
       <h1>{selectedGroup ? `${selectedGroup.name} 在籍日数ランキング` : "ハロプロ在籍日数ランキング"}</h1>
       <p>{rankingTarget}</p>
+      {/* タイムラインには現役・OGの絞り込みがないため、日付だけを引き継ぐ。 */}
+      <Link
+        to={{
+          pathname: selectedGroup ? `/timelines/${selectedGroup.id}` : "/timelines",
+          search: toTimelineQueryString(null, selectedDate),
+        }}
+      >
+        {selectedGroup ? `${selectedGroup.name} 在籍年表` : "ハロプロ在籍年表"}
+      </Link>
       <DateFieldset date={baseDate} minDate={minDate} today={today} onSelect={selectDate}>
         <Link to={{ search: toRankingQueryString(membershipStatusFilter, null) }} replace>今日</Link>
       </DateFieldset>
