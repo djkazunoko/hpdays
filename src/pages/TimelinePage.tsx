@@ -6,9 +6,11 @@ import { toIsoDateString } from "../utils/toIsoDateString"
 import { toRankingQueryString } from "../utils/toRankingQueryString"
 import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { DateFieldset } from "./DateFieldset"
+import { FloatingPanel } from "./FloatingPanel"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
 import { formatMembershipPeriod } from "./formatMembershipPeriod"
+import { SelectedDatePanel } from "./SelectedDatePanel"
 import styles from "./TimelinePage.module.css"
 
 // タイムラインへのリンクに付けるstate。選択中のメンバーの行が見える位置で開く場合に指定する。
@@ -249,7 +251,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
         </div>
       </div>
       {selectedRow && (
-        <section className={styles.floatingPanel} aria-label="選択中のメンバー">
+        <FloatingPanel label="選択中のメンバー">
           <h2 className={styles.selectedMemberName}>{selectedRow.member.name}</h2>
           <dl className={styles.selectedMemberMemberships}>
             {selectedMemberships.map(({ label, membershipSummary }) => (
@@ -270,13 +272,14 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
             <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
             <Link to={{ search: toTimelineQueryString(null, null) }} replace>選択を解除</Link>
           </div>
-        </section>
+        </FloatingPanel>
       )}
       {selectedDate && (
-        <section className={`${styles.floatingPanel} ${styles.selectedDate}`} aria-label="指定中の日付">
-          <p className={styles.selectedDateMessage}>{memberCountLabel}：{activeMemberCountOnSelectedDate}人</p>
-          <Link to={{ search: toTimelineQueryString(null, null) }} replace className={styles.clearLink}>指定を解除</Link>
-        </section>
+        <SelectedDatePanel
+          message={`${memberCountLabel}：${activeMemberCountOnSelectedDate}人`}
+          clearLabel="指定を解除"
+          clearSearch={toTimelineQueryString(null, null)}
+        />
       )}
     </main>
   )

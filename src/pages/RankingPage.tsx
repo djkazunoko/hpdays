@@ -6,6 +6,7 @@ import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { DateFieldset } from "./DateFieldset"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
+import { SelectedDatePanel } from "./SelectedDatePanel"
 
 type Props = {
   groups: Group[]
@@ -119,6 +120,14 @@ export function RankingPage({ groups, selectedGroup, ranking, membershipStatusFi
             ))}
           </tbody>
         </table>
+      )}
+      {/* 画面の下の欄だけを見ても分かるよう、対象と絞り込みも文に入れる。 */}
+      {selectedDate && (
+        <SelectedDatePanel
+          message={`${formatDate(toIsoDateString(selectedDate))}時点の${selectedGroup?.name ?? "ハロプロ"}の${selectedOption?.target} 在籍日数ランキング`}
+          clearLabel="今日のランキングに戻す"
+          clearSearch={toRankingQueryString(membershipStatusFilter, null)}
+        />
       )}
     </main>
   )
