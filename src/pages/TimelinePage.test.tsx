@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react"
-import { MemoryRouter } from "react-router"
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
+import { MemoryRouter, useLocation } from "react-router"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 import type { Group, GroupMembershipSummary, TimelineRow } from "../types/data"
 import { TimelinePage, type TimelineLocationState } from "./TimelinePage"
@@ -23,14 +23,35 @@ function createGroupMembershipSummary(groupMembershipSummary: Partial<GroupMembe
 }
 
 // グループ在籍を指定しない場合は、グループ別と同じく在籍期間の全体とする。
-function createTimelineRow({ member, relationToSelectedMember, groupMembershipSummaries, ...membership }: Partial<TimelineRow> = {}): TimelineRow {
+function createTimelineRow({ member, relationToSelectedMember, isActiveOnSelectedDate, groupMembershipSummaries, ...membership }: Partial<TimelineRow> = {}): TimelineRow {
   const { group, ...membershipSummary } = createGroupMembershipSummary(membership)
   return {
     member: member ?? { id: "member-a", name: "メンバーA", birthday: "2000-01-01" },
     ...membershipSummary,
     groupMembershipSummaries: groupMembershipSummaries ?? [{ group, ...membershipSummary }],
     relationToSelectedMember: relationToSelectedMember ?? null,
+    isActiveOnSelectedDate: isActiveOnSelectedDate ?? null,
   }
+}
+
+// 日付の指定で移動した先のURLを確認するため、現在のURLを表示する。
+function CurrentUrl() {
+  const location = useLocation()
+  return <output>{location.pathname + location.search}</output>
+}
+
+// 人数だけを別の要素で目立たせるため、段落全体の文字で探す。
+function hasText(text: string) {
+  return (_: string, element: Element | null) => element?.tagName === "P" && element.textContent === text
+}
+
+function getDateSelect(name: "年" | "月" | "日") {
+  return screen.getByRole("combobox", { name }) as HTMLSelectElement
+}
+
+// 指定日の縦線は装飾のため役割を持たず、クラス名で取得する。
+function getSelectedDateLine() {
+  return document.querySelector<HTMLElement>('[class*="selectedDateLine"]')
 }
 
 // グループのリンクがルーターを必要とするため、MemoryRouterの中で表示する。
@@ -40,19 +61,24 @@ function renderTimelinePage({
   rows = [createTimelineRow()],
   minDate = new Date(2025, 0, 1),
   today = new Date(2025, 11, 31),
+  selectedDate = null,
   locationState = null,
 }: {
   selectedGroup?: Group | null
   rows?: TimelineRow[]
   minDate?: Date
   today?: Date
+  selectedDate?: Date | null
   locationState?: TimelineLocationState | null
 } = {}) {
   const selectedRow = rows.find((row) => row.relationToSelectedMember === "self") ?? null
   const overlappingMemberCount = selectedRow && rows.filter((row) => row.relationToSelectedMember === "overlapping").length
+  const activeMemberCountOnSelectedDate = selectedDate && rows.filter((row) => row.isActiveOnSelectedDate).length
+  const timeline = { rows, selectedRow, overlappingMemberCount, selectedDate, activeMemberCountOnSelectedDate }
   render(
     <MemoryRouter initialEntries={[{ pathname: "/", state: locationState }]}>
-      <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={{ rows, selectedRow, overlappingMemberCount }} minDate={minDate} today={today} />
+      <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={timeline} minDate={minDate} today={today} />
+      <CurrentUrl />
     </MemoryRouter>,
   )
 }
@@ -393,13 +419,13 @@ describe("TimelinePage", () => {
   })
 
   test.each([
-    { selectedGroup: groups[0], expected: "歴代メンバー：2人" },
-    { selectedGroup: null, expected: "掲載メンバー：2人" },
-  ])("「$expected」と、メンバーを選ぶ操作の案内を表示する", ({ selectedGroup, expected }) => {
+    { selectedGroup: groups[0], expected: "モーニング娘。の歴代メンバー：2人", guide: "名前やバーを押すと、モーニング娘。の在籍期間が重なるメンバーが分かります。" },
+    { selectedGroup: null, expected: "ハロプロの掲載メンバー：2人", guide: "名前やバーを押すと、ハロプロの在籍期間が重なるメンバーが分かります。" },
+  ])("「$expected」と、メンバーを選ぶ操作の案内を表示する", ({ selectedGroup, expected, guide }) => {
     renderTimelinePage({ selectedGroup, rows: [createTimelineRow(), createTimelineRow({ member: memberB })] })
 
-    expect(screen.getByText(expected)).toBeDefined()
-    expect(screen.getByText("名前やバーを押すと、在籍期間が重なるメンバーが分かります。")).toBeDefined()
+    expect(screen.getByText(hasText(expected))).toBeDefined()
+    expect(screen.getByText(guide)).toBeDefined()
   })
 
   test("選択中のメンバーの欄に、メンバー詳細へのリンクと選択を解除するリンクを表示する", () => {
@@ -443,5 +469,120 @@ describe("TimelinePage", () => {
       "/timelines/morningmusume?member=member-a",
       "/timelines/angerme?member=member-a",
     ])
+  })
+
+  describe("日付の指定", () => {
+    test("日付を指定していない場合は、プルダウンの代わりに今日を指定するリンクを表示し、縦線と指定日の欄を表示しない", () => {
+      renderTimelinePage()
+
+      expect(screen.queryByRole("combobox")).toBeNull()
+      expect(screen.getByRole("link", { name: "日付を指定する" }).getAttribute("href")).toBe("/?date=2025-12-31")
+      expect(getSelectedDateLine()).toBeNull()
+      expect(screen.queryByRole("region", { name: "指定中の日付" })).toBeNull()
+    })
+
+    test("日付を指定している場合は、その日をプルダウンで選択し、選び直すとその日付へ移動する", () => {
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+      expect([getDateSelect("年").value, getDateSelect("月").value, getDateSelect("日").value]).toEqual(["2025", "1", "2"])
+      expect(screen.queryByRole("link", { name: "日付を指定する" })).toBeNull()
+
+      fireEvent.change(getDateSelect("月"), { target: { value: "3" } })
+
+      expect(screen.getByRole("status").textContent).toBe("/?date=2025-03-02")
+    })
+
+    test.each([
+      { selectedGroup: groups[0], label: "2025年1月2日にモーニング娘。に在籍していたメンバー", allMembersLabel: "モーニング娘。の歴代メンバー" },
+      { selectedGroup: null, label: "2025年1月2日にハロプロに在籍していた掲載メンバー", allMembersLabel: "ハロプロの掲載メンバー" },
+    ])("年表の上と画面の下に「$label」の人数を表示する", ({ selectedGroup, label, allMembersLabel }) => {
+      renderTimelinePage({
+        selectedGroup,
+        selectedDate: new Date(2025, 0, 2),
+        rows: [
+          createTimelineRow({ isActiveOnSelectedDate: true }),
+          createTimelineRow({ member: memberB, isActiveOnSelectedDate: false }),
+        ],
+      })
+
+      const expected = hasText(`${label}：1人`)
+      expect(screen.getAllByText(expected)).toHaveLength(2)
+      expect(within(screen.getByRole("region", { name: "指定中の日付" })).getByText(expected)).toBeDefined()
+      // 全体の人数は、指定日の人数に替える。
+      expect(screen.queryByText(hasText(`${allMembersLabel}：2人`))).toBeNull()
+    })
+
+    test.each([
+      { selectedGroup: groups[0], name: "この日にモーニング娘。に在籍していたメンバー" },
+      { selectedGroup: null, name: "この日にハロプロに在籍していたメンバー" },
+    ])("日付の欄の見出しを「$name」とする", ({ selectedGroup, name }) => {
+      renderTimelinePage({ selectedGroup })
+
+      expect(screen.getByRole("group", { name })).toBeDefined()
+    })
+
+    test("日付の欄と画面の下の欄の両方に、指定を解除するリンクを表示する", () => {
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      for (const area of [screen.getByRole("group"), screen.getByRole("region", { name: "指定中の日付" })]) {
+        expect(within(area).getByRole("link", { name: "指定を解除" }).getAttribute("href")).toBe("/")
+      }
+    })
+
+    test("メンバーを選んでいるときに日付を指定すると、メンバーの選択は外れる", () => {
+      renderTimelinePage({ rows: [createTimelineRow({ relationToSelectedMember: "self" })] })
+
+      fireEvent.click(screen.getByRole("link", { name: "日付を指定する" }))
+
+      expect(screen.getByRole("status").textContent).toBe("/?date=2025-12-31")
+    })
+
+    test("日付を指定しているときの行のリンクは、指定日を外してメンバーを選ぶ", () => {
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      expect(within(getRows()[0]).getByRole("link").getAttribute("href")).toBe("/?member=member-a")
+    })
+
+    test("指定日に在籍していなかったメンバーの行だけを薄くする", () => {
+      renderTimelinePage({
+        selectedDate: new Date(2025, 0, 2),
+        rows: [
+          createTimelineRow({ isActiveOnSelectedDate: true }),
+          createTimelineRow({ member: memberB, isActiveOnSelectedDate: false }),
+        ],
+      })
+
+      const links = getRows().map((row) => within(row).getByRole("link"))
+      expect(links.map((link) => /dimmed/.test(link.className))).toEqual([false, true])
+    })
+
+    test("指定日の位置に縦線を引く", () => {
+      // 2025年1月1日から12月31日までの365日を横幅とし、指定日の1日の中央に引く。
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      expect(parseFloat(getSelectedDateLine()!.style.left)).toBeCloseTo((1.5 / 365) * 100)
+    })
+
+    test("対象を切り替えるリンクは、指定日を引き継ぐ", () => {
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
+      expect(links.map((link) => link.getAttribute("href"))).toEqual([
+        "/timelines?date=2025-01-02",
+        "/timelines/morningmusume?date=2025-01-02",
+        "/timelines/angerme?date=2025-01-02",
+      ])
+    })
+  })
+
+  test.each([
+    { selectedGroup: null, name: "ハロプロ在籍日数ランキング", pathname: "/rankings" },
+    { selectedGroup: groups[0], name: "モーニング娘。 在籍日数ランキング", pathname: "/rankings/morningmusume" },
+  ])("「$name」へのリンクは指定日を引き継ぎ、選択中のメンバーは引き継がない", ({ selectedGroup, name, pathname }) => {
+    renderTimelinePage({ selectedGroup, selectedDate: new Date(2025, 0, 2) })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(`${pathname}?date=2025-01-02`)
+
+    cleanup()
+    renderTimelinePage({ selectedGroup, rows: [createTimelineRow({ relationToSelectedMember: "self" })] })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(pathname)
   })
 })

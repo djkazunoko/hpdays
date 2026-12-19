@@ -1,11 +1,12 @@
 import { Link, useNavigate } from "react-router"
 import type { Group, MembershipStatusFilter, RankingEntry } from "../types/data"
-import { createDateFromSelection } from "../utils/createDateFromSelection"
-import { getDateSelectOptions } from "../utils/getDateSelectOptions"
 import { toIsoDateString } from "../utils/toIsoDateString"
 import { toRankingQueryString } from "../utils/toRankingQueryString"
+import { toTimelineQueryString } from "../utils/toTimelineQueryString"
+import { DateFieldset } from "./DateFieldset"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
+import { SelectedDatePanel } from "./SelectedDatePanel"
 
 type Props = {
   groups: Group[]
@@ -42,49 +43,30 @@ export function RankingPage({ groups, selectedGroup, ranking, membershipStatusFi
     ...groups.map((group) => ({ group, label: group.name, pathname: `/rankings/${group.id}` })),
   ]
   const baseDate = selectedDate ?? today
-  const year = baseDate.getFullYear()
-  const month = baseDate.getMonth() + 1
-  const day = baseDate.getDate()
-  const { years, months, days } = getDateSelectOptions(baseDate, minDate, today)
   const rankingTarget = `${formatDate(toIsoDateString(baseDate))}時点の${selectedOption?.target}`
 
   // 選んだ時点で、その日付のURLへ移動する。選択中の日付はURLだけで持ち、画面側では状態を持たない。
   // 条件を何度変えても「戻る」1回で前の画面に戻れるよう、日付と絞り込みの変更では履歴を置き換える。
-  function selectDate(year: number, month: number, day: number) {
-    navigate(
-      { search: toRankingQueryString(membershipStatusFilter, createDateFromSelection(year, month, day, minDate, today)) },
-      { replace: true },
-    )
+  function selectDate(date: Date) {
+    navigate({ search: toRankingQueryString(membershipStatusFilter, date) }, { replace: true })
   }
-
-  const dateSelects = [
-    { label: "年", value: year, options: years, onChange: (value: number) => selectDate(value, month, day) },
-    { label: "月", value: month, options: months, onChange: (value: number) => selectDate(year, value, day) },
-    { label: "日", value: day, options: days, onChange: (value: number) => selectDate(year, month, value) },
-  ]
 
   return (
     <main>
       <h1>{selectedGroup ? `${selectedGroup.name} 在籍日数ランキング` : "ハロプロ在籍日数ランキング"}</h1>
       <p>{rankingTarget}</p>
-      <fieldset>
-        <legend>日付</legend>
-        {dateSelects.map((dateSelect) => (
-          <span key={dateSelect.label}>
-            <select
-              aria-label={dateSelect.label}
-              value={dateSelect.value}
-              onChange={(event) => dateSelect.onChange(Number(event.target.value))}
-            >
-              {dateSelect.options.map((option) => (
-                <option key={option} value={option}>{option}</option>
-              ))}
-            </select>
-            {dateSelect.label}
-          </span>
-        ))}
+      {/* タイムラインには現役・OGの絞り込みがないため、日付だけを引き継ぐ。 */}
+      <Link
+        to={{
+          pathname: selectedGroup ? `/timelines/${selectedGroup.id}` : "/timelines",
+          search: toTimelineQueryString(null, selectedDate),
+        }}
+      >
+        {selectedGroup ? `${selectedGroup.name} 在籍年表` : "ハロプロ在籍年表"}
+      </Link>
+      <DateFieldset date={baseDate} minDate={minDate} today={today} onSelect={selectDate}>
         <Link to={{ search: toRankingQueryString(membershipStatusFilter, null) }} replace>今日</Link>
-      </fieldset>
+      </DateFieldset>
       <nav aria-label="ランキングの対象">
         <ul>
           {targetOptions.map((option) => (
@@ -138,6 +120,14 @@ export function RankingPage({ groups, selectedGroup, ranking, membershipStatusFi
             ))}
           </tbody>
         </table>
+      )}
+      {/* 画面の下の欄だけを見ても分かるよう、対象と絞り込みも文に入れる。 */}
+      {selectedDate && (
+        <SelectedDatePanel
+          message={`${formatDate(toIsoDateString(selectedDate))}時点の${selectedGroup?.name ?? "ハロプロ"}の${selectedOption?.target} 在籍日数ランキング`}
+          clearLabel="今日のランキングに戻す"
+          clearSearch={toRankingQueryString(membershipStatusFilter, null)}
+        />
       )}
     </main>
   )

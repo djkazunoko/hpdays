@@ -262,6 +262,24 @@ describe("RankingPage", () => {
       expect(screen.getByRole("link", { name: "今日" }).getAttribute("href")).toBe("/rankings?status=graduated")
     })
 
+    test.each([
+      { selectedGroup: null, membershipStatusFilter: "all", message: "2015年1月2日時点のハロプロの現役・OG 在籍日数ランキング", clearHref: "/rankings" },
+      { selectedGroup: groupA, membershipStatusFilter: "active", message: "2015年1月2日時点のグループAの現役メンバー 在籍日数ランキング", clearHref: "/rankings?status=active" },
+      { selectedGroup: groupA, membershipStatusFilter: "graduated", message: "2015年1月2日時点のグループAのOG 在籍日数ランキング", clearHref: "/rankings?status=graduated" },
+    ] as const)("日付を指定している場合は、画面の下の欄に「$message」と、絞り込みを保ったまま今日に戻すリンクを表示する", ({ selectedGroup, membershipStatusFilter, message, clearHref }) => {
+      renderRankingPage({ selectedGroup, membershipStatusFilter, selectedDate: new Date(2015, 0, 2) })
+
+      const panel = screen.getByRole("region", { name: "指定中の日付" })
+      expect(within(panel).getByText(message)).toBeDefined()
+      expect(within(panel).getByRole("link", { name: "今日のランキングに戻す" }).getAttribute("href")).toBe(clearHref)
+    })
+
+    test("日付を指定していない場合は、指定日の欄を表示しない", () => {
+      renderRankingPage({ selectedDate: null })
+
+      expect(screen.queryByRole("region", { name: "指定中の日付" })).toBeNull()
+    })
+
     test("対象・絞り込みを切り替えるリンクは、指定した日付を引き継ぐ", () => {
       renderRankingPage(
         { groups: [groupA], membershipStatusFilter: "active", selectedDate: new Date(2015, 0, 2) },
@@ -285,5 +303,17 @@ describe("RankingPage", () => {
 
     expect(screen.queryByText("2026年11月18日時点の現役メンバーはいません")).toBeNull()
     expect(screen.getByRole("table")).toBeDefined()
+  })
+
+  test.each([
+    { selectedGroup: null, name: "ハロプロ在籍年表", pathname: "/timelines" },
+    { selectedGroup: groupA, name: "グループA 在籍年表", pathname: "/timelines/group-a" },
+  ])("「$name」へのリンクは指定日を引き継ぎ、絞り込みは引き継がない", ({ selectedGroup, name, pathname }) => {
+    renderRankingPage({ selectedGroup, membershipStatusFilter: "active", selectedDate: new Date(2015, 0, 2) })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(`${pathname}?date=2015-01-02`)
+
+    cleanup()
+    renderRankingPage({ selectedGroup, membershipStatusFilter: "active" })
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(pathname)
   })
 })

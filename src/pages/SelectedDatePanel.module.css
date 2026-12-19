@@ -1,0 +1,18 @@
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  text-align: left;
+}
+
+.message {
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clearLink {
+  white-space: nowrap;
+}

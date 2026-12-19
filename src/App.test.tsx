@@ -512,6 +512,78 @@ describe("App", () => {
     expect(scrollIntoView).toHaveBeenCalledOnce()
   })
 
+  test("dateを付けたタイムラインのURLでは、その日に在籍していなかったメンバーを薄くして表示する", () => {
+    render(
+      <MemoryRouter initialEntries={["/timelines/morningmusume?date=2015-01-02"]}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    const rowLinks = within(screen.getByRole("list", { name: "メンバー" })).getAllByRole("link")
+    const highlightedLinks = rowLinks.filter((link) => !/dimmed/.test(link.className))
+    expect(highlightedLinks.map((link) => link.textContent!.replace(/現役$/, "")).sort())
+      .toEqual(getMemberNames(getGroupMemberIdsOnDate("morningmusume", "2015-01-02")))
+  })
+
+  test.each([
+    ["存在しない日付", "/timelines?date=2015-02-29", "/timelines"],
+    ["形式が違う値", "/timelines?date=unknown", "/timelines"],
+    ["未来の日付", "/timelines?utm_source=x&date=2026-11-19", "/timelines?utm_source=x"],
+    ["最も古い加入日より前の日付", "/timelines/rosychronicle?date=2010-01-01", `/timelines/rosychronicle?date=${getEarliestGroupStartedAt("rosychronicle")}`],
+    ["メンバーと日付の両方", "/timelines/morningmusume?member=suzuki-moa&date=2015-01-02", "/timelines/morningmusume?member=suzuki-moa"],
+    ["存在しないメンバーと日付の両方", "/timelines/morningmusume?member=unknown-member&date=2015-01-02", "/timelines/morningmusume?date=2015-01-02"],
+  ])("タイムラインで%sを指定した場合は、表示内容に合わせてURLを書き換える", (_, path, expectedUrl) => {
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date(2026, 10, 18, 12, 0))
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole("status").textContent).toBe(expectedUrl)
+  })
+
+  test("タイムラインの日付やメンバーを何度変えても、「戻る」1回で前の画面に戻る", () => {
+    render(
+      <MemoryRouter initialEntries={["/members/suzuki-moa", "/timelines/morningmusume"]}>
+        <App />
+        <CurrentUrl />
+        <BackButton />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "日付を指定する" }))
+    fireEvent.change(screen.getByRole("combobox", { name: "年" }), { target: { value: "2015" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "月" }), { target: { value: "1" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "日" }), { target: { value: "2" } })
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?date=2015-01-02")
+    fireEvent.click(within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name: /^鈴木もあ/ }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
+    fireEvent.click(screen.getByRole("link", { name: "日付を指定する" }))
+    fireEvent.click(screen.getAllByRole("link", { name: "指定を解除" })[0])
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume")
+
+    fireEvent.click(screen.getByRole("button", { name: "戻る" }))
+    expect(screen.getByRole("status").textContent).toBe("/members/suzuki-moa")
+  })
+
+  test("ランキングとタイムラインの間を、対象と日付を引き継いで移動する", () => {
+    render(
+      <MemoryRouter initialEntries={["/rankings/morningmusume?status=active&date=2015-01-02"]}>
+        <App />
+        <CurrentUrl />
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍年表" }))
+    expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?date=2015-01-02")
+
+    fireEvent.click(screen.getByRole("link", { name: "モーニング娘。 在籍日数ランキング" }))
+    expect(screen.getByRole("status").textContent).toBe("/rankings/morningmusume?date=2015-01-02")
+  })
+
   test("タイムラインの対象を切り替えた後は、「戻る」で切り替える前の対象に戻る", () => {
     render(
       <MemoryRouter initialEntries={["/timelines/morningmusume?member=suzuki-moa"]}>
