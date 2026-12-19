@@ -67,6 +67,8 @@ export type TimelineRow = MembershipSummary & {
   groupMembershipSummaries: GroupMembershipSummary[]
   // メンバーを選んでいない場合はnull。
   relationToSelectedMember: RelationToSelectedMember | null
+  // 指定日に在籍していたか。日付を指定していない場合はnull。
+  isActiveOnSelectedDate: boolean | null
 }
 
 export type Timeline = {
@@ -75,4 +77,6 @@ export type Timeline = {
   selectedRow: TimelineRow | null
   // 選んだメンバーと在籍期間が重なるメンバーの人数。本人は含めない。メンバーを選んでいない場合はnull。
   overlappingMemberCount: number | null
+  // 日付を指定していない場合はnull。メンバーの選択と指定日は、どちらか一方だけになる。
+  selectedDate: Date | null
 }

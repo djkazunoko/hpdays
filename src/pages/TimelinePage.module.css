@@ -116,6 +116,15 @@
   background: var(--accent-bg);
 }
 
+.selectedDateLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* 線の中央を指定日の位置に合わせる。 */
+  margin-left: -1px;
+  border-left: 2px solid var(--accent);
+}
+
 .rows {
   margin: 0;
   padding: 0;

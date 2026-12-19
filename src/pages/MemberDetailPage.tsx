@@ -35,7 +35,7 @@ export function MemberDetailPage({ memberDetail }: Props) {
         </dl>
         <Link to="/rankings">ハロプロ在籍日数ランキング</Link>
         {/* タイムラインでは、このメンバーを選んだ状態で表示する。 */}
-        <Link to={{ pathname: "/timelines", search: toTimelineQueryString(member.id) }} state={timelineLocationState}>
+        <Link to={{ pathname: "/timelines", search: toTimelineQueryString(member.id, null) }} state={timelineLocationState}>
           ハロプロ在籍年表
         </Link>
       </section>
@@ -62,7 +62,7 @@ export function MemberDetailPage({ memberDetail }: Props) {
                 <td>
                   {/* 行ごとに同じ文字のリンクが並ぶため、どのグループの年表か分かる名前を付ける。 */}
                   <Link
-                    to={{ pathname: `/timelines/${groupMembershipSummary.group.id}`, search: toTimelineQueryString(member.id) }}
+                    to={{ pathname: `/timelines/${groupMembershipSummary.group.id}`, search: toTimelineQueryString(member.id, null) }}
                     state={timelineLocationState}
                     aria-label={`${groupMembershipSummary.group.name} 在籍年表`}
                   >

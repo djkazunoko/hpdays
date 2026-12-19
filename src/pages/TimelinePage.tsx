@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useRef, type CSSProperties } from "react"
-import { Link, useLocation } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
 import type { Group, MembershipPeriod, MembershipSummary, Timeline, TimelineRow } from "../types/data"
 import { parseMembershipDate } from "../utils/parseMembershipDate"
 import { toTimelineQueryString } from "../utils/toTimelineQueryString"
+import { DateFieldset } from "./DateFieldset"
 import { formatDate } from "./formatDate"
 import { formatMembershipDays } from "./formatMembershipDays"
 import { formatMembershipPeriod } from "./formatMembershipPeriod"
@@ -31,8 +32,9 @@ function toDayNumber(date: Date): number {
 }
 
 export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }: Props) {
-  const { rows, selectedRow, overlappingMemberCount } = timeline
+  const { rows, selectedRow, overlappingMemberCount, selectedDate } = timeline
   const selectedMemberId = selectedRow?.member.id ?? null
+  const navigate = useNavigate()
   const selectedBarRef = useRef<HTMLSpanElement>(null)
 
   const locationState = useLocation().state as TimelineLocationState | null
@@ -84,6 +86,12 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
     }
   }
 
+  // 日付を選ぶと、メンバーの選択は外れる。
+  // 日付を何度変えても「戻る」1回で前の画面に戻れるよう、履歴を置き換える。
+  function selectDate(date: Date) {
+    navigate({ search: toTimelineQueryString(null, date) }, { replace: true })
+  }
+
   // グループ別では行の期間がグループ在籍そのもののため、ハロプロの在籍はHello! Project全体のときだけ加える。
   const selectedMemberships: { label: string; membershipSummary: MembershipSummary }[] = selectedRow
     ? [
@@ -102,13 +110,16 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
   return (
     <main className={styles.page}>
       <h1>{selectedGroup ? `${selectedGroup.name} 在籍年表` : "ハロプロ在籍年表"}</h1>
+      <DateFieldset date={selectedDate} minDate={minDate} today={today} onSelect={selectDate}>
+        {selectedDate && <Link to={{ search: toTimelineQueryString(null, null) }} replace>指定を解除</Link>}
+      </DateFieldset>
       <nav aria-label="年表の対象">
         <ul>
           {targetOptions.map((targetOption) => (
             <li key={targetOption.pathname}>
-              {/* 対象を切り替えても、選択中のメンバーは引き継ぐ。切り替え先にいない場合は、ルート定義でURLからなくす。 */}
+              {/* 対象を切り替えても、選択中のメンバーまたは指定日は引き継ぐ。切り替え先で選べない場合は、ルート定義でURLを書き換える。 */}
               <Link
-                to={{ pathname: targetOption.pathname, search: toTimelineQueryString(selectedMemberId) }}
+                to={{ pathname: targetOption.pathname, search: toTimelineQueryString(selectedMemberId, selectedDate) }}
                 aria-current={targetOption.group?.id === selectedGroup?.id ? "page" : undefined}
               >
                 {targetOption.label}
@@ -133,6 +144,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
         {/* 活動を終了したグループだけに在籍した人は載せていないため、Hello! Project全体では「歴代」としない。 */}
         <p>{selectedGroup ? "歴代メンバー" : "掲載メンバー"}：{rows.length}人</p>
         <p>名前やバーを押すと、在籍期間が重なるメンバーが分かります。</p>
+        <p>日付を選ぶと、その日に在籍していたメンバーが分かります。</p>
       </div>
       <div className={styles.scroller}>
         {/* 1年あたりの最小幅を確保するため、年数をCSSに渡す。 */}
@@ -161,15 +173,15 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
                 const rowClassNames = [
                   styles.row,
                   row.isActive && styles.activeRow,
-                  row.relationToSelectedMember === "notOverlapping" && styles.dimmed,
+                  (row.relationToSelectedMember === "notOverlapping" || row.isActiveOnSelectedDate === false) && styles.dimmed,
                 ].filter(Boolean)
                 return (
                   <li key={row.member.id}>
                     {/* 行を押すとそのメンバーを選び、選択中の行をもう一度押すと選択を解除する。
-                        選んだメンバーと在籍期間が重ならないメンバーは、薄く表示する。
+                        選んだメンバーと在籍期間が重ならないメンバーと、指定日に在籍していなかったメンバーは、薄く表示する。
                         何人か見比べた後でも「戻る」1回で前の画面に戻れるよう、選択と解除では履歴を置き換える。 */}
                     <Link
-                      to={{ search: toTimelineQueryString(isSelected ? null : row.member.id) }}
+                      to={{ search: toTimelineQueryString(isSelected ? null : row.member.id, null) }}
                       replace
                       aria-current={isSelected ? "true" : undefined}
                       className={rowClassNames.join(" ")}
@@ -202,6 +214,13 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
                 )
               })}
             </ol>
+            {/* 在籍していたメンバーのバーと交わるところが見えるよう、行の後に置いてバーの上に重ねる。
+                その日に加入・卒業したメンバーのバーとも交わるよう、1日の中央に引く。 */}
+            {selectedDate && (
+              <div className={styles.overlay} aria-hidden="true">
+                <span className={styles.selectedDateLine} style={{ left: `${toPercent(toDayNumber(selectedDate) + 0.5)}%` }} />
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -225,7 +244,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
           </p>
           <div className={styles.selectedMemberLinks}>
             <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
-            <Link to={{ search: toTimelineQueryString(null) }} replace>選択を解除</Link>
+            <Link to={{ search: toTimelineQueryString(null, null) }} replace>選択を解除</Link>
           </div>
         </section>
       )}

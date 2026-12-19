@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react"
-import { MemoryRouter } from "react-router"
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
+import { MemoryRouter, useLocation } from "react-router"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 import type { Group, GroupMembershipSummary, TimelineRow } from "../types/data"
 import { TimelinePage, type TimelineLocationState } from "./TimelinePage"
@@ -23,14 +23,30 @@ function createGroupMembershipSummary(groupMembershipSummary: Partial<GroupMembe
 }
 
 // グループ在籍を指定しない場合は、グループ別と同じく在籍期間の全体とする。
-function createTimelineRow({ member, relationToSelectedMember, groupMembershipSummaries, ...membership }: Partial<TimelineRow> = {}): TimelineRow {
+function createTimelineRow({ member, relationToSelectedMember, isActiveOnSelectedDate, groupMembershipSummaries, ...membership }: Partial<TimelineRow> = {}): TimelineRow {
   const { group, ...membershipSummary } = createGroupMembershipSummary(membership)
   return {
     member: member ?? { id: "member-a", name: "メンバーA", birthday: "2000-01-01" },
     ...membershipSummary,
     groupMembershipSummaries: groupMembershipSummaries ?? [{ group, ...membershipSummary }],
     relationToSelectedMember: relationToSelectedMember ?? null,
+    isActiveOnSelectedDate: isActiveOnSelectedDate ?? null,
   }
+}
+
+// 日付の指定で移動した先のURLを確認するため、現在のURLを表示する。
+function CurrentUrl() {
+  const location = useLocation()
+  return <output>{location.pathname + location.search}</output>
+}
+
+function getDateSelect(name: "年" | "月" | "日") {
+  return screen.getByRole("combobox", { name }) as HTMLSelectElement
+}
+
+// 指定日の縦線は装飾のため役割を持たず、クラス名で取得する。
+function getSelectedDateLine() {
+  return document.querySelector<HTMLElement>('[class*="selectedDateLine"]')
 }
 
 // グループのリンクがルーターを必要とするため、MemoryRouterの中で表示する。
@@ -40,19 +56,22 @@ function renderTimelinePage({
   rows = [createTimelineRow()],
   minDate = new Date(2025, 0, 1),
   today = new Date(2025, 11, 31),
+  selectedDate = null,
   locationState = null,
 }: {
   selectedGroup?: Group | null
   rows?: TimelineRow[]
   minDate?: Date
   today?: Date
+  selectedDate?: Date | null
   locationState?: TimelineLocationState | null
 } = {}) {
   const selectedRow = rows.find((row) => row.relationToSelectedMember === "self") ?? null
   const overlappingMemberCount = selectedRow && rows.filter((row) => row.relationToSelectedMember === "overlapping").length
   render(
     <MemoryRouter initialEntries={[{ pathname: "/", state: locationState }]}>
-      <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={{ rows, selectedRow, overlappingMemberCount }} minDate={minDate} today={today} />
+      <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={{ rows, selectedRow, overlappingMemberCount, selectedDate }} minDate={minDate} today={today} />
+      <CurrentUrl />
     </MemoryRouter>,
   )
 }
@@ -443,5 +462,85 @@ describe("TimelinePage", () => {
       "/timelines/morningmusume?member=member-a",
       "/timelines/angerme?member=member-a",
     ])
+  })
+
+  describe("日付の指定", () => {
+    test("日付を指定していない場合は、年だけを選べるようにし、縦線と指定を解除するリンクを表示しない", () => {
+      renderTimelinePage({ minDate: new Date(2023, 5, 22) })
+
+      expect([getDateSelect("年").value, getDateSelect("月").value, getDateSelect("日").value]).toEqual(["", "", ""])
+      expect(within(getDateSelect("年")).getAllByRole("option").map((option) => option.textContent)).toEqual(["--", "2023", "2024", "2025"])
+      expect([getDateSelect("年").disabled, getDateSelect("月").disabled, getDateSelect("日").disabled]).toEqual([false, true, true])
+      expect(getSelectedDateLine()).toBeNull()
+      expect(screen.queryByRole("link", { name: "指定を解除" })).toBeNull()
+    })
+
+    test("日付を指定していない状態で年を選ぶと、その年の1月1日を指定する", () => {
+      renderTimelinePage({ minDate: new Date(2023, 5, 22) })
+
+      fireEvent.change(getDateSelect("年"), { target: { value: "2024" } })
+
+      expect(screen.getByRole("status").textContent).toBe("/?date=2024-01-01")
+    })
+
+    test("最も古い加入日の年を選ぶと、最も古い加入日を指定する", () => {
+      renderTimelinePage({ minDate: new Date(2023, 5, 22) })
+
+      fireEvent.change(getDateSelect("年"), { target: { value: "2023" } })
+
+      expect(screen.getByRole("status").textContent).toBe("/?date=2023-06-22")
+    })
+
+    test("日付を指定している場合は、その日を選択し、指定を解除するリンクを表示する", () => {
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      expect([getDateSelect("年").value, getDateSelect("月").value, getDateSelect("日").value]).toEqual(["2025", "1", "2"])
+      expect(screen.getByRole("link", { name: "指定を解除" }).getAttribute("href")).toBe("/")
+    })
+
+    test("メンバーを選んでいるときに日付を指定すると、メンバーの選択は外れる", () => {
+      renderTimelinePage({ rows: [createTimelineRow({ relationToSelectedMember: "self" })] })
+
+      fireEvent.change(getDateSelect("年"), { target: { value: "2025" } })
+
+      expect(screen.getByRole("status").textContent).toBe("/?date=2025-01-01")
+    })
+
+    test("日付を指定しているときの行のリンクは、指定日を外してメンバーを選ぶ", () => {
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      expect(within(getRows()[0]).getByRole("link").getAttribute("href")).toBe("/?member=member-a")
+    })
+
+    test("指定日に在籍していなかったメンバーの行だけを薄くする", () => {
+      renderTimelinePage({
+        selectedDate: new Date(2025, 0, 2),
+        rows: [
+          createTimelineRow({ isActiveOnSelectedDate: true }),
+          createTimelineRow({ member: memberB, isActiveOnSelectedDate: false }),
+        ],
+      })
+
+      const links = getRows().map((row) => within(row).getByRole("link"))
+      expect(links.map((link) => /dimmed/.test(link.className))).toEqual([false, true])
+    })
+
+    test("指定日の位置に縦線を引く", () => {
+      // 2025年1月1日から12月31日までの365日を横幅とし、指定日の1日の中央に引く。
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      expect(parseFloat(getSelectedDateLine()!.style.left)).toBeCloseTo((1.5 / 365) * 100)
+    })
+
+    test("対象を切り替えるリンクは、指定日を引き継ぐ", () => {
+      renderTimelinePage({ selectedDate: new Date(2025, 0, 2) })
+
+      const links = within(screen.getByRole("navigation", { name: "年表の対象" })).getAllByRole("link")
+      expect(links.map((link) => link.getAttribute("href"))).toEqual([
+        "/timelines?date=2025-01-02",
+        "/timelines/morningmusume?date=2025-01-02",
+        "/timelines/angerme?date=2025-01-02",
+      ])
+    })
   })
 })

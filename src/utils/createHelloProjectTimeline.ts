@@ -3,17 +3,19 @@ import { createGroupMembershipSummary } from "./createGroupMembershipSummary"
 import { createMembershipSummary } from "./createMembershipSummary"
 import { getHelloProjectMembershipPeriod } from "./getHelloProjectMembershipPeriod"
 import { parseMembershipDate } from "./parseMembershipDate"
-import { selectTimelineMember } from "./selectTimelineMember"
+import { applyTimelineSelection } from "./applyTimelineSelection"
 
 // グループに在籍した人を1人1行にし、H!P在籍期間をバーにする。
 // H!P加入日の古い順に並べ、同じ日に加入した人は年上から並べる。月単位の加入日は、在籍日数の計算と同じく月末として比べる。
 // メンバーを選んだ場合は、各行がその本人か、H!P在籍期間が重なるかを含める。
+// 日付を指定した場合は、各行がその日に在籍していたかを含める。両方を指定した場合は、メンバーの選択を優先する。
 export function createHelloProjectTimeline(
   members: Member[],
   groups: Group[],
   groupMemberships: GroupMembership[],
   traineeMemberships: TraineeMembership[],
-  selectedMemberId: string | null,
+  requestedMemberId: string | null,
+  requestedDate: Date | null,
   currentDate = new Date(),
 ): Timeline {
   const memberIds = [...new Set(groupMemberships.map((groupMembership) => groupMembership.memberId))]
@@ -42,5 +44,5 @@ export function createHelloProjectTimeline(
       || a.member.birthday.localeCompare(b.member.birthday)
     ))
 
-  return selectTimelineMember(rows, selectedMemberId)
+  return applyTimelineSelection(rows, requestedMemberId, requestedDate)
 }

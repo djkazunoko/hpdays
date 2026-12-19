@@ -69,13 +69,15 @@ function TimelineRoute({ selectedGroup }: { selectedGroup: Group | null }) {
   const today = new Date()
   const minDate = getEarliestMembershipStartDate(selectedGroup?.id ?? null, members, groupMemberships, traineeMemberships)
   const requestedMemberId = searchParams.get('member')
+  // 解釈できない日付は、意図した日付が分からないため指定なしとして扱う。
+  const requestedDate = normalizeSelectedDate(parseIsoDate(searchParams.get('date')), minDate, today)
   const timeline = selectedGroup
-    ? createGroupTimeline(selectedGroup.id, members, groups, groupMemberships, requestedMemberId, today)
-    : createHelloProjectTimeline(members, groups, groupMemberships, traineeMemberships, requestedMemberId, today)
+    ? createGroupTimeline(selectedGroup.id, members, groups, groupMemberships, requestedMemberId, requestedDate, today)
+    : createHelloProjectTimeline(members, groups, groupMemberships, traineeMemberships, requestedMemberId, requestedDate, today)
 
-  // 存在しないメンバーや対象にいないメンバーが指定された場合は、選ばれなかったメンバーをURLからなくす。
+  // 選べないメンバーや日付が指定された場合と、メンバーと日付の両方が指定された場合は、表示内容と一致するURLに書き換える。
   // 「戻る」で書き換え前のURLに戻らないよう、履歴を置き換える。
-  const updatedQueryString = updateTimelineQueryString(location.search, timeline.selectedRow?.member.id ?? null)
+  const updatedQueryString = updateTimelineQueryString(location.search, timeline.selectedRow?.member.id ?? null, timeline.selectedDate)
   if (updatedQueryString !== location.search) return <Navigate to={{ search: updatedQueryString }} replace />
 
   return <TimelinePage groups={groups} selectedGroup={selectedGroup} timeline={timeline} minDate={minDate} today={today} />

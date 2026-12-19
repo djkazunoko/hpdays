@@ -1,15 +1,17 @@
 import type { Group, GroupMembership, Member, Timeline } from "../types/data"
 import { createGroupMembershipSummary } from "./createGroupMembershipSummary"
-import { selectTimelineMember } from "./selectTimelineMember"
+import { applyTimelineSelection } from "./applyTimelineSelection"
 
 // グループに在籍した人を1人1行にする。加入日の古い順に並べ、同じ日に加入した人は年上から並べる。
 // メンバーを選んだ場合は、各行がその本人か、グループ在籍期間が重なるかを含める。
+// 日付を指定した場合は、各行がその日に在籍していたかを含める。両方を指定した場合は、メンバーの選択を優先する。
 export function createGroupTimeline(
   groupId: string,
   members: Member[],
   groups: Group[],
   groupMemberships: GroupMembership[],
-  selectedMemberId: string | null,
+  requestedMemberId: string | null,
+  requestedDate: Date | null,
   currentDate = new Date(),
 ): Timeline {
   const rows = groupMemberships
@@ -29,5 +31,5 @@ export function createGroupTimeline(
     })
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.member.birthday.localeCompare(b.member.birthday))
 
-  return selectTimelineMember(rows, selectedMemberId)
+  return applyTimelineSelection(rows, requestedMemberId, requestedDate)
 }
