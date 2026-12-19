@@ -14,7 +14,7 @@ import { createHelloProjectRanking } from './utils/createHelloProjectRanking'
 import { createHelloProjectTimeline } from './utils/createHelloProjectTimeline'
 import { createMemberDetail } from './utils/createMemberDetail'
 import { getEarliestMembershipStartDate } from './utils/getEarliestMembershipStartDate'
-import { normalizeRankingDate } from './utils/normalizeRankingDate'
+import { normalizeSelectedDate } from './utils/normalizeSelectedDate'
 import { parseIsoDate } from './utils/parseIsoDate'
 import { parseMembershipStatusFilter } from './utils/parseMembershipStatusFilter'
 import { updateRankingQueryString } from './utils/updateRankingQueryString'
@@ -28,8 +28,7 @@ function RankingRoute({ selectedGroup }: { selectedGroup: Group | null }) {
   const minDate = getEarliestMembershipStartDate(selectedGroup?.id ?? null, members, groupMemberships, traineeMemberships)
   const membershipStatusFilter = parseMembershipStatusFilter(searchParams.get('status'))
   // 解釈できない日付は、意図した日付が分からないため指定なし（今日）として扱う。
-  const requestedDate = parseIsoDate(searchParams.get('date'))
-  const selectedDate = requestedDate && normalizeRankingDate(requestedDate, minDate, today)
+  const selectedDate = normalizeSelectedDate(parseIsoDate(searchParams.get('date')), minDate, today)
 
   // 解釈できない値や範囲外の日付が指定された場合は、表示内容と一致するURLに書き換える。
   // 「戻る」で書き換え前のURLに戻らないよう、履歴を置き換える。
