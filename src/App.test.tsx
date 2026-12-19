@@ -554,13 +554,15 @@ describe("App", () => {
       </MemoryRouter>,
     )
 
+    fireEvent.click(screen.getByRole("link", { name: "日付を指定する" }))
     fireEvent.change(screen.getByRole("combobox", { name: "年" }), { target: { value: "2015" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "月" }), { target: { value: "1" } })
     fireEvent.change(screen.getByRole("combobox", { name: "日" }), { target: { value: "2" } })
     expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?date=2015-01-02")
     fireEvent.click(within(screen.getByRole("list", { name: "メンバー" })).getByRole("link", { name: /^鈴木もあ/ }))
     expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume?member=suzuki-moa")
-    fireEvent.change(screen.getByRole("combobox", { name: "年" }), { target: { value: "2016" } })
-    fireEvent.click(screen.getByRole("link", { name: "指定を解除" }))
+    fireEvent.click(screen.getByRole("link", { name: "日付を指定する" }))
+    fireEvent.click(screen.getAllByRole("link", { name: "指定を解除" })[0])
     expect(screen.getByRole("status").textContent).toBe("/timelines/morningmusume")
 
     fireEvent.click(screen.getByRole("button", { name: "戻る" }))

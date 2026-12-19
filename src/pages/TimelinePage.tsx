@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, type CSSProperties } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
 import type { Group, MembershipPeriod, MembershipSummary, Timeline, TimelineRow } from "../types/data"
 import { parseMembershipDate } from "../utils/parseMembershipDate"
+import { toIsoDateString } from "../utils/toIsoDateString"
 import { toRankingQueryString } from "../utils/toRankingQueryString"
 import { toTimelineQueryString } from "../utils/toTimelineQueryString"
 import { DateFieldset } from "./DateFieldset"
@@ -33,7 +34,7 @@ function toDayNumber(date: Date): number {
 }
 
 export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }: Props) {
-  const { rows, selectedRow, overlappingMemberCount, selectedDate } = timeline
+  const { rows, selectedRow, overlappingMemberCount, selectedDate, activeMemberCountOnSelectedDate } = timeline
   const selectedMemberId = selectedRow?.member.id ?? null
   const navigate = useNavigate()
   const selectedBarRef = useRef<HTMLSpanElement>(null)
@@ -103,6 +104,14 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
       ]
     : []
 
+  // どの対象の年表かをページの見出しに頼らず読み取れるよう、人数や案内の文に対象の名前を入れる。
+  const targetName = selectedGroup?.name ?? "ハロプロ"
+  // 活動を終了したグループだけに在籍した人は載せていないため、Hello! Project全体では「掲載メンバー」とし、
+  // 全員の人数と受け取られないようにする。
+  const memberCountLabel = selectedDate
+    ? `${formatDate(toIsoDateString(selectedDate))}に${targetName}に在籍していた${selectedGroup ? "" : "掲載"}メンバー`
+    : `${targetName}の${selectedGroup ? "歴代" : "掲載"}メンバー`
+
   const targetOptions: { group: Group | null; label: string; pathname: string }[] = [
     { group: null, label: "ハロプロ全体", pathname: "/timelines" },
     ...groups.map((group) => ({ group, label: group.name, pathname: `/timelines/${group.id}` })),
@@ -120,8 +129,11 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
       >
         {selectedGroup ? `${selectedGroup.name} 在籍日数ランキング` : "ハロプロ在籍日数ランキング"}
       </Link>
-      <DateFieldset date={selectedDate} minDate={minDate} today={today} onSelect={selectDate}>
-        {selectedDate && <Link to={{ search: toTimelineQueryString(null, null) }} replace>指定を解除</Link>}
+      <DateFieldset legend={`この日に${targetName}に在籍していたメンバー`} date={selectedDate} minDate={minDate} today={today} onSelect={selectDate}>
+        {/* 今日を始点にし、そこから年・月・日を選び直せるようにする。 */}
+        {selectedDate
+          ? <Link to={{ search: toTimelineQueryString(null, null) }} replace>指定を解除</Link>
+          : <Link to={{ search: toTimelineQueryString(null, today) }} replace>日付を指定する</Link>}
       </DateFieldset>
       <nav aria-label="年表の対象">
         <ul>
@@ -149,12 +161,14 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
           </li>
         </ul>
       )}
-      {/* 選択中も同じ内容を表示し、メンバーを選んだときに年表の位置がずれないようにする。 */}
+      {/* メンバーを選択中も同じ内容を表示し、選んだときに年表の位置がずれないようにする。
+          日付を指定しているときは、人数をその日に在籍していた人数に替える。 */}
       <div className={styles.summary}>
-        {/* 活動を終了したグループだけに在籍した人は載せていないため、Hello! Project全体では「歴代」としない。 */}
-        <p>{selectedGroup ? "歴代メンバー" : "掲載メンバー"}：{rows.length}人</p>
-        <p>名前やバーを押すと、在籍期間が重なるメンバーが分かります。</p>
-        <p>日付を選ぶと、その日に在籍していたメンバーが分かります。</p>
+        <p className={styles.memberCount}>
+          {memberCountLabel}：
+          <strong>{activeMemberCountOnSelectedDate ?? rows.length}人</strong>
+        </p>
+        <p>名前やバーを押すと、{targetName}の在籍期間が重なるメンバーが分かります。</p>
       </div>
       <div className={styles.scroller}>
         {/* 1年あたりの最小幅を確保するため、年数をCSSに渡す。 */}
@@ -235,7 +249,7 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
         </div>
       </div>
       {selectedRow && (
-        <section className={styles.selectedMember} aria-label="選択中のメンバー">
+        <section className={styles.floatingPanel} aria-label="選択中のメンバー">
           <h2 className={styles.selectedMemberName}>{selectedRow.member.name}</h2>
           <dl className={styles.selectedMemberMemberships}>
             {selectedMemberships.map(({ label, membershipSummary }) => (
@@ -250,12 +264,18 @@ export function TimelinePage({ groups, selectedGroup, timeline, minDate, today }
             ))}
           </dl>
           <p className={styles.overlappingMemberCount}>
-            {selectedGroup?.name ?? "ハロプロ"}の在籍期間が重なるメンバー：{overlappingMemberCount}人
+            {targetName}の在籍期間が重なるメンバー：{overlappingMemberCount}人
           </p>
           <div className={styles.selectedMemberLinks}>
             <Link to={`/members/${selectedRow.member.id}`}>メンバー詳細</Link>
             <Link to={{ search: toTimelineQueryString(null, null) }} replace>選択を解除</Link>
           </div>
+        </section>
+      )}
+      {selectedDate && (
+        <section className={`${styles.floatingPanel} ${styles.selectedDate}`} aria-label="指定中の日付">
+          <p className={styles.selectedDateMessage}>{memberCountLabel}：{activeMemberCountOnSelectedDate}人</p>
+          <Link to={{ search: toTimelineQueryString(null, null) }} replace className={styles.clearLink}>指定を解除</Link>
         </section>
       )}
     </main>

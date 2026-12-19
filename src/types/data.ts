@@ -79,4 +79,6 @@ export type Timeline = {
   overlappingMemberCount: number | null
   // 日付を指定していない場合はnull。メンバーの選択と指定日は、どちらか一方だけになる。
   selectedDate: Date | null
+  // 指定日に在籍していたメンバーの人数。日付を指定していない場合はnull。
+  activeMemberCountOnSelectedDate: number | null
 }

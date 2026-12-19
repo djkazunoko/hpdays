@@ -49,5 +49,8 @@ export function applyTimelineSelection(
       ? rowsWithSelection.filter((row) => row.relationToSelectedMember === "overlapping").length
       : null,
     selectedDate,
+    activeMemberCountOnSelectedDate: selectedDate
+      ? rowsWithSelection.filter((row) => row.isActiveOnSelectedDate).length
+      : null,
   }
 }

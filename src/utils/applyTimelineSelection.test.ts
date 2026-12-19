@@ -147,6 +147,7 @@ describe("applyTimelineSelection", () => {
       ["started-on-date", true],
       ["started-after", false],
     ])
+    expect(timeline.activeMemberCountOnSelectedDate).toBe(3)
   })
 
   test("指定日の在籍も、月単位の加入日は月末として判定する", () => {
@@ -156,11 +157,12 @@ describe("applyTimelineSelection", () => {
     expect(getActiveStates(applyTimelineSelection(rows, null, new Date(2020, 0, 31)).rows)).toEqual([["monthly", true]])
   })
 
-  test("日付を指定していない場合は、指定日と各行の指定日の在籍をnullとする", () => {
+  test("日付を指定していない場合は、指定日と、指定日の在籍・人数をnullとする", () => {
     const timeline = applyTimelineSelection([createRow("member-a", { startedAt: "2020-01-01", endedAt: null })], null, null)
 
     expect(timeline.selectedDate).toBeNull()
     expect(getActiveStates(timeline.rows)).toEqual([["member-a", null]])
+    expect(timeline.activeMemberCountOnSelectedDate).toBeNull()
   })
 
   test("メンバーと日付の両方を指定した場合は、メンバーの選択を残して指定日をなくす", () => {
