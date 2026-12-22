@@ -6,7 +6,8 @@
 ## コンセプト・スコープ
 
 - hpdaysは、Hello! Projectメンバーの在籍日数を中心に、在籍記録やグループの歴史を時間軸から楽しむWebアプリとする。
-- `hpdays` は仮称とし、正式名称は別途検討する。
+- アプリ名は `hpdays`（エイチピーデイズ）とし、短い説明は「ハロプロメンバーの在籍日数ランキング・年表（非公式）」とする。各ページでは、ページの機能を表す名称（例：ハロプロ在籍日数ランキング）をメインの見出しとし、アプリ名はサイト全体を識別するために使う。
+- 「Hello! Project」「ハロー！プロジェクト」をアプリ名・ドメイン名に使わず、「ハロプロ」も固有のアプリ名に含めない。「ハロプロ」はサイトの対象や機能の説明に使う。非公式のファンサイトであることを明記し、公式と紛らわしい名称・デザインや、公式ロゴ・メンバーの写真を使わない。
 - ファーストリリースは、Xで正式に告知して広く利用してもらうタイミングとする。開発途中のデプロイとは区別する。
 - ファーストリリースの対象は、リリース時点で活動しているHello! Projectの全グループと、その歴代メンバーとする。
 - 主要機能は、在籍日数ランキング、在籍タイムライン、メンバー詳細とする。
@@ -14,7 +15,8 @@
 - 「今日の記録」「次に起こる記録」などは、ファーストリリースで一部の導入を検討する。具体的な対象は未確定とする。
 - メンバー比較、活動を終了した過去グループへの対応、記録関連機能の拡充はファーストリリース以降に検討する。
 
-参照：[Issue #12の検討結果](https://github.com/djkazunoko/hpdays/issues/12#issuecomment-5652131242)
+参照：[Issue #12の検討結果](https://github.com/djkazunoko/hpdays/issues/12#issuecomment-5652131242)、
+[Issue #68の決定事項](https://github.com/djkazunoko/hpdays/issues/68#issuecomment-7932930618)
 
 ## データ設計
 
@@ -269,9 +271,14 @@
 
 ### デプロイ
 
-- Cloudflare Workers（Static Assets）で、ビルド結果を静的ファイルとして配信する。設定はダッシュボードではなく `wrangler.jsonc` で管理する。
+- Cloudflare Workers（Static Assets）で、ビルド結果を静的ファイルとして配信する。Workerの設定（公開するドメインを含む）はダッシュボードではなく `wrangler.jsonc` で管理する。DNSSECやリダイレクトルールなど、ドメインに関する設定はダッシュボードで行い、内容をIssueに記録する。
 - GitHubとの連携にはWorkers Buildsを使い、mainへのpushで本番環境にデプロイし、PRごとにプレビュー環境を作成する。デプロイはCIの結果を待たずに行われるため、PRのマージにCIの成功を必須とすることで補う。
-- 開発中は無料の `workers.dev` のURLで運用する。独自ドメインはファーストリリース時に導入し、正式なアプリ名とあわせて決める。
+- 本番URLは独自ドメインの `https://hpdays.net` とし、`wrangler.jsonc` の `routes` で設定する。ドメインはCloudflare Registrarで取得し、DNSもCloudflareで管理する。
+- 同じ内容が複数のURLで公開されないよう、`workers.dev` の本番URLは無効にする。PRごとのプレビューは `workers.dev` で引き続き作成する。
+- `www.hpdays.net` へのアクセスは、パスとクエリを引き継いで `https://hpdays.net` に301で転送する。`www` 以外のサブドメインは転送しない。
 
 参照：[Issue #24の決定事項](https://github.com/djkazunoko/hpdays/issues/24#issuecomment-6621823936)、
-[PR #28](https://github.com/djkazunoko/hpdays/pull/28)
+[PR #28](https://github.com/djkazunoko/hpdays/pull/28)、
+[Issue #68の決定事項](https://github.com/djkazunoko/hpdays/issues/68#issuecomment-7932930618)、
+[PR #69](https://github.com/djkazunoko/hpdays/pull/69)、
+[Issue #68の独自ドメインの導入結果](https://github.com/djkazunoko/hpdays/issues/68#issuecomment-7937708693)
