@@ -28,7 +28,9 @@
 
 .legend {
   display: flex;
-  gap: 12px;
+  /* スマートフォンの幅では、項目を縮めて途中で折り返さず、入らない項目を次の行に送る。 */
+  flex-wrap: wrap;
+  gap: 4px 12px;
   margin: 8px 0;
   padding: 0;
   list-style: none;
