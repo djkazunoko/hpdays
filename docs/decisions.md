@@ -153,6 +153,9 @@
 - スマートフォンでの閲覧を中心に設計し、PCでもランキング・タイムラインを見やすく表示する。
 - メンバーの顔写真などの画像は使用しない。
 - 静的HTMLのプロトタイプは画面の役割・情報の優先順位・導線を確認するためのものとする。フォント、色、余白、細かな表示項目や操作方法は実装時に調整する。
+- サイト全体は、シンプルで現代的なデザインを基本とし、紺を基調とした配色にする。デザインに迷った場合はこの基本に合わせ、罫線や表などの記録サイト風の表現のほうが見やすい箇所は取り入れる。装飾よりも、データの見やすさと操作性を優先する。
+- 昔の個人ホームページやファンサイトのようなレトロな表現は、部分的に取り入れる。どこに取り入れるかは、各画面・パーツのIssueで決める。
+- ダークモードに対応する。本文は、日本語のWebフォントは容量が大きく表示が遅くなるため、システムフォントを使う。
 
 | 画面 | 役割・主な導線 |
 | --- | --- |
@@ -211,7 +214,8 @@
 [Issue #59](https://github.com/djkazunoko/hpdays/issues/59)、
 [PR #61](https://github.com/djkazunoko/hpdays/pull/61)、
 [PR #66](https://github.com/djkazunoko/hpdays/pull/66)、
-[PR #67](https://github.com/djkazunoko/hpdays/pull/67)
+[PR #67](https://github.com/djkazunoko/hpdays/pull/67)、
+[Issue #75の決定事項](https://github.com/djkazunoko/hpdays/issues/75#issuecomment-8112655892)
 
 ## 実装方針
 
