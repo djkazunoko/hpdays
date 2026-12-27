@@ -1,108 +1,115 @@
+/* 紺を基調にする。文字は背景とのコントラスト比4.5以上にする。 */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
+  --text: #2b2f36;
+  --text-h: #111317;
   --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --border: #d6dde8;
+  /* サイトの基調の紺。見出しに使う。 */
+  --primary: #1f3c78;
+  /* リンクと、年表で選択中のメンバーに使う。公式で多いピンク・赤系を避け、現役・OG・指定日の縦線の色と区別できる色にする。 */
+  --accent: #0b2bd7;
+  --accent-bg: rgba(11, 43, 215, 0.1);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  /* 日本語のWebフォントは容量が大きく表示が遅くなるため、端末の標準の書体を使う。 */
+  font-family: system-ui, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
+    --text: #cfd6e2;
+    --text-h: #f3f5f9;
+    --bg: #0e1422;
+    --border: #2c3852;
+    --primary: #c7d5f5;
+    --accent: #8fb0ff;
+    --accent-bg: rgba(143, 176, 255, 0.16);
     --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+      rgba(0, 0, 0, 0.5) 0 10px 15px -3px, rgba(0, 0, 0, 0.3) 0 4px 6px -2px;
   }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 body {
   margin: 0;
 }
 
+#root {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  @media (min-width: 768px) {
+    padding: 0 24px;
+  }
+}
+
 h1,
 h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+  color: var(--primary);
+  font-weight: 700;
+  /* 長いグループ名で折り返しても、上下の行が重ならないようにする。 */
+  line-height: 1.4;
+  /* 見出しでは、かなや約物の余白を詰めて読みやすくする。 */
+  font-feature-settings: 'palt';
 }
 
 h1 {
-  font-size: 56px;
-  /* 長いグループ名で折り返しても、上下の行が重ならないようにする。 */
-  line-height: 1.2;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
+  margin: 24px 0 16px;
   font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  @media (min-width: 768px) {
+    margin: 40px 0 24px;
+    font-size: 30px;
   }
 }
+
+h2 {
+  margin: 32px 0 12px;
+  font-size: 20px;
+}
+
 p {
   margin: 0;
 }
 
-code {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* キーボードで操作したときに、どこにいるか分かるようにする。 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  /* 日数などの数字の桁がそろうようにする。 */
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 600;
 }
