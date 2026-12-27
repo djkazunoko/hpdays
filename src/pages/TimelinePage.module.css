@@ -1,16 +1,17 @@
 .page {
   /* バーの色で現役とOGを、太さでグループ在籍とそれ以外のH!P在籍を表す。
      アクセント色は選択中のメンバーに使うため、どちらもアクセント色と区別できる色にする。 */
-  --active-color: #0b8074;
-  --graduated-color: #8b7fa8;
+  --active-color: #008080;
+  --graduated-color: #808080;
   /* 選択中のメンバーのアクセント色とも、現役・OGの色とも区別できる色にする。 */
-  --selected-date-color: #e5484d;
-  text-align: left;
+  --selected-date-color: #e60012;
 }
 
 @media (prefers-color-scheme: dark) {
   .page {
-    --active-color: #2dd4bf;
+    --active-color: #3cc8c0;
+    --graduated-color: #7d879b;
+    --selected-date-color: #ff6b6b;
   }
 }
 
